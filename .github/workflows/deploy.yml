@@ -26,12 +26,14 @@ jobs:
         with:
           github_access_token: ${{ secrets.GITHUB_TOKEN }}
 
-      - uses: cachix/cachix-action@v16
+      - uses: cachix/cachix-action@v17
         with:
           name: devenv
 
+      # Stable channel: only advances once Hydra has built it, so devenv is
+      # always a cache hit (nixpkgs-unstable tried to compile it from source).
       - name: Install devenv
-        run: nix profile install nixpkgs#devenv
+        run: nix profile install github:NixOS/nixpkgs/nixos-26.11#devenv
 
       - name: Configure Pages
         id: pages

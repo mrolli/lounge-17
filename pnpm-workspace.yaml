@@ -1,3 +1,9 @@
 allowBuilds:
   esbuild: true
   sharp: true
+# Security: astro → svgo 4.1 → css-select 6 pins vulnerable css-what 7 / domutils 3
+# (GHSA, fixed in css-what 8.1 / domutils 4.1). Drop once svgo moves on.
+overrides:
+  css-select: ^7.0.0
+  css-what: ^8.1.0
+  domutils: ^4.1.0
