@@ -192,6 +192,14 @@ h2 {
   opacity: 0.85;
 }
 
+.mix-note {
+  margin: 0.4rem 0 0;
+  font-size: 0.8rem;
+  color: var(--fg-muted);
+}
+.mix-note.ready {
+  color: var(--accent);
+}
 .badge {
   display: inline-block;
   font-size: 0.7rem;

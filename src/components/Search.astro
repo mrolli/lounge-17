@@ -30,9 +30,16 @@ const groups = childCategories(db, undefined)
   .filter((g) => g.items.length > 0);
 
 const strings = {
-  kinds: lang === "de" ? { ingredient: "Zutat", category: "Kategorie", tag: "Geschmack" } : { ingredient: "ingredient", category: "category", tag: "flavour" },
+  kinds:
+    lang === "de"
+      ? { ingredient: "Zutat", category: "Kategorie", tag: "Geschmack" }
+      : { ingredient: "ingredient", category: "category", tag: "flavour" },
   remove: lang === "de" ? "entfernen" : "remove",
   results: [s.results(0), s.results(1), s.results(2)],
+  // placeholders filled in by the client script
+  mixCount: s.mixCount(1111, 2222),
+  missing: s.missing,
+  ready: s.ready,
 };
 ---
 
@@ -120,6 +127,10 @@ const strings = {
   );
   const termByKey = new Map(index.terms.map((t) => [t.key, t]));
   const STORAGE = "cocktail-lounge-17:my-bar";
+  /** In mix mode, also show drinks missing up to this many ingredients. */
+  const MAX_MISSING = 2;
+  const grid = document.getElementById("results")!;
+  const order = [...cards.keys()];
 
   let chips: string[] = [];
   let mix = false;
@@ -151,20 +162,58 @@ const strings = {
     history.replaceState(null, "", qs ? `?${qs}` : location.pathname);
   }
 
+  /** Ingredient name for a required group ("A / B" when alternatives exist). */
+  const groupName = (g: string[]) => g.map((id) => termByKey.get(`i:${id}`)?.name[lang] ?? id).join(" / ");
+
+  /** Mix-mode note on a card: what is missing, or that everything is there. */
+  function setMixNote(card: HTMLElement, missing: string[][] | null) {
+    let note = card.querySelector<HTMLElement>(".mix-note");
+    if (!missing) {
+      note?.remove();
+      return;
+    }
+    if (!note) {
+      note = document.createElement("p");
+      note.className = "mix-note";
+      card.querySelector(".card-body")!.append(note);
+    }
+    note.classList.toggle("ready", missing.length === 0);
+    note.textContent = missing.length
+      ? `${strings.missing}: ${missing.map(groupName).join(", ")}`
+      : strings.ready;
+  }
+
   function apply() {
     let shown = 0;
+    let ready = 0;
+    const missingCount = new Map<string, number>();
     for (const d of index.drinks) {
       const card = cards.get(d.id);
       if (!card) continue;
-      const ok =
+      let ok =
         chips.every((k) => d.keys.includes(k)) &&
         (!typeSel.value || d.type === typeSel.value) &&
-        (!techSel.value || d.technique === techSel.value) &&
-        (!mix || d.need.every((g) => g.some((id) => have.has(id))));
+        (!techSel.value || d.technique === techSel.value);
+      let missing: string[][] | null = null;
+      if (mix) {
+        missing = d.need.filter((g) => !g.some((id) => have.has(id)));
+        const usesSome = missing.length < d.need.length;
+        ok = ok && usesSome && missing.length <= MAX_MISSING;
+        if (ok && missing.length === 0) ready++;
+        missingCount.set(d.id, missing.length);
+      }
+      setMixNote(card, ok ? missing : null);
       card.hidden = !ok;
       if (ok) shown++;
     }
-    countEl.textContent = strings.results[Math.min(shown, 2)].replace(/\d+/, String(shown));
+    // mix mode: complete drinks first, then by fewest missing; otherwise original order
+    const sorted = mix
+      ? [...order].sort((a, b) => (missingCount.get(a) ?? 0) - (missingCount.get(b) ?? 0))
+      : order;
+    grid.append(...sorted.map((id) => cards.get(id)!));
+    countEl.textContent = mix
+      ? strings.mixCount.replace("1111", String(ready)).replace("2222", String(shown - ready))
+      : strings.results[Math.min(shown, 2)].replace(/\d+/, String(shown));
     noResults.hidden = shown > 0;
     mixBtn.setAttribute("aria-pressed", String(mix));
     myBar.hidden = !mix;
