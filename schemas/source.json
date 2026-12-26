@@ -1,0 +1,53 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1
+    },
+    "kind": {
+      "type": "string",
+      "enum": [
+        "youtube",
+        "book",
+        "website",
+        "person",
+        "own"
+      ]
+    },
+    "url": {
+      "type": "string",
+      "format": "uri"
+    },
+    "note": {
+      "type": "object",
+      "properties": {
+        "de": {
+          "type": "string",
+          "minLength": 1
+        },
+        "en": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "de",
+        "en"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "id",
+    "name",
+    "kind"
+  ],
+  "additionalProperties": false,
+  "title": "Cocktail Lounge 17 source"
+}

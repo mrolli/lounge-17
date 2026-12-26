@@ -1,0 +1,39 @@
+---
+import DrinkCard from "../../../components/DrinkCard.astro";
+import { db, drinkById, drinks, url } from "../../../data/db.ts";
+import Base from "../../../layouts/Base.astro";
+import { t, ui } from "../../../lib/i18n.ts";
+import { byName, categoryPath, ingredientUsage } from "../../../lib/resolve.ts";
+import { type Ingredient, LANGS, type Lang } from "../../../lib/schemas.ts";
+
+export function getStaticPaths() {
+  return LANGS.flatMap((lang) =>
+    [...db.ingredients.values()].map((ingredient) => ({ params: { lang, id: ingredient.id }, props: { ingredient } })),
+  );
+}
+
+const { ingredient } = Astro.props as { ingredient: Ingredient };
+const lang = Astro.params.lang as Lang;
+const s = ui[lang];
+const path = categoryPath(db, ingredient.category);
+const used = (ingredientUsage(drinks).get(ingredient.id) ?? [])
+  .map((id) => drinkById.get(id))
+  .filter((d) => d !== undefined)
+  .sort(byName(lang));
+const tags = ingredient.tags.map((id) => db.tags.get(id)).filter((tag) => tag !== undefined);
+---
+
+<Base lang={lang} title={t(ingredient.name, lang)} path={`ingredients/${ingredient.id}/`}>
+  <p class="muted">
+    <a href={url(`${lang}/ingredients/`)}>{s.allIngredients}</a>
+    {path.map((c) => <> › {t(c.name, lang)}</>)}
+  </p>
+  <h1>{t(ingredient.name, lang)}</h1>
+  <ul class="facts">
+    {ingredient.brands.length > 0 && <li>{s.brands} <strong>{ingredient.brands.join(", ")}</strong></li>}
+    {ingredient.abv !== undefined && <li><strong>{ingredient.abv}%</strong> vol.</li>}
+    {tags.length > 0 && <li>{tags.map((tag) => t(tag.name, lang)).join(" · ")}</li>}
+  </ul>
+  <h2>{s.usedIn} <span class="muted">({used.length})</span></h2>
+  {used.length === 0 ? <p class="muted">{s.noResults}</p> : <div class="grid">{used.map((d) => <DrinkCard drink={d} lang={lang} />)}</div>}
+</Base>

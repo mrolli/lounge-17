@@ -1,0 +1,28 @@
+# yaml-language-server: $schema=../../schemas/recipe.json
+id: havana-zombie
+name: { de: Havana Zombie, en: Havana Zombie }
+type: cocktail
+technique: shaken
+glass: hurricane
+ice: cubes
+ingredients:
+  - { ingredient: white-rum, ml: 30 }
+  - { ingredient: gold-rum, ml: 30 }
+  - { ingredient: dark-rum, ml: 30 }
+  - { ingredient: pineapple-juice, ml: 75 }
+  - { ingredient: lime-juice, ml: 30 }
+  - { ingredient: simple-syrup, ml: 5 }
+garnish:
+  - ingredient: lime
+    amount: 1
+    unit: piece
+    note: { de: ausgepresste Limettenhälfte, en: spent lime husk }
+steps:
+  - de: Alle Zutaten mit Eis kräftig shaken.
+    en: Shake all ingredients hard with ice.
+  - de: Ins Hurricane-Glas auf frisches Eis abseihen.
+    en: Strain into the hurricane glass over fresh ice.
+  - de: Mit der ausgepressten Limettenhälfte dekorieren.
+    en: Garnish with the spent lime husk.
+image: havana-zombie.jpg
+source: { ref: booze-on-the-rocks }

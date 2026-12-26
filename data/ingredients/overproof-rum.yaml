@@ -1,0 +1,7 @@
+# yaml-language-server: $schema=../../schemas/ingredient.json
+id: overproof-rum
+name: { de: "Hochprozentiger Rum", en: "Overproof rum" }
+category: overproof-rum
+aliases:
+  - "Over-proof Rum"
+  - "Brauner hochprozentiger Rum"

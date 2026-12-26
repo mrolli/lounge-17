@@ -1,0 +1,8 @@
+# yaml-language-server: $schema=../../schemas/ingredient.json
+id: cinnamon-whiskey
+name: { de: "Zimt-Whiskey", en: "Cinnamon whiskey" }
+category: flavoured-whiskey
+tags: [cinnamon]
+brands:
+  - "Fireball"
+abv: 33

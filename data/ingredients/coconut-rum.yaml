@@ -1,0 +1,10 @@
+# yaml-language-server: $schema=../../schemas/ingredient.json
+id: coconut-rum
+name: { de: "Kokosrum", en: "Coconut rum" }
+category: flavoured-rum
+tags: [coconut]
+brands:
+  - "Malibu"
+aliases:
+  - "Malibu Coconut"
+abv: 21

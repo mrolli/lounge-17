@@ -1,0 +1,5 @@
+# yaml-language-server: $schema=../../schemas/ingredient.json
+id: bourbon
+name: { de: "Bourbon", en: "Bourbon" }
+category: bourbon
+abv: 40

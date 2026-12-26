@@ -1,0 +1,20 @@
+# yaml-language-server: $schema=../../schemas/recipe.json
+id: neptunes-garden
+name: { de: "Neptune's Garden", en: "Neptune's Garden" }
+type: cocktail
+technique: shaken
+glass: rocks
+ice: cubes
+ingredients:
+  - { ingredient: tequila-blanco, ml: 45 }
+  - { ingredient: elderflower-liqueur, ml: 15 }
+  - { ingredient: blue-curacao, ml: 15 }
+  - { ingredient: lime-juice, ml: 22.5 }
+  - { ingredient: egg-white, amount: 1, unit: piece }
+steps:
+  - de: Alle Zutaten ohne Eis kräftig shaken (Dry Shake), damit das Eiweiss aufschäumt.
+    en: Dry-shake all ingredients without ice so the egg white foams up.
+  - de: Eis dazugeben, nochmals shaken und in den Tumbler auf frisches Eis abseihen.
+    en: Add ice, shake again and strain into the rocks glass over fresh ice.
+image: neptunes-garden.jpg
+source: { ref: booze-on-the-rocks }

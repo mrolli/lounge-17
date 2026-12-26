@@ -1,0 +1,23 @@
+# yaml-language-server: $schema=../../schemas/recipe.json
+id: midori-splice
+name: { de: Midori Splice, en: Midori Splice }
+type: cocktail
+technique: shaken
+glass: tulip
+ice: cubes
+ingredients:
+  - { ingredient: melon-liqueur, ml: 30 }
+  - { ingredient: coconut-rum, ml: 30 }
+  - { ingredient: pineapple-juice, ml: 120 }
+  - { ingredient: cream, ml: 60 }
+garnish:
+  - { ingredient: maraschino-cherry, amount: 1, unit: piece }
+steps:
+  - de: Melonenlikör, Kokosrum und Ananassaft mit Eis shaken und ins Glas auf frisches Eis abseihen.
+    en: Shake the melon liqueur, coconut rum and pineapple juice with ice and strain into the glass over fresh ice.
+  - de: Rahm leicht aufschlagen und obenauf geben.
+    en: Lightly whip the cream and spoon it on top.
+  - de: Mit der Cocktailkirsche dekorieren.
+    en: Garnish with the maraschino cherry.
+image: midori-splice.jpg
+source: { ref: booze-on-the-rocks }

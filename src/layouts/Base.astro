@@ -1,0 +1,57 @@
+---
+import "../styles/global.css";
+import { url } from "../data/db.ts";
+import { ui } from "../lib/i18n.ts";
+import type { Lang } from "../lib/schemas.ts";
+
+interface Props {
+  lang: Lang;
+  title?: string;
+  /** path of this page without the language prefix, for the language switch */
+  path: string;
+}
+
+const { lang, title, path } = Astro.props;
+const s = ui[lang];
+const other: Lang = lang === "de" ? "en" : "de";
+const pageTitle = title ? `${title} · ${s.siteTitle}` : s.siteTitle;
+const nav = [
+  { href: url(`${lang}/`), label: s.search },
+  { href: url(`${lang}/types/cocktail/`), label: s.types },
+  { href: url(`${lang}/ingredients/`), label: s.allIngredients },
+  { href: url(`${lang}/sources/`), label: s.sources },
+  { href: url(`${lang}/book/`), label: s.book },
+];
+---
+
+<!doctype html>
+<html lang={lang === "de" ? "de-CH" : "en"}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="dark light" />
+    <title>{pageTitle}</title>
+    <link rel="icon" href={url("favicon.svg")} type="image/svg+xml" />
+    <link rel="alternate" hreflang={other} href={url(`${other}/${path}`)} />
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href={url(`${lang}/`)}>
+        <span class="brand-mark" aria-hidden="true">✦</span>
+        {s.siteTitle}
+      </a>
+      <nav aria-label="main">
+        {nav.map((n) => <a href={n.href}>{n.label}</a>)}
+      </nav>
+      <a class="lang-switch" href={url(`${other}/${path}`)} hreflang={other} lang={other} title={s.language}>
+        {other.toUpperCase()}
+      </a>
+    </header>
+    <main>
+      <slot />
+    </main>
+    <footer class="site-footer">
+      <p>{s.siteTitle} · {s.tagline}</p>
+    </footer>
+  </body>
+</html>

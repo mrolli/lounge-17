@@ -1,0 +1,26 @@
+---
+import DrinkCard from "../../../components/DrinkCard.astro";
+import { db, sortedDrinks, url } from "../../../data/db.ts";
+import Base from "../../../layouts/Base.astro";
+import { t, ui } from "../../../lib/i18n.ts";
+import { LANGS, type Lang, type Source } from "../../../lib/schemas.ts";
+
+export function getStaticPaths() {
+  return LANGS.flatMap((lang) =>
+    [...db.sources.values()].map((source) => ({ params: { lang, id: source.id }, props: { source } })),
+  );
+}
+
+const { source } = Astro.props as { source: Source };
+const lang = Astro.params.lang as Lang;
+const s = ui[lang];
+const list = sortedDrinks(lang).filter((d) => d.recipe.source?.ref === source.id);
+---
+
+<Base lang={lang} title={source.name} path={`sources/${source.id}/`}>
+  <p class="muted"><a href={url(`${lang}/sources/`)}>{s.sources}</a></p>
+  <h1>{source.name}</h1>
+  {source.url && <p><a href={source.url} rel="noopener">{source.url.replace(/^https?:\/\/(www\.)?/, "")}</a></p>}
+  {source.note && <p class="callout">{t(source.note, lang)}</p>}
+  <div class="grid">{list.map((d) => <DrinkCard drink={d} lang={lang} />)}</div>
+</Base>

@@ -1,0 +1,39 @@
+---
+import { db, url } from "../data/db.ts";
+import { ui } from "../lib/i18n.ts";
+import { formatLine } from "../lib/resolve.ts";
+import type { IngredientLine, Lang } from "../lib/schemas.ts";
+
+interface Props {
+  lines: IngredientLine[];
+  lang: Lang;
+}
+const { lines, lang } = Astro.props;
+const s = ui[lang];
+const link = (id: string) => url(`${lang}/ingredients/${id}/`);
+---
+
+<ul class="ingredients">
+  {
+    lines.map((line) => {
+      const f = formatLine(db, line, lang);
+      return (
+        <li>
+          <span class="qty">{f.quantity || f.role}</span>
+          <span>
+            <a href={link(f.ingredientId)}>{f.name}</a>
+            {f.alternatives.map((a) => (
+              <>
+                {" "}
+                {s.or} <a href={link(a.id)}>{a.name}</a>
+              </>
+            ))}
+            {f.quantity && f.role && <span class="role"> · {f.role}</span>}
+            {f.note && <span class="note"> · {f.note}</span>}
+            {f.optional && <span class="note"> ({s.optional})</span>}
+          </span>
+        </li>
+      );
+    })
+  }
+</ul>

@@ -1,0 +1,27 @@
+# yaml-language-server: $schema=../../schemas/recipe.json
+id: greek-honey
+name: { de: Greek Honey, en: Greek Honey }
+type: cocktail
+technique: shaken
+glass: rocks
+ice: cubes
+ingredients:
+  - { ingredient: gin, ml: 60 }
+  - { ingredient: orange-liqueur, ml: 15 }
+  - { ingredient: lemon-juice, ml: 30 }
+  - { ingredient: honey-syrup, ml: 22.5 }
+garnish:
+  - ingredient: lime
+    amount: 1
+    unit: twist
+    note: { de: rundes Zestenstück, en: coin }
+steps:
+  - de: Alle Zutaten mit Eis kräftig shaken.
+    en: Shake all ingredients hard with ice.
+  - de: In den Tumbler auf frisches Eis abseihen und mit der Limettenzeste dekorieren.
+    en: Strain into the rocks glass over fresh ice and garnish with the lime coin.
+notes:
+  de: "Orangenlikör im Original: Triple Sec."
+  en: "Orange liqueur in the original: triple sec."
+image: greek-honey.jpg
+source: { ref: booze-on-the-rocks }

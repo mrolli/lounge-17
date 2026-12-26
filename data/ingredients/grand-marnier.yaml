@@ -1,0 +1,6 @@
+# yaml-language-server: $schema=../../schemas/ingredient.json
+id: grand-marnier
+name: { de: "Grand Marnier", en: "Grand Marnier" }
+category: liqueur
+tags: [orange]
+abv: 40

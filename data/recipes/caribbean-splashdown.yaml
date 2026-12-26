@@ -1,0 +1,20 @@
+# yaml-language-server: $schema=../../schemas/recipe.json
+id: caribbean-splashdown
+name: { de: Caribbean Splashdown, en: Caribbean Splashdown }
+type: cocktail
+technique: shaken
+glass: rocks
+ice: crushed
+ingredients:
+  - { ingredient: white-rum, ml: 45 }
+  - { ingredient: blue-curacao, ml: 15 }
+  - { ingredient: vanilla-liqueur, ml: 7.5 }
+  - { ingredient: lime-juice, ml: 30 }
+  - { ingredient: cinnamon-syrup, ml: 15 }
+steps:
+  - de: Alle Zutaten mit Eis kräftig shaken.
+    en: Shake all ingredients hard with ice.
+  - de: In den Tumbler auf Crushed Ice abseihen und mit einer Haube Crushed Ice abschliessen.
+    en: Strain into the rocks glass over crushed ice and crown with more crushed ice.
+image: caribbean-splashdown.jpg
+source: { ref: booze-on-the-rocks }

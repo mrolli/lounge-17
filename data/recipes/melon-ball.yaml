@@ -1,0 +1,18 @@
+# yaml-language-server: $schema=../../schemas/recipe.json
+id: melon-ball
+name: { de: Melon Ball, en: Melon Ball }
+type: shooter
+technique: stirred
+glass: shot
+ice: none
+ingredients:
+  - { ingredient: vodka, ml: 15 }
+  - { ingredient: melon-liqueur, ml: 7.5 }
+  - { ingredient: orange-juice, ml: 7.5 }
+  - { ingredient: simple-syrup, ml: 6 }
+  - { ingredient: lime-juice, amount: 1, unit: dash }
+steps:
+  - de: Alle Zutaten im Rührglas mit Eis kalt rühren.
+    en: Stir all ingredients with ice in a mixing glass until cold.
+  - de: Ins Shotglas abseihen.
+    en: Strain into the shot glass.

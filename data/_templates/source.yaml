@@ -1,0 +1,5 @@
+# yaml-language-server: $schema=../../schemas/source.json
+id: __ID__
+name: ""
+kind: website
+# url: https://

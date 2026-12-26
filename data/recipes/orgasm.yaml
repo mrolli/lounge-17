@@ -1,0 +1,18 @@
+# yaml-language-server: $schema=../../schemas/recipe.json
+id: orgasm
+name: { de: Orgasm, en: Orgasm }
+type: shooter
+technique: shaken
+glass: shot
+ice: none
+ingredients:
+  - { ingredient: coffee-liqueur, parts: 1 }
+  - { ingredient: amaretto, parts: 1 }
+  - { ingredient: irish-cream, parts: 1 }
+garnish:
+  - { ingredient: whipped-cream }
+steps:
+  - de: Alle Zutaten mit Eis shaken und ins Shotglas abseihen.
+    en: Shake all ingredients with ice and strain into the shot glass.
+  - de: Mit einem Sahnehäubchen krönen.
+    en: Top with a dollop of whipped cream.

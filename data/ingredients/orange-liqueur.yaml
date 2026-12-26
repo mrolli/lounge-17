@@ -1,0 +1,11 @@
+# yaml-language-server: $schema=../../schemas/ingredient.json
+id: orange-liqueur
+name: { de: "Orangenlikör", en: "Orange liqueur" }
+category: liqueur
+tags: [orange]
+brands:
+  - "Cointreau"
+  - "Triple Sec"
+aliases:
+  - "Triple Sec"
+abv: 40

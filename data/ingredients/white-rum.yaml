@@ -1,0 +1,9 @@
+# yaml-language-server: $schema=../../schemas/ingredient.json
+id: white-rum
+name: { de: "Weisser Rum", en: "White rum" }
+category: white-rum
+aliases:
+  - "Light Rum"
+  - "Heller Rum"
+  - "Silver Rum"
+abv: 40

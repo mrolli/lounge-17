@@ -1,0 +1,8 @@
+# yaml-language-server: $schema=../../schemas/ingredient.json
+id: creme-de-menthe
+name: { de: "Crème de Menthe (grün)", en: "Crème de menthe (green)" }
+category: liqueur
+tags: [mint]
+aliases:
+  - "Creme de Menthe"
+abv: 20

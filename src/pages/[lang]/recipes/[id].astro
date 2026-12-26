@@ -1,0 +1,103 @@
+---
+import DrinkImage from "../../../components/DrinkImage.astro";
+import IngredientLines from "../../../components/IngredientLines.astro";
+import { db, drinks, url } from "../../../data/db.ts";
+import Base from "../../../layouts/Base.astro";
+import { iceLabels, t, techniqueDescriptions, techniqueLabels, typeLabels, ui } from "../../../lib/i18n.ts";
+import { attribution, type Drink } from "../../../lib/resolve.ts";
+import { LANGS, type Lang } from "../../../lib/schemas.ts";
+
+export function getStaticPaths() {
+  return LANGS.flatMap((lang) => drinks.map((drink) => ({ params: { lang, id: drink.id }, props: { drink } })));
+}
+
+const { drink } = Astro.props as { drink: Drink };
+const lang = Astro.params.lang as Lang;
+const s = ui[lang];
+const r = drink.recipe;
+const glass = db.glasses.get(r.glass);
+const credit = attribution(db, drink);
+const family = drink.family.filter((f) => f.id !== drink.id);
+---
+
+<Base lang={lang} title={t(drink.name, lang)} path={`recipes/${drink.id}/`}>
+  <article class="recipe">
+    <DrinkImage drink={drink} widths={[340, 680]} sizes="(max-width: 720px) 100vw, 340px" eager />
+    <div>
+      <p class="muted">
+        <a href={url(`${lang}/types/${drink.type}/`)}>{typeLabels[drink.type][lang].one}</a>
+        {drink.variantOf && family[0] && (
+          <>
+            {" "}
+            · {s.variantOf} <a href={url(`${lang}/recipes/${family[0].id}/`)}>{t(family[0].name, lang)}</a>
+          </>
+        )}
+      </p>
+      <h1>
+        {t(drink.name, lang)}
+        {r.status === "draft" && <span class="badge draft">{s.draft}</span>}
+      </h1>
+      <ul class="facts">
+        <li>{s.preparation}: <strong title={techniqueDescriptions[drink.technique][lang]}>{techniqueLabels[drink.technique][lang]}</strong></li>
+        {glass && <li>{s.glass}: <strong>{t(glass.name, lang)}</strong></li>}
+        <li>{s.ice}: <strong>{iceLabels[r.ice][lang]}</strong></li>
+      </ul>
+
+      <h2>{s.ingredients}</h2>
+      <IngredientLines lines={drink.ingredients} lang={lang} />
+
+      {
+        drink.garnish.length > 0 && (
+          <>
+            <h2>{s.garnish}</h2>
+            <IngredientLines lines={drink.garnish} lang={lang} />
+          </>
+        )
+      }
+
+      <h2>{s.preparation}</h2>
+      <ol class="steps">
+        {r.steps.map((step) => <li>{t(step, lang)}</li>)}
+      </ol>
+
+      {drink.notes && <p class="callout">{t(drink.notes, lang)}</p>}
+      {r.status === "draft" && <p class="callout draft">{s.draftHint}</p>}
+
+      {
+        family.length > 0 && !drink.variantOf && (
+          <>
+            <h2>{s.variants}</h2>
+            <ul>
+              {family.map((f) => (
+                <li>
+                  <a href={url(`${lang}/recipes/${f.id}/`)}>{t(f.name, lang)}</a>
+                </li>
+              ))}
+            </ul>
+          </>
+        )
+      }
+
+      {
+        credit && (
+          <p class="attribution">
+            {s.source}:{" "}
+            <a href={url(`${lang}/sources/${credit.source.id}/`)}>{credit.source.name}</a>
+            {credit.url && credit.url !== credit.source.url && (
+              <>
+                {" "}
+                · <a href={credit.url} rel="noopener">{credit.url.replace(/^https?:\/\/(www\.)?/, "")}</a>
+              </>
+            )}
+            {drink.image && (
+              <>
+                {" "}
+                · {s.image}: {r.image_credit ?? credit.source.name}
+              </>
+            )}
+          </p>
+        )
+      }
+    </div>
+  </article>
+</Base>

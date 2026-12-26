@@ -1,0 +1,5 @@
+# yaml-language-server: $schema=../../schemas/ingredient.json
+id: maraschino-cherry
+name: { de: "Cocktailkirsche", en: "Maraschino cherry" }
+category: fruit
+tags: [cherry]

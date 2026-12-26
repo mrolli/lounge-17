@@ -1,0 +1,194 @@
+import type { DrinkType, Ice, Lang, Role, Technique, Text, Unit } from "./schemas.ts";
+
+export const t = (value: Text, lang: Lang): string => value[lang];
+
+type Plural = { one: string; other: string };
+type Labels<K extends string, V = string> = Record<K, Record<Lang, V>>;
+
+export const typeLabels: Labels<DrinkType, Plural> = {
+  cocktail: { de: { one: "Cocktail", other: "Cocktails" }, en: { one: "Cocktail", other: "Cocktails" } },
+  longdrink: {
+    de: { one: "Longdrink", other: "Longdrinks" },
+    en: { one: "Long drink", other: "Long drinks" },
+  },
+  mocktail: { de: { one: "Mocktail", other: "Mocktails" }, en: { one: "Mocktail", other: "Mocktails" } },
+  shooter: { de: { one: "Shooter", other: "Shooters" }, en: { one: "Shooter", other: "Shooters" } },
+  shot: { de: { one: "Shot", other: "Shots" }, en: { one: "Shot", other: "Shots" } },
+  punch: { de: { one: "Bowle", other: "Bowlen" }, en: { one: "Punch", other: "Punches" } },
+  hot: { de: { one: "Heissgetränk", other: "Heissgetränke" }, en: { one: "Hot drink", other: "Hot drinks" } },
+};
+
+export const techniqueLabels: Labels<Technique> = {
+  shaken: { de: "geshakt", en: "shaken" },
+  stirred: { de: "gerührt", en: "stirred" },
+  built: { de: "im Glas gebaut", en: "built" },
+  layered: { de: "geschichtet", en: "layered" },
+  blended: { de: "gemixt (Blender)", en: "blended" },
+  muddled: { de: "gestampft", en: "muddled" },
+  thrown: { de: "geworfen", en: "thrown" },
+  swizzled: { de: "geswizzelt", en: "swizzled" },
+};
+
+export const techniqueDescriptions: Labels<Technique> = {
+  shaken: {
+    de: "Zutaten mit reichlich Eis 10–15 Sekunden kräftig im Shaker schütteln, dann abseihen.",
+    en: "Shake the ingredients hard with plenty of ice for 10–15 seconds, then strain.",
+  },
+  stirred: {
+    de: "Zutaten im Rührglas mit Eis ruhig rühren, bis sie gekühlt und leicht verdünnt sind.",
+    en: "Stir the ingredients gently with ice in a mixing glass until chilled and slightly diluted.",
+  },
+  built: {
+    de: "Zutaten direkt im Servierglas über Eis eingiessen.",
+    en: "Pour the ingredients directly into the serving glass over ice.",
+  },
+  layered: {
+    de: "Zutaten nach Dichte (schwerste zuerst) langsam über einen Barlöffel ins Glas giessen.",
+    en: "Pour the ingredients slowly over the back of a bar spoon, densest first.",
+  },
+  blended: {
+    de: "Zutaten mit Eis im Blender pürieren.",
+    en: "Blend the ingredients with ice.",
+  },
+  muddled: {
+    de: "Früchte oder Kräuter im Glas oder Shaker mit dem Stössel andrücken.",
+    en: "Press fruit or herbs with a muddler in the glass or shaker.",
+  },
+  thrown: {
+    de: "Den Drink mehrmals in hohem Bogen zwischen zwei Gefässen hin- und hergiessen.",
+    en: "Pour the drink back and forth between two vessels from a height.",
+  },
+  swizzled: {
+    de: "Mit dem Swizzle-Stick auf Crushed Ice quirlen, bis das Glas beschlägt.",
+    en: "Spin a swizzle stick through crushed ice until the glass frosts.",
+  },
+};
+
+export const iceLabels: Labels<Ice> = {
+  none: { de: "ohne Eis", en: "no ice" },
+  cubes: { de: "Eiswürfel", en: "ice cubes" },
+  crushed: { de: "Crushed Ice", en: "crushed ice" },
+  block: { de: "grosser Eiswürfel", en: "large ice cube" },
+};
+
+export const unitLabels: Labels<Unit, Plural> = {
+  dash: { de: { one: "Dash", other: "Dashes" }, en: { one: "dash", other: "dashes" } },
+  barspoon: { de: { one: "Barlöffel", other: "Barlöffel" }, en: { one: "bar spoon", other: "bar spoons" } },
+  teaspoon: { de: { one: "TL", other: "TL" }, en: { one: "tsp", other: "tsp" } },
+  tablespoon: { de: { one: "EL", other: "EL" }, en: { one: "tbsp", other: "tbsp" } },
+  piece: { de: { one: "", other: "" }, en: { one: "", other: "" } },
+  wedge: { de: { one: "Schnitz", other: "Schnitze" }, en: { one: "wedge", other: "wedges" } },
+  slice: { de: { one: "Scheibe", other: "Scheiben" }, en: { one: "slice", other: "slices" } },
+  wheel: { de: { one: "Rad", other: "Räder" }, en: { one: "wheel", other: "wheels" } },
+  twist: { de: { one: "Zeste", other: "Zesten" }, en: { one: "twist", other: "twists" } },
+  leaf: { de: { one: "Blatt", other: "Blätter" }, en: { one: "leaf", other: "leaves" } },
+  sprig: { de: { one: "Zweig", other: "Zweige" }, en: { one: "sprig", other: "sprigs" } },
+  pinch: { de: { one: "Prise", other: "Prisen" }, en: { one: "pinch", other: "pinches" } },
+  scoop: { de: { one: "Kugel", other: "Kugeln" }, en: { one: "scoop", other: "scoops" } },
+};
+
+export const roleLabels: Labels<Role> = {
+  top: { de: "auffüllen", en: "top up" },
+  float: { de: "floaten", en: "float" },
+  rinse: { de: "Glas ausspülen", en: "rinse" },
+  rim: { de: "Rand", en: "rim" },
+};
+
+export const partLabels: Record<Lang, Plural> = {
+  de: { one: "Teil", other: "Teile" },
+  en: { one: "part", other: "parts" },
+};
+
+export const ui = {
+  de: {
+    siteTitle: "Cocktail Lounge 17",
+    tagline: "Unsere Cocktail-Sammlung",
+    search: "Suche",
+    searchPlaceholder: "Zutat, Spirituose, Geschmack … (z. B. Rum, Maracuja)",
+    filterType: "Art",
+    filterTechnique: "Zubereitung",
+    all: "Alle",
+    results: (n: number) => (n === 1 ? "1 Drink" : `${n} Drinks`),
+    noResults: "Keine Drinks gefunden.",
+    mixMode: "Was kann ich mixen?",
+    mixModeHint:
+      "Wähle die Zutaten, die du zu Hause hast. Angezeigt werden nur Drinks, die du komplett mixen kannst.",
+    myBar: "Meine Bar",
+    clear: "Zurücksetzen",
+    ingredients: "Zutaten",
+    garnish: "Deko",
+    preparation: "Zubereitung",
+    glass: "Glas",
+    ice: "Eis",
+    notes: "Notizen",
+    source: "Quelle",
+    image: "Bild",
+    variants: "Varianten",
+    variantOf: "Variante von",
+    or: "oder",
+    optional: "optional",
+    draft: "Entwurf",
+    draftHint: "Dieses Rezept ist noch nicht überprüft.",
+    types: "Arten",
+    allIngredients: "Alle Zutaten",
+    usedIn: "Verwendet in",
+    sources: "Quellen",
+    book: "Buch (PDF)",
+    bookIntro: "Die ganze Sammlung als druckbares Cocktailbuch.",
+    bookFormats: {
+      a5: "A5, ein Rezept pro Seite",
+      a4: "A4, zwei Rezepte pro Seite",
+      "a5-binder": "A5-Ordner: auf A4 doppelseitig drucken (lange Kante), halbieren, stapeln, lochen",
+    },
+    home: "Start",
+    language: "Sprache",
+    brands: "z. B.",
+    recipes: (n: number) => (n === 1 ? "1 Rezept" : `${n} Rezepte`),
+  },
+  en: {
+    siteTitle: "Cocktail Lounge 17",
+    tagline: "Our cocktail collection",
+    search: "Search",
+    searchPlaceholder: "Ingredient, spirit, flavour … (e.g. rum, passion fruit)",
+    filterType: "Type",
+    filterTechnique: "Technique",
+    all: "All",
+    results: (n: number) => (n === 1 ? "1 drink" : `${n} drinks`),
+    noResults: "No drinks found.",
+    mixMode: "What can I mix?",
+    mixModeHint: "Pick the ingredients you have at home. Only drinks you can make completely are shown.",
+    myBar: "My bar",
+    clear: "Reset",
+    ingredients: "Ingredients",
+    garnish: "Garnish",
+    preparation: "Preparation",
+    glass: "Glass",
+    ice: "Ice",
+    notes: "Notes",
+    source: "Source",
+    image: "Image",
+    variants: "Variants",
+    variantOf: "Variant of",
+    or: "or",
+    optional: "optional",
+    draft: "Draft",
+    draftHint: "This recipe has not been reviewed yet.",
+    types: "Types",
+    allIngredients: "All ingredients",
+    usedIn: "Used in",
+    sources: "Sources",
+    book: "Book (PDF)",
+    bookIntro: "The whole collection as a printable cocktail book.",
+    bookFormats: {
+      a5: "A5, one recipe per page",
+      a4: "A4, two recipes per page",
+      "a5-binder": "A5 binder: print on A4 duplex (long edge), cut in half, stack, punch",
+    },
+    home: "Home",
+    language: "Language",
+    brands: "e.g.",
+    recipes: (n: number) => (n === 1 ? "1 recipe" : `${n} recipes`),
+  },
+} as const;
+
+export type Ui = (typeof ui)[Lang];

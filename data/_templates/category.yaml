@@ -1,0 +1,4 @@
+# yaml-language-server: $schema=../../schemas/category.json
+id: __ID__
+# parent: spirit
+name: { de: "", en: "" }

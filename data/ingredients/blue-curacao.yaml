@@ -1,0 +1,8 @@
+# yaml-language-server: $schema=../../schemas/ingredient.json
+id: blue-curacao
+name: { de: "Blue Curaçao", en: "Blue curaçao" }
+category: liqueur
+tags: [orange]
+aliases:
+  - "Blue Curacao"
+abv: 20

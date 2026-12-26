@@ -1,0 +1,20 @@
+# yaml-language-server: $schema=../../schemas/recipe.json
+id: jamaican-me-crazy
+name: { de: Jamaican Me Crazy, en: Jamaican Me Crazy }
+type: cocktail
+technique: shaken
+glass: rocks
+ice: cubes
+ingredients:
+  - { ingredient: white-rum, ml: 30 }
+  - { ingredient: coconut-rum, ml: 30 }
+  - { ingredient: banana-liqueur, ml: 30 }
+  - { ingredient: pineapple-juice, ml: 30 }
+  - { ingredient: cranberry-juice, ml: 22.5 }
+steps:
+  - de: Alle Zutaten mit Eis kräftig shaken.
+    en: Shake all ingredients hard with ice.
+  - de: In den Tumbler auf frisches Eis abseihen.
+    en: Strain into the rocks glass over fresh ice.
+image: jamaican-me-crazy.jpg
+source: { ref: booze-on-the-rocks }

@@ -1,0 +1,9 @@
+# yaml-language-server: $schema=../../schemas/ingredient.json
+id: banana-liqueur
+name: { de: "Bananenlikör", en: "Banana liqueur" }
+category: liqueur
+tags: [banana]
+aliases:
+  - "Crème de Banane"
+  - "Creme de Banane"
+abv: 20

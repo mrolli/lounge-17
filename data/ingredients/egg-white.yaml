@@ -1,0 +1,4 @@
+# yaml-language-server: $schema=../../schemas/ingredient.json
+id: egg-white
+name: { de: "Eiweiss", en: "Egg white" }
+category: dairy

@@ -1,0 +1,23 @@
+# yaml-language-server: $schema=../../schemas/recipe.json
+id: sex-in-the-jungle
+name: { de: Sex in the Jungle, en: Sex in the Jungle }
+type: cocktail
+technique: shaken
+glass: pint
+ice: cubes
+ingredients:
+  - { ingredient: white-rum, ml: 30 }
+  - { ingredient: vodka, ml: 30 }
+  - { ingredient: melon-liqueur, ml: 30 }
+  - { ingredient: blue-curacao, ml: 15 }
+  - { ingredient: orange-juice, ml: 30 }
+  - { ingredient: pineapple-juice, ml: 90 }
+garnish:
+  - { ingredient: orange, amount: 1, unit: wheel }
+steps:
+  - de: Alle Zutaten mit Eis kräftig shaken.
+    en: Shake all ingredients hard with ice.
+  - de: Ins Pint-Glas auf frisches Eis abseihen und mit dem Orangenrad dekorieren.
+    en: Strain into the pint glass over fresh ice and garnish with the orange wheel.
+image: sex-in-the-jungle.jpg
+source: { ref: booze-on-the-rocks }

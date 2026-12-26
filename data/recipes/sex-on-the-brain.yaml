@@ -1,0 +1,23 @@
+# yaml-language-server: $schema=../../schemas/recipe.json
+id: sex-on-the-brain
+name: { de: Sex on the Brain, en: Sex on the Brain }
+type: cocktail
+technique: shaken
+glass: pint
+ice: cubes
+ingredients:
+  - { ingredient: vodka, ml: 30 }
+  - { ingredient: peach-schnapps, ml: 30 }
+  - { ingredient: melon-liqueur, ml: 30 }
+  - { ingredient: orange-juice, ml: 60 }
+  - { ingredient: pineapple-juice, ml: 60 }
+  - { ingredient: grenadine, ml: 15 }
+garnish:
+  - { ingredient: maraschino-cherry, amount: 1, unit: piece }
+steps:
+  - de: Alle Zutaten ausser Grenadine mit Eis shaken und ins Pint-Glas auf frisches Eis abseihen.
+    en: Shake all ingredients except the grenadine with ice and strain into the pint glass over fresh ice.
+  - de: Grenadine langsam hineingiessen, sodass sie absinkt, und mit der Kirsche dekorieren.
+    en: Slowly pour in the grenadine so it sinks and garnish with the cherry.
+image: sex-on-the-brain.jpg
+source: { ref: booze-on-the-rocks }

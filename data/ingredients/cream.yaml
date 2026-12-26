@@ -1,0 +1,9 @@
+# yaml-language-server: $schema=../../schemas/ingredient.json
+id: cream
+name: { de: "Rahm", en: "Cream" }
+category: dairy
+tags: [cream]
+aliases:
+  - "Sahne"
+  - "Vollrahm"
+  - "Heavy Cream"

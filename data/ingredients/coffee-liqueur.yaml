@@ -1,0 +1,10 @@
+# yaml-language-server: $schema=../../schemas/ingredient.json
+id: coffee-liqueur
+name: { de: "Kaffeelikör", en: "Coffee liqueur" }
+category: liqueur
+tags: [coffee]
+brands:
+  - "Kahlúa"
+aliases:
+  - "Kahlua"
+abv: 20

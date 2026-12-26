@@ -1,0 +1,24 @@
+# yaml-language-server: $schema=../../schemas/recipe.json
+id: blue-daddy
+name: { de: Blue Daddy, en: Blue Daddy }
+type: cocktail
+technique: shaken
+glass: highball
+ice: cubes
+ingredients:
+  - { ingredient: vodka, ml: 50 }
+  - { ingredient: blue-curacao, ml: 20 }
+  - { ingredient: grenadine, ml: 20 }
+  - { ingredient: lime-juice, ml: 20 }
+  - { ingredient: maracuja-juice, ml: 50 }
+  - { ingredient: angostura, amount: 2, unit: dash }
+garnish:
+  - ingredient: lime
+    amount: 2
+    unit: wedge
+    note: { de: Achtel, en: eighths }
+steps:
+  - de: Alle Zutaten mit Eis kräftig shaken.
+    en: Shake all ingredients hard with ice.
+  - de: Ins Glas auf frische Eiswürfel abseihen und mit den Limettenachteln dekorieren.
+    en: Strain into the glass over fresh ice cubes and garnish with the lime eighths.

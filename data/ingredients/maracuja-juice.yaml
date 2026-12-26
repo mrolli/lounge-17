@@ -1,0 +1,9 @@
+# yaml-language-server: $schema=../../schemas/ingredient.json
+id: maracuja-juice
+name: { de: "Maracujanektar", en: "Passion fruit nectar" }
+category: juice
+tags: [maracuja]
+aliases:
+  - "Maracujasaft"
+  - "Maracuja-Nektar"
+  - "Passion fruit juice"

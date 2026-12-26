@@ -1,0 +1,5 @@
+# yaml-language-server: $schema=../../schemas/tag.json
+id: elderflower
+name: { de: "Holunderblüte", en: "Elderflower" }
+aliases:
+  - "Holunder"

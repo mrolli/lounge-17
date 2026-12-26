@@ -1,0 +1,9 @@
+# yaml-language-server: $schema=../../schemas/ingredient.json
+id: angostura
+name: { de: "Angostura Bitters", en: "Angostura bitters" }
+category: bitters
+brands:
+  - "Angostura"
+aliases:
+  - "Aromatic Bitters"
+abv: 44.7

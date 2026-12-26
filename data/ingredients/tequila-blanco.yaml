@@ -1,0 +1,9 @@
+# yaml-language-server: $schema=../../schemas/ingredient.json
+id: tequila-blanco
+name: { de: "Tequila Blanco", en: "Blanco tequila" }
+category: tequila
+aliases:
+  - "Silver Tequila"
+  - "Tequila Silver"
+  - "Weisser Tequila"
+abv: 38

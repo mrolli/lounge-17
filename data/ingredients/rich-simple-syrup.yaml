@@ -1,0 +1,6 @@
+# yaml-language-server: $schema=../../schemas/ingredient.json
+id: rich-simple-syrup
+name: { de: "Zuckersirup 2:1", en: "Rich simple syrup" }
+category: syrup
+aliases:
+  - "Rich Syrup"

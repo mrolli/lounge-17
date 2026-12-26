@@ -1,0 +1,5 @@
+# yaml-language-server: $schema=../../schemas/ingredient.json
+id: lemon-juice
+name: { de: "Zitronensaft", en: "Lemon juice" }
+category: juice
+tags: [lemon]

@@ -1,0 +1,7 @@
+# yaml-language-server: $schema=../../schemas/ingredient.json
+id: spiced-rum
+name: { de: "Spiced Rum", en: "Spiced rum" }
+category: spiced-rum
+brands:
+  - "Captain Morgan Original Spiced Gold"
+abv: 35

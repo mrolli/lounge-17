@@ -1,0 +1,23 @@
+# yaml-language-server: $schema=../../schemas/recipe.json
+id: big-bang
+name: { de: Big Bang, en: Big Bang }
+type: shooter
+technique: shaken
+glass: rocks
+ice: none
+ingredients:
+  - { ingredient: overproof-rum, ml: 30 }
+  - { ingredient: dark-rum, ml: 30 }
+  - { ingredient: orange-juice, ml: 30 }
+  - { ingredient: pineapple-juice, ml: 15 }
+  - { ingredient: orange-liqueur, ml: 7 }
+  - { ingredient: simple-syrup, ml: 7 }
+  - { ingredient: orange-bitters, amount: 1, unit: dash }
+steps:
+  - de: Alle Zutaten mit Eis kräftig shaken.
+    en: Shake all ingredients hard with ice.
+  - de: Ohne Eis ins Glas abseihen und auf Ex trinken (oder teilen).
+    en: Strain into the glass without ice and down it (or share it).
+notes:
+  de: "Orangenlikör im Original: Cointreau."
+  en: "Orange liqueur in the original: Cointreau."

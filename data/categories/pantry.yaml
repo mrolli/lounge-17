@@ -1,0 +1,4 @@
+# yaml-language-server: $schema=../../schemas/category.json
+id: pantry
+name: { de: "Vorrat", en: "Pantry" }
+order: 9

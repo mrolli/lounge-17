@@ -1,0 +1,8 @@
+# yaml-language-server: $schema=../../schemas/ingredient.json
+id: creme-de-cacao
+name: { de: "Crème de Cacao (weiss)", en: "Crème de cacao (white)" }
+category: liqueur
+tags: [chocolate]
+aliases:
+  - "Creme de Cacao"
+abv: 20

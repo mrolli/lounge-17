@@ -1,0 +1,16 @@
+# yaml-language-server: $schema=../../schemas/recipe.json
+id: b52
+name: { de: B52, en: B-52 }
+type: shooter
+technique: layered
+glass: shot
+ice: none
+ingredients:
+  - { ingredient: coffee-liqueur, parts: 1 }
+  - { ingredient: irish-cream, parts: 1 }
+  - { ingredient: grand-marnier, parts: 1 }
+steps:
+  - de: Kaffeelikör ins Shotglas giessen.
+    en: Pour the coffee liqueur into the shot glass.
+  - de: Irish Cream und dann Grand Marnier langsam über einen Barlöffel darüberschichten.
+    en: Layer the Irish cream and then the Grand Marnier slowly over a bar spoon.

@@ -1,0 +1,28 @@
+# yaml-language-server: $schema=../../schemas/recipe.json
+id: kentucky-buck
+name: { de: Kentucky Buck, en: Kentucky Buck }
+type: longdrink
+technique: muddled
+glass: highball
+ice: cubes
+ingredients:
+  - ingredient: strawberry
+    amount: 1
+    unit: piece
+    note: { de: geviertelt, en: quartered }
+  - { ingredient: bourbon, ml: 60 }
+  - { ingredient: lemon-juice, ml: 15 }
+  - { ingredient: rich-simple-syrup, ml: 15 }
+  - { ingredient: angostura, amount: 2, unit: dash }
+  - { ingredient: ginger-beer, ml: 90, role: top }
+garnish:
+  - { ingredient: lemon, amount: 1, unit: wheel }
+steps:
+  - de: Erdbeere im Shaker andrücken.
+    en: Muddle the strawberry in the shaker.
+  - de: Bourbon, Zitronensaft, Sirup und Bitters dazugeben, mit Eis shaken.
+    en: Add the bourbon, lemon juice, syrup and bitters and shake with ice.
+  - de: Ins Highball-Glas auf frisches Eis abseihen, mit Ginger Beer auffüllen und mit dem Zitronenrad dekorieren.
+    en: Strain into the highball glass over fresh ice, top up with ginger beer and garnish with the lemon wheel.
+image: kentucky-buck.jpg
+source: { ref: booze-on-the-rocks }

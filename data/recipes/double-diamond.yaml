@@ -1,0 +1,21 @@
+# yaml-language-server: $schema=../../schemas/recipe.json
+id: double-diamond
+name: { de: Double Diamond, en: Double Diamond }
+type: cocktail
+technique: layered
+glass: tulip
+ice: cubes
+ingredients:
+  - { ingredient: blue-curacao, ml: 30 }
+  - { ingredient: pineapple-juice, ml: 60 }
+  - { ingredient: vodka, ml: 45 }
+  - { ingredient: lemon-lime-soda, ml: 120, role: top }
+steps:
+  - de: Blue Curaçao ins Glas giessen und das Glas mit Eis füllen.
+    en: Pour the blue curaçao into the glass and fill the glass with ice.
+  - de: Ananassaft und Wodka verrühren und langsam über einen Barlöffel darüberschichten.
+    en: Mix the pineapple juice and vodka and layer them slowly over a bar spoon.
+  - de: Vorsichtig mit Zitronenlimonade auffüllen.
+    en: Carefully top up with the lemon-lime soda.
+image: double-diamond.jpg
+source: { ref: booze-on-the-rocks }

@@ -1,0 +1,6 @@
+# yaml-language-server: $schema=../../schemas/ingredient.json
+id: cherry-liqueur
+name: { de: "Kirschlikör", en: "Cherry liqueur" }
+category: liqueur
+tags: [cherry]
+abv: 20

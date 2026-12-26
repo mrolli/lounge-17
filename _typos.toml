@@ -1,0 +1,11 @@
+[files]
+# German text (recipes, UI labels) is not spell-checked against English
+extend-exclude = [
+  "pnpm-lock.yaml",
+  "temp/",
+  "schemas/",
+  "data/",
+  "src/lib/i18n.ts",
+  "scripts/export-book-data.ts",
+  "*.svg",
+]

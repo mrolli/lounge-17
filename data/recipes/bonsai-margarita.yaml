@@ -1,0 +1,25 @@
+# yaml-language-server: $schema=../../schemas/recipe.json
+id: bonsai-margarita
+name: { de: Bonsai Margarita, en: Bonsai Margarita }
+type: cocktail
+technique: shaken
+glass: rocks
+ice: cubes
+ingredients:
+  - { ingredient: tequila-blanco, ml: 45 }
+  - { ingredient: melon-liqueur, ml: 30 }
+  - { ingredient: orange-liqueur, ml: 15 }
+  - { ingredient: lime-juice, ml: 15 }
+  - { ingredient: powdered-sugar, amount: 1, unit: tablespoon }
+garnish:
+  - { ingredient: salt, role: rim }
+  - { ingredient: orange, amount: 1, unit: twist }
+steps:
+  - de: Den Glasrand mit Limettensaft befeuchten und in Salz drehen.
+    en: Moisten the rim of the glass with lime juice and dip it in salt.
+  - de: Alle Zutaten mit Eis kräftig shaken, bis sich der Zucker gelöst hat.
+    en: Shake all ingredients hard with ice until the sugar has dissolved.
+  - de: In den Tumbler auf frisches Eis abseihen und mit der Orangenzeste dekorieren.
+    en: Strain into the rocks glass over fresh ice and garnish with the orange twist.
+image: bonsai-margarita.jpg
+source: { ref: booze-on-the-rocks }

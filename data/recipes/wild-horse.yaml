@@ -1,0 +1,35 @@
+# yaml-language-server: $schema=../../schemas/recipe.json
+id: wild-horse
+name: { de: Wild Horse, en: Wild Horse }
+type: cocktail
+technique: shaken
+glass: hurricane
+ice: cubes
+ingredients:
+  - ingredient: lime
+    amount: 3
+    unit: wedge
+    note: { de: "Achtel, ausgepresst und ins Glas", en: "eighths, squeezed into the glass" }
+  - { ingredient: maracuja-syrup, ml: 30 }
+  - { ingredient: lemon-juice, ml: 10 }
+  - { ingredient: bourbon, ml: 50 }
+  - { ingredient: maracuja-juice, ml: 100 }
+  - { ingredient: melon-liqueur, ml: 20 }
+garnish:
+  - { ingredient: overproof-rum, ml: 10, role: float }
+  - { ingredient: peach, amount: 0.5, unit: piece }
+steps:
+  - de: Limettenachtel über dem Glas auspressen und hineingeben, Glas mit Eis füllen.
+    en: Squeeze the lime eighths over the glass, drop them in and fill the glass with ice.
+  - de: Übrige Zutaten mit Eis kräftig shaken und ins Glas abseihen.
+    en: Shake the remaining ingredients hard with ice and strain into the glass.
+  - de: Hochprozentigen Rum vorsichtig obenauf floaten und mit dem halben Pfirsich dekorieren.
+    en: Gently float the overproof rum on top and garnish with the peach half.
+variants:
+  - id: wild-passion
+    name: { de: Wild Passion, en: Wild Passion }
+    replace: { bourbon: dark-rum }
+source:
+  ref: youtube
+  url: https://www.youtube.com/watch?v=PkKiYPluWRc
+status: draft

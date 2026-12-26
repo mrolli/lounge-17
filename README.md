@@ -1,0 +1,88 @@
+# Cocktail Lounge 17
+
+Our cocktail collection as a bilingual (DE/EN) static website with ingredient
+search, plus a printable cocktail book (PDF) in three formats.
+
+- **Data**: YAML files in `data/`, the single source of truth.
+- **Site**: [Astro](https://astro.build), deployed to GitHub Pages.
+- **Book**: [Typst](https://typst.app), built from the same data.
+
+## Development Environment
+
+Everything (Node, pnpm, Typst, pdfcpu, ImageMagick, language servers, git hooks)
+comes from [devenv](https://devenv.sh):
+
+```sh
+devenv shell        # enter the environment (installs node_modules, git hooks)
+devenv up           # run the dev server at http://localhost:4321
+devenv test         # all git hooks + data check + type check + unit tests
+```
+
+| Command | What it does |
+| --- | --- |
+| `pnpm dev` / `bar-dev` | Astro dev server |
+| `pnpm check:data` | validate `data/` (schemas, references, images) |
+| `pnpm check` | data check + `astro check` |
+| `pnpm test` | unit tests (vitest) |
+| `pnpm schemas` | regenerate `schemas/*.json` (editor autocomplete) |
+| `pnpm book` / `bar-book` | build the 6 PDFs into `public/book/` |
+| `pnpm build` | book + site into `dist/` |
+| `bar-new <kind> <id>` | create a data file from `data/_templates/` |
+
+Set `BOOK_INCLUDE_DRAFTS=1` to include recipes with `status: draft` in the book.
+
+## Data model
+
+```
+data/
+├─ categories/   what an ingredient IS – a tree (Spirits › Rum › Dark rum)
+├─ tags/         what it TASTES of – flat (maracuja, lime, coconut …)
+├─ ingredients/  each with one category, tags, aliases, brands
+├─ glasses/      name + icon
+├─ sources/      attribution (channels, books, people)
+└─ recipes/      ingredients by id, amounts in ml, steps in DE + EN
+```
+
+- File name = `id` (kebab-case). All text is `{ de: …, en: … }`.
+- Amounts: `ml`, `parts` (shooters), or `amount` + `unit` (dash, barspoon, wedge …).
+- `alternatives: [bourbon]` – "dark rum **or** bourbon"; search matches either.
+- `role: top | float | rinse | rim` – e.g. "top up with soda".
+- `variants:` – a named copy with ingredient replacements (Wild Horse → Wild Passion).
+- `status: draft` – shown with a badge on the site, left out of the book.
+- Images: `src/assets/drinks/<file>`, credited to the recipe's `source`.
+
+Every data file starts with a `yaml-language-server` modeline pointing to the
+generated JSON schema, so any editor with yaml-language-server offers
+autocomplete (including all existing ingredient ids) and validation.
+
+### Search
+
+A search chip is an ingredient, a category or a tag. A drink matches when it
+contains every chip (AND); categories include their whole subtree, so *Rum*
+matches white, dark, spiced … rum. Garnish does not count.
+
+"What can I mix?" shows only drinks whose required ingredients (any
+alternative suffices) are all ticked in *My bar* (stored in the browser).
+
+## Book formats
+
+| File | Format |
+| --- | --- |
+| `cocktail-book-<lang>-a5.pdf` | A5, one recipe per page |
+| `cocktail-book-<lang>-a4.pdf` | A4, two recipes per page |
+| `cocktail-book-<lang>-a5-binder.pdf` | A5 binder pages, imposed on A4 |
+
+**Binder**: print duplex, *flip on long edge*, at 100 % (no scaling). Cut the
+stack in half along the cut marks, put the right pile under the left pile – the pages are now in
+order. Clip or punch on the wide (inner) margin (40 mm, room for binder clips).
+
+## Deployment
+
+Pushing to `main` runs `.github/workflows/deploy.yml`: `devenv test`, then
+`pnpm build`, then deploys `dist/` to GitHub Pages (enable *Settings → Pages →
+Source: GitHub Actions* once). Tagging `v*` also attaches the PDFs to a release.
+
+## Credits
+
+Recipes and images marked with *Booze On The Rocks* are used with the kind
+permission of [Booze On The Rocks](https://www.youtube.com/@BoozeOnTheRocks).

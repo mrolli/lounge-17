@@ -1,0 +1,10 @@
+# yaml-language-server: $schema=../../schemas/ingredient.json
+id: lemon-lime-soda
+name: { de: "Zitronenlimonade", en: "Lemon-lime soda" }
+category: soda
+tags: [lemon, lime]
+brands:
+  - "Sprite"
+  - "7UP"
+aliases:
+  - "Sprite"

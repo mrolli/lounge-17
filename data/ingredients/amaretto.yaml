@@ -1,0 +1,8 @@
+# yaml-language-server: $schema=../../schemas/ingredient.json
+id: amaretto
+name: { de: "Amaretto", en: "Amaretto" }
+category: liqueur
+tags: [almond]
+brands:
+  - "Disaronno"
+abv: 28

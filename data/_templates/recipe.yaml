@@ -1,0 +1,16 @@
+# yaml-language-server: $schema=../../schemas/recipe.json
+id: __ID__
+name: { de: "", en: "" }
+type: cocktail
+technique: shaken
+glass: cocktail
+ice: cubes
+ingredients:
+  - { ingredient: vodka, ml: 40 }
+garnish: []
+steps:
+  - de: ""
+    en: ""
+# image: __ID__.jpg
+# source: { ref: booze-on-the-rocks, url: "" }
+status: draft

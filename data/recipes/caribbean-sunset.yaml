@@ -1,0 +1,28 @@
+# yaml-language-server: $schema=../../schemas/recipe.json
+id: caribbean-sunset
+name: { de: Caribbean Sunset, en: Caribbean Sunset }
+type: cocktail
+technique: built
+glass: pint
+ice: cubes
+ingredients:
+  - { ingredient: vodka, ml: 45 }
+  - { ingredient: coconut-rum, ml: 45 }
+  - { ingredient: orange-juice, ml: 60 }
+  - { ingredient: pineapple-juice, ml: 60 }
+  - { ingredient: blue-curacao, ml: 15 }
+garnish:
+  - { ingredient: orange, amount: 1, unit: wheel }
+steps:
+  - de: Glas mit Eis füllen, Wodka, Kokosrum und die Säfte eingiessen und kurz verrühren.
+    en: Fill the glass with ice, pour in the vodka, coconut rum and juices and stir briefly.
+  - de: Blue Curaçao langsam darübergiessen, sodass er absinkt und einen Farbverlauf bildet.
+    en: Slowly pour the blue curaçao on top so it sinks and creates a colour gradient.
+  - de: Mit dem Orangenrad dekorieren.
+    en: Garnish with the orange wheel.
+notes:
+  de: "In der Vorlage als «layered?» markiert – Schichtung prüfen."
+  en: "Marked as \"layered?\" in the original notes – check the layering."
+image: caribbean-sunset.jpg
+source: { ref: booze-on-the-rocks }
+status: draft

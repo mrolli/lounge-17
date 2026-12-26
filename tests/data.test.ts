@@ -1,0 +1,150 @@
+import { cpSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import { afterEach, describe, expect, it } from "vitest";
+import { DataError, loadDb } from "../src/lib/load.ts";
+import {
+  canMix,
+  categoryDescendants,
+  drinkKeys,
+  expandDrinks,
+  formatMl,
+  formatQuantity,
+  matchesAll,
+  requiredGroups,
+} from "../src/lib/resolve.ts";
+import { buildSearchIndex } from "../src/lib/search-index.ts";
+
+const root = process.cwd();
+const db = loadDb(root);
+const drinks = expandDrinks(db);
+const search = (...query: string[]) =>
+  drinks
+    .filter((d) => matchesAll(drinkKeys(db, d), query))
+    .map((d) => d.id)
+    .sort();
+
+describe("category tree", () => {
+  it("expands a category to its subtree", () => {
+    const rum = categoryDescendants(db, "rum");
+    expect(rum).toContain("dark-rum");
+    expect(rum).toContain("white-rum");
+    expect(rum).not.toContain("vodka");
+    expect(categoryDescendants(db, "spirit")).toContain("bourbon");
+  });
+});
+
+describe("ingredient search", () => {
+  it("rum + maracuja finds the Wild Passion variant but no vodka drink", () => {
+    const hits = search("c:rum", "t:maracuja");
+    expect(hits).toContain("wild-passion");
+    expect(hits).not.toContain("blue-daddy");
+    expect(hits).not.toContain("wild-horse");
+  });
+
+  it("bourbon + maracuja finds Wild Horse", () => {
+    expect(search("c:bourbon", "t:maracuja")).toEqual(["wild-horse"]);
+  });
+
+  it("alternatives count: bourbon finds the Amaretto Limoncello Sour", () => {
+    expect(search("c:bourbon")).toContain("amaretto-limoncello-sour");
+    expect(search("c:rum")).toContain("amaretto-limoncello-sour");
+  });
+
+  it("whiskey includes bourbon and flavoured whiskey", () => {
+    const hits = search("c:whiskey");
+    expect(hits).toContain("kentucky-buck");
+    expect(hits).toContain("cinnamon-campfire");
+  });
+
+  it("garnish does not count as an ingredient", () => {
+    // Wild Horse is garnished with overproof rum but contains no rum itself
+    expect(search("c:overproof-rum")).not.toContain("wild-horse");
+  });
+});
+
+describe("what can I mix?", () => {
+  it("needs every required ingredient, any alternative suffices", () => {
+    const sour = drinks.find((d) => d.id === "amaretto-limoncello-sour");
+    if (!sour) throw new Error("missing recipe");
+    const groups = requiredGroups(sour);
+    const base = ["amaretto", "limoncello", "lemon-juice", "egg-white", "angostura"];
+    expect(canMix(groups, new Set([...base, "bourbon"]))).toBe(true);
+    expect(canMix(groups, new Set([...base, "dark-rum"]))).toBe(true);
+    expect(canMix(groups, new Set(base))).toBe(false);
+  });
+});
+
+describe("formatting", () => {
+  it("shows cl in German and cl + oz in English", () => {
+    expect(formatMl(45, "de")).toBe("4.5 cl");
+    expect(formatMl(45, "en")).toBe("4.5 cl · 1½ oz");
+    expect(formatMl(22.5, "en")).toBe("2.25 cl · ¾ oz");
+  });
+
+  it("formats parts and units with plurals", () => {
+    const line = { ingredient: "x", alternatives: [], optional: false };
+    expect(formatQuantity({ ...line, parts: 1 }, "de")).toBe("1 Teil");
+    expect(formatQuantity({ ...line, amount: 2, unit: "dash" }, "en")).toBe("2 dashes");
+    expect(formatQuantity({ ...line, amount: 0.5, unit: "piece" }, "de")).toBe("½");
+  });
+});
+
+describe("search index", () => {
+  it("contains every drink and offers rum as a category term", () => {
+    const index = buildSearchIndex(db, drinks);
+    expect(index.drinks).toHaveLength(drinks.length);
+    const rum = index.terms.find((t) => t.key === "c:rum");
+    expect(rum?.count).toBeGreaterThan(5);
+    expect(index.terms.find((t) => t.key === "t:maracuja")?.aliases).toContain("Passionsfrucht");
+  });
+});
+
+describe("integrity checks", () => {
+  let tmp: string | undefined;
+  afterEach(() => {
+    if (tmp) rmSync(tmp, { recursive: true, force: true });
+  });
+
+  const broken = (mutate: (dir: string) => void): string[] => {
+    tmp = mkdtempSync(join(tmpdir(), "cocktail-lounge-17-"));
+    cpSync(join(root, "data"), join(tmp, "data"), { recursive: true });
+    cpSync(join(root, "src/assets/drinks"), join(tmp, "src/assets/drinks"), { recursive: true });
+    mutate(tmp);
+    try {
+      loadDb(tmp);
+    } catch (e) {
+      if (e instanceof DataError) return e.problems;
+      throw e;
+    }
+    return [];
+  };
+  const edit = (dir: string, file: string, from: string, to: string) => {
+    const path = join(dir, "data", file);
+    writeFileSync(path, readFileSync(path, "utf8").replace(from, to));
+  };
+
+  it("reports an unknown ingredient", () => {
+    const problems = broken((d) => edit(d, "recipes/b52.yaml", "grand-marnier", "grand-marmalade"));
+    expect(problems.join("\n")).toMatch(/b52\.yaml: unknown ingredient "grand-marmalade"/);
+  });
+
+  it("reports a missing translation", () => {
+    const problems = broken((d) => edit(d, "recipes/b52.yaml", "en: B-52 }", "}"));
+    expect(problems.join("\n")).toMatch(/b52\.yaml: name\.en/);
+  });
+
+  it("reports a category cycle", () => {
+    const problems = broken((d) =>
+      edit(d, "categories/spirit.yaml", "id: spirit", "id: spirit\nparent: dark-rum"),
+    );
+    expect(problems.join("\n")).toMatch(/category cycle/);
+  });
+
+  it("reports a variant replacing an unused ingredient", () => {
+    const problems = broken((d) =>
+      edit(d, "recipes/wild-horse.yaml", "{ bourbon: dark-rum }", "{ gin: dark-rum }"),
+    );
+    expect(problems.join("\n")).toMatch(/replaces "gin"/);
+  });
+});

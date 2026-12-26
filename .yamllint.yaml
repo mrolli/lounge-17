@@ -1,0 +1,14 @@
+extends: default
+ignore: |
+  pnpm-lock.yaml
+  node_modules/
+  temp/
+rules:
+  document-start: disable
+  line-length: disable
+  truthy:
+    check-keys: false
+  braces:
+    max-spaces-inside: 1
+  comments:
+    min-spaces-from-content: 1

@@ -1,0 +1,8 @@
+# yaml-language-server: $schema=../../schemas/source.json
+id: booze-on-the-rocks
+name: Booze On The Rocks
+kind: youtube
+url: https://www.youtube.com/@BoozeOnTheRocks
+note:
+  de: "Rezepte und Bilder mit freundlicher Genehmigung von Booze On The Rocks."
+  en: "Recipes and images courtesy of Booze On The Rocks."

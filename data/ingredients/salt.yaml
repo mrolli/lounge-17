@@ -1,0 +1,4 @@
+# yaml-language-server: $schema=../../schemas/ingredient.json
+id: salt
+name: { de: "Salz", en: "Salt" }
+category: pantry

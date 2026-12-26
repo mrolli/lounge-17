@@ -1,0 +1,799 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+    },
+    "name": {
+      "type": "object",
+      "properties": {
+        "de": {
+          "type": "string",
+          "minLength": 1
+        },
+        "en": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "de",
+        "en"
+      ],
+      "additionalProperties": false
+    },
+    "type": {
+      "type": "string",
+      "enum": [
+        "cocktail",
+        "longdrink",
+        "mocktail",
+        "shooter",
+        "shot",
+        "punch",
+        "hot"
+      ]
+    },
+    "technique": {
+      "type": "string",
+      "enum": [
+        "shaken",
+        "stirred",
+        "built",
+        "layered",
+        "blended",
+        "muddled",
+        "thrown",
+        "swizzled"
+      ]
+    },
+    "glass": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+      "enum": [
+        "cocktail",
+        "highball",
+        "hurricane",
+        "mason-jar",
+        "pint",
+        "rocks",
+        "shot",
+        "tulip"
+      ]
+    },
+    "ice": {
+      "default": "cubes",
+      "type": "string",
+      "enum": [
+        "none",
+        "cubes",
+        "crushed",
+        "block"
+      ]
+    },
+    "ingredients": {
+      "minItems": 1,
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "ingredient": {
+            "type": "string",
+            "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+            "enum": [
+              "amaretto",
+              "angostura",
+              "banana-liqueur",
+              "blue-curacao",
+              "blue-schnapps",
+              "bourbon",
+              "cherry-liqueur",
+              "cinnamon-syrup",
+              "cinnamon-whiskey",
+              "coconut-rum",
+              "coffee-liqueur",
+              "cranberry-juice",
+              "cream",
+              "creme-de-cacao",
+              "creme-de-menthe",
+              "dark-rum",
+              "egg-white",
+              "elderflower-liqueur",
+              "gin",
+              "ginger-beer",
+              "gold-rum",
+              "grand-marnier",
+              "grenadine",
+              "honey-syrup",
+              "irish-cream",
+              "lemon",
+              "lemon-juice",
+              "lemon-lime-soda",
+              "lime",
+              "lime-juice",
+              "limoncello",
+              "maracuja-juice",
+              "maracuja-syrup",
+              "maraschino-cherry",
+              "melon-liqueur",
+              "orange",
+              "orange-bitters",
+              "orange-juice",
+              "orange-liqueur",
+              "overproof-rum",
+              "peach",
+              "peach-mango-juice",
+              "peach-schnapps",
+              "pineapple-juice",
+              "powdered-sugar",
+              "rich-simple-syrup",
+              "salt",
+              "simple-syrup",
+              "spiced-rum",
+              "strawberry",
+              "tequila-blanco",
+              "vanilla-liqueur",
+              "vodka",
+              "whipped-cream",
+              "white-rum"
+            ]
+          },
+          "ml": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "parts": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "amount": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "unit": {
+            "type": "string",
+            "enum": [
+              "dash",
+              "barspoon",
+              "teaspoon",
+              "tablespoon",
+              "piece",
+              "wedge",
+              "slice",
+              "wheel",
+              "twist",
+              "leaf",
+              "sprig",
+              "pinch",
+              "scoop"
+            ]
+          },
+          "role": {
+            "type": "string",
+            "enum": [
+              "top",
+              "float",
+              "rinse",
+              "rim"
+            ]
+          },
+          "alternatives": {
+            "default": [],
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+              "enum": [
+                "amaretto",
+                "angostura",
+                "banana-liqueur",
+                "blue-curacao",
+                "blue-schnapps",
+                "bourbon",
+                "cherry-liqueur",
+                "cinnamon-syrup",
+                "cinnamon-whiskey",
+                "coconut-rum",
+                "coffee-liqueur",
+                "cranberry-juice",
+                "cream",
+                "creme-de-cacao",
+                "creme-de-menthe",
+                "dark-rum",
+                "egg-white",
+                "elderflower-liqueur",
+                "gin",
+                "ginger-beer",
+                "gold-rum",
+                "grand-marnier",
+                "grenadine",
+                "honey-syrup",
+                "irish-cream",
+                "lemon",
+                "lemon-juice",
+                "lemon-lime-soda",
+                "lime",
+                "lime-juice",
+                "limoncello",
+                "maracuja-juice",
+                "maracuja-syrup",
+                "maraschino-cherry",
+                "melon-liqueur",
+                "orange",
+                "orange-bitters",
+                "orange-juice",
+                "orange-liqueur",
+                "overproof-rum",
+                "peach",
+                "peach-mango-juice",
+                "peach-schnapps",
+                "pineapple-juice",
+                "powdered-sugar",
+                "rich-simple-syrup",
+                "salt",
+                "simple-syrup",
+                "spiced-rum",
+                "strawberry",
+                "tequila-blanco",
+                "vanilla-liqueur",
+                "vodka",
+                "whipped-cream",
+                "white-rum"
+              ]
+            }
+          },
+          "optional": {
+            "default": false,
+            "type": "boolean"
+          },
+          "note": {
+            "type": "object",
+            "properties": {
+              "de": {
+                "type": "string",
+                "minLength": 1
+              },
+              "en": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "required": [
+              "de",
+              "en"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "ingredient"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "garnish": {
+      "default": [],
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "ingredient": {
+            "type": "string",
+            "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+            "enum": [
+              "amaretto",
+              "angostura",
+              "banana-liqueur",
+              "blue-curacao",
+              "blue-schnapps",
+              "bourbon",
+              "cherry-liqueur",
+              "cinnamon-syrup",
+              "cinnamon-whiskey",
+              "coconut-rum",
+              "coffee-liqueur",
+              "cranberry-juice",
+              "cream",
+              "creme-de-cacao",
+              "creme-de-menthe",
+              "dark-rum",
+              "egg-white",
+              "elderflower-liqueur",
+              "gin",
+              "ginger-beer",
+              "gold-rum",
+              "grand-marnier",
+              "grenadine",
+              "honey-syrup",
+              "irish-cream",
+              "lemon",
+              "lemon-juice",
+              "lemon-lime-soda",
+              "lime",
+              "lime-juice",
+              "limoncello",
+              "maracuja-juice",
+              "maracuja-syrup",
+              "maraschino-cherry",
+              "melon-liqueur",
+              "orange",
+              "orange-bitters",
+              "orange-juice",
+              "orange-liqueur",
+              "overproof-rum",
+              "peach",
+              "peach-mango-juice",
+              "peach-schnapps",
+              "pineapple-juice",
+              "powdered-sugar",
+              "rich-simple-syrup",
+              "salt",
+              "simple-syrup",
+              "spiced-rum",
+              "strawberry",
+              "tequila-blanco",
+              "vanilla-liqueur",
+              "vodka",
+              "whipped-cream",
+              "white-rum"
+            ]
+          },
+          "ml": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "parts": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "amount": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "unit": {
+            "type": "string",
+            "enum": [
+              "dash",
+              "barspoon",
+              "teaspoon",
+              "tablespoon",
+              "piece",
+              "wedge",
+              "slice",
+              "wheel",
+              "twist",
+              "leaf",
+              "sprig",
+              "pinch",
+              "scoop"
+            ]
+          },
+          "role": {
+            "type": "string",
+            "enum": [
+              "top",
+              "float",
+              "rinse",
+              "rim"
+            ]
+          },
+          "alternatives": {
+            "default": [],
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+              "enum": [
+                "amaretto",
+                "angostura",
+                "banana-liqueur",
+                "blue-curacao",
+                "blue-schnapps",
+                "bourbon",
+                "cherry-liqueur",
+                "cinnamon-syrup",
+                "cinnamon-whiskey",
+                "coconut-rum",
+                "coffee-liqueur",
+                "cranberry-juice",
+                "cream",
+                "creme-de-cacao",
+                "creme-de-menthe",
+                "dark-rum",
+                "egg-white",
+                "elderflower-liqueur",
+                "gin",
+                "ginger-beer",
+                "gold-rum",
+                "grand-marnier",
+                "grenadine",
+                "honey-syrup",
+                "irish-cream",
+                "lemon",
+                "lemon-juice",
+                "lemon-lime-soda",
+                "lime",
+                "lime-juice",
+                "limoncello",
+                "maracuja-juice",
+                "maracuja-syrup",
+                "maraschino-cherry",
+                "melon-liqueur",
+                "orange",
+                "orange-bitters",
+                "orange-juice",
+                "orange-liqueur",
+                "overproof-rum",
+                "peach",
+                "peach-mango-juice",
+                "peach-schnapps",
+                "pineapple-juice",
+                "powdered-sugar",
+                "rich-simple-syrup",
+                "salt",
+                "simple-syrup",
+                "spiced-rum",
+                "strawberry",
+                "tequila-blanco",
+                "vanilla-liqueur",
+                "vodka",
+                "whipped-cream",
+                "white-rum"
+              ]
+            }
+          },
+          "optional": {
+            "default": false,
+            "type": "boolean"
+          },
+          "note": {
+            "type": "object",
+            "properties": {
+              "de": {
+                "type": "string",
+                "minLength": 1
+              },
+              "en": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "required": [
+              "de",
+              "en"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "ingredient"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "steps": {
+      "minItems": 1,
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "de": {
+            "type": "string",
+            "minLength": 1
+          },
+          "en": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "de",
+          "en"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "notes": {
+      "type": "object",
+      "properties": {
+        "de": {
+          "type": "string",
+          "minLength": 1
+        },
+        "en": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "de",
+        "en"
+      ],
+      "additionalProperties": false
+    },
+    "image": {
+      "type": "string",
+      "enum": [
+        "amaretto-limoncello-sour.jpg",
+        "bonsai-margarita.jpg",
+        "caribbean-splashdown.jpg",
+        "caribbean-sunset.jpg",
+        "cinnamon-campfire.jpg",
+        "double-diamond.jpg",
+        "greek-honey.jpg",
+        "havana-zombie.jpg",
+        "jamaican-me-crazy.jpg",
+        "kentucky-buck.jpg",
+        "mermaid-water.jpg",
+        "midori-splice.jpg",
+        "neptunes-garden.jpg",
+        "peach-princess.jpg",
+        "psychedelic-frog.jpg",
+        "sex-in-the-jungle.jpg",
+        "sex-on-the-brain.jpg"
+      ]
+    },
+    "image_credit": {
+      "type": "string"
+    },
+    "variants": {
+      "default": [],
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+          },
+          "name": {
+            "type": "object",
+            "properties": {
+              "de": {
+                "type": "string",
+                "minLength": 1
+              },
+              "en": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "required": [
+              "de",
+              "en"
+            ],
+            "additionalProperties": false
+          },
+          "replace": {
+            "default": {},
+            "type": "object",
+            "propertyNames": {
+              "enum": [
+                "amaretto",
+                "angostura",
+                "banana-liqueur",
+                "blue-curacao",
+                "blue-schnapps",
+                "bourbon",
+                "cherry-liqueur",
+                "cinnamon-syrup",
+                "cinnamon-whiskey",
+                "coconut-rum",
+                "coffee-liqueur",
+                "cranberry-juice",
+                "cream",
+                "creme-de-cacao",
+                "creme-de-menthe",
+                "dark-rum",
+                "egg-white",
+                "elderflower-liqueur",
+                "gin",
+                "ginger-beer",
+                "gold-rum",
+                "grand-marnier",
+                "grenadine",
+                "honey-syrup",
+                "irish-cream",
+                "lemon",
+                "lemon-juice",
+                "lemon-lime-soda",
+                "lime",
+                "lime-juice",
+                "limoncello",
+                "maracuja-juice",
+                "maracuja-syrup",
+                "maraschino-cherry",
+                "melon-liqueur",
+                "orange",
+                "orange-bitters",
+                "orange-juice",
+                "orange-liqueur",
+                "overproof-rum",
+                "peach",
+                "peach-mango-juice",
+                "peach-schnapps",
+                "pineapple-juice",
+                "powdered-sugar",
+                "rich-simple-syrup",
+                "salt",
+                "simple-syrup",
+                "spiced-rum",
+                "strawberry",
+                "tequila-blanco",
+                "vanilla-liqueur",
+                "vodka",
+                "whipped-cream",
+                "white-rum"
+              ]
+            },
+            "additionalProperties": {
+              "type": "string",
+              "enum": [
+                "amaretto",
+                "angostura",
+                "banana-liqueur",
+                "blue-curacao",
+                "blue-schnapps",
+                "bourbon",
+                "cherry-liqueur",
+                "cinnamon-syrup",
+                "cinnamon-whiskey",
+                "coconut-rum",
+                "coffee-liqueur",
+                "cranberry-juice",
+                "cream",
+                "creme-de-cacao",
+                "creme-de-menthe",
+                "dark-rum",
+                "egg-white",
+                "elderflower-liqueur",
+                "gin",
+                "ginger-beer",
+                "gold-rum",
+                "grand-marnier",
+                "grenadine",
+                "honey-syrup",
+                "irish-cream",
+                "lemon",
+                "lemon-juice",
+                "lemon-lime-soda",
+                "lime",
+                "lime-juice",
+                "limoncello",
+                "maracuja-juice",
+                "maracuja-syrup",
+                "maraschino-cherry",
+                "melon-liqueur",
+                "orange",
+                "orange-bitters",
+                "orange-juice",
+                "orange-liqueur",
+                "overproof-rum",
+                "peach",
+                "peach-mango-juice",
+                "peach-schnapps",
+                "pineapple-juice",
+                "powdered-sugar",
+                "rich-simple-syrup",
+                "salt",
+                "simple-syrup",
+                "spiced-rum",
+                "strawberry",
+                "tequila-blanco",
+                "vanilla-liqueur",
+                "vodka",
+                "whipped-cream",
+                "white-rum"
+              ]
+            }
+          },
+          "notes": {
+            "type": "object",
+            "properties": {
+              "de": {
+                "type": "string",
+                "minLength": 1
+              },
+              "en": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "required": [
+              "de",
+              "en"
+            ],
+            "additionalProperties": false
+          },
+          "image": {
+            "type": "string",
+            "enum": [
+              "amaretto-limoncello-sour.jpg",
+              "bonsai-margarita.jpg",
+              "caribbean-splashdown.jpg",
+              "caribbean-sunset.jpg",
+              "cinnamon-campfire.jpg",
+              "double-diamond.jpg",
+              "greek-honey.jpg",
+              "havana-zombie.jpg",
+              "jamaican-me-crazy.jpg",
+              "kentucky-buck.jpg",
+              "mermaid-water.jpg",
+              "midori-splice.jpg",
+              "neptunes-garden.jpg",
+              "peach-princess.jpg",
+              "psychedelic-frog.jpg",
+              "sex-in-the-jungle.jpg",
+              "sex-on-the-brain.jpg"
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "name"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "source": {
+      "type": "object",
+      "properties": {
+        "ref": {
+          "type": "string",
+          "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+          "enum": [
+            "booze-on-the-rocks",
+            "youtube"
+          ]
+        },
+        "url": {
+          "type": "string",
+          "format": "uri"
+        },
+        "note": {
+          "type": "object",
+          "properties": {
+            "de": {
+              "type": "string",
+              "minLength": 1
+            },
+            "en": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "de",
+            "en"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "ref"
+      ],
+      "additionalProperties": false
+    },
+    "status": {
+      "default": "ok",
+      "type": "string",
+      "enum": [
+        "draft",
+        "ok"
+      ]
+    }
+  },
+  "required": [
+    "id",
+    "name",
+    "type",
+    "technique",
+    "glass",
+    "ingredients",
+    "steps"
+  ],
+  "additionalProperties": false,
+  "title": "Cocktail Lounge 17 recipe"
+}

@@ -1,0 +1,10 @@
+# yaml-language-server: $schema=../../schemas/ingredient.json
+id: melon-liqueur
+name: { de: "Melonenlikör", en: "Melon liqueur" }
+category: liqueur
+tags: [melon]
+brands:
+  - "Midori"
+aliases:
+  - "Grüner Melonenlikör"
+abv: 20

@@ -1,0 +1,14 @@
+# yaml-language-server: $schema=../../schemas/recipe.json
+id: grasshopper-shot
+name: { de: Grasshopper Shot, en: Grasshopper Shot }
+type: shooter
+technique: shaken
+glass: shot
+ice: none
+ingredients:
+  - { ingredient: creme-de-menthe, ml: 15 }
+  - { ingredient: creme-de-cacao, ml: 15 }
+  - { ingredient: cream, ml: 15 }
+steps:
+  - de: Alle Zutaten mit Eis kräftig shaken und ins Shotglas abseihen.
+    en: Shake all ingredients hard with ice and strain into the shot glass.

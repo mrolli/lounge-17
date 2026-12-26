@@ -1,0 +1,16 @@
+# yaml-language-server: $schema=../../schemas/recipe.json
+id: beam-me-up-scotty
+name: { de: "Beam me up, Scotty!", en: "Beam me up, Scotty!" }
+type: shooter
+technique: layered
+glass: shot
+ice: none
+ingredients:
+  - { ingredient: coffee-liqueur, parts: 1 }
+  - { ingredient: banana-liqueur, parts: 1 }
+  - { ingredient: irish-cream, parts: 1 }
+steps:
+  - de: Kaffeelikör ins Shotglas giessen.
+    en: Pour the coffee liqueur into the shot glass.
+  - de: Bananenlikör und dann Irish Cream nacheinander langsam über einen Barlöffel darüberschichten.
+    en: Layer the banana liqueur and then the Irish cream slowly over a bar spoon.

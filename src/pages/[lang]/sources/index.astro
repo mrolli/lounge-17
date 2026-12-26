@@ -1,0 +1,25 @@
+---
+import { db, drinks, langPaths, url } from "../../../data/db.ts";
+import Base from "../../../layouts/Base.astro";
+import { ui } from "../../../lib/i18n.ts";
+import type { Lang } from "../../../lib/schemas.ts";
+
+export const getStaticPaths = langPaths;
+const lang = Astro.params.lang as Lang;
+const s = ui[lang];
+const count = (id: string) => drinks.filter((d) => d.recipe.source?.ref === id).length;
+const sources = [...db.sources.values()].sort((a, b) => a.name.localeCompare(b.name));
+---
+
+<Base lang={lang} title={s.sources} path="sources/">
+  <h1>{s.sources}</h1>
+  <ul>
+    {
+      sources.map((src) => (
+        <li>
+          <a href={url(`${lang}/sources/${src.id}/`)}>{src.name}</a> <span class="muted">({s.recipes(count(src.id))})</span>
+        </li>
+      ))
+    }
+  </ul>
+</Base>

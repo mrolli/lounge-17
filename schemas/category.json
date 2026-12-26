@@ -1,0 +1,67 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+    },
+    "parent": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+      "enum": [
+        "bitters",
+        "bourbon",
+        "dairy",
+        "dark-rum",
+        "flavoured-rum",
+        "flavoured-whiskey",
+        "fruit",
+        "gin",
+        "gold-rum",
+        "juice",
+        "liqueur",
+        "overproof-rum",
+        "pantry",
+        "rum",
+        "soda",
+        "spiced-rum",
+        "spirit",
+        "syrup",
+        "tequila",
+        "vodka",
+        "whiskey",
+        "white-rum"
+      ]
+    },
+    "name": {
+      "type": "object",
+      "properties": {
+        "de": {
+          "type": "string",
+          "minLength": 1
+        },
+        "en": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "de",
+        "en"
+      ],
+      "additionalProperties": false
+    },
+    "order": {
+      "type": "integer",
+      "minimum": -9007199254740991,
+      "maximum": 9007199254740991
+    }
+  },
+  "required": [
+    "id",
+    "name"
+  ],
+  "additionalProperties": false,
+  "title": "Cocktail Lounge 17 category"
+}

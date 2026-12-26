@@ -1,0 +1,5 @@
+# yaml-language-server: $schema=../../schemas/category.json
+id: gold-rum
+parent: rum
+name: { de: "Goldener Rum", en: "Gold rum" }
+order: 2

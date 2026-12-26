@@ -1,0 +1,21 @@
+# yaml-language-server: $schema=../../schemas/recipe.json
+id: cinnamon-campfire
+name: { de: Cinnamon Campfire, en: Cinnamon Campfire }
+type: cocktail
+technique: built
+glass: mason-jar
+ice: cubes
+ingredients:
+  - { ingredient: white-rum, ml: 30 }
+  - { ingredient: bourbon, ml: 30 }
+  - { ingredient: cinnamon-whiskey, ml: 30 }
+  - { ingredient: cranberry-juice, ml: 60 }
+  - { ingredient: peach-mango-juice, ml: 60 }
+  - { ingredient: grenadine, ml: 5 }
+steps:
+  - de: Einmachglas mit Eis füllen, Spirituosen und Säfte eingiessen und kurz verrühren.
+    en: Fill the mason jar with ice, add the spirits and juices and stir briefly.
+  - de: Grenadine zuletzt hineingiessen, sodass sie zu Boden sinkt.
+    en: Pour in the grenadine last so it sinks to the bottom.
+image: cinnamon-campfire.jpg
+source: { ref: booze-on-the-rocks }

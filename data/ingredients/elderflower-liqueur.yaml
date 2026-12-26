@@ -1,0 +1,8 @@
+# yaml-language-server: $schema=../../schemas/ingredient.json
+id: elderflower-liqueur
+name: { de: "Holunderblütenlikör", en: "Elderflower liqueur" }
+category: liqueur
+tags: [elderflower]
+brands:
+  - "St-Germain"
+abv: 20

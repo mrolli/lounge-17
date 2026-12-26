@@ -1,0 +1,8 @@
+# yaml-language-server: $schema=../../schemas/ingredient.json
+id: __ID__
+name: { de: "", en: "" }
+category:
+tags: []
+# brands: []
+# aliases: []
+# abv: 40

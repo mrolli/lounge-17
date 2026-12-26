@@ -1,0 +1,9 @@
+# yaml-language-server: $schema=../../schemas/ingredient.json
+id: peach-schnapps
+name: { de: "Pfirsichlikör", en: "Peach schnapps" }
+category: liqueur
+tags: [peach]
+aliases:
+  - "Peach Schnapps"
+  - "Pfirsichschnaps"
+abv: 20

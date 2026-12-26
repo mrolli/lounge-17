@@ -1,0 +1,4 @@
+# yaml-language-server: $schema=../../schemas/glass.json
+id: __ID__
+name: { de: "", en: "" }
+icon: cocktail

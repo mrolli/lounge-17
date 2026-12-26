@@ -1,0 +1,4 @@
+# yaml-language-server: $schema=../../schemas/glass.json
+id: pint
+name: { de: "Pint-Glas", en: "Pint glass" }
+icon: pint

@@ -1,0 +1,24 @@
+# yaml-language-server: $schema=../../schemas/recipe.json
+id: psychedelic-frog
+name: { de: Psychedelic Frog, en: Psychedelic Frog }
+type: cocktail
+technique: shaken
+glass: pint
+ice: cubes
+ingredients:
+  - { ingredient: coconut-rum, ml: 15 }
+  - { ingredient: melon-liqueur, ml: 15 }
+  - { ingredient: blue-curacao, ml: 15 }
+  - { ingredient: amaretto, ml: 15 }
+  - { ingredient: orange-juice, ml: 60 }
+  - { ingredient: pineapple-juice, ml: 120 }
+  - { ingredient: lemon-lime-soda, ml: 15, role: top }
+garnish:
+  - { ingredient: orange, amount: 1, unit: wheel }
+steps:
+  - de: Alle Zutaten ausser der Limonade mit Eis shaken.
+    en: Shake all ingredients except the soda with ice.
+  - de: Ins Pint-Glas auf frisches Eis abseihen, mit Zitronenlimonade auffüllen und mit dem Orangenrad dekorieren.
+    en: Strain into the pint glass over fresh ice, top up with lemon-lime soda and garnish with the orange wheel.
+image: psychedelic-frog.jpg
+source: { ref: booze-on-the-rocks }

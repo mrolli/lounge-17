@@ -1,0 +1,4 @@
+# yaml-language-server: $schema=../../schemas/ingredient.json
+id: powdered-sugar
+name: { de: "Puderzucker", en: "Powdered sugar" }
+category: pantry

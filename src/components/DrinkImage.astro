@@ -1,0 +1,30 @@
+---
+import { Image } from "astro:assets";
+import { db, drinkImage, glassSvg } from "../data/db.ts";
+import type { Drink } from "../lib/resolve.ts";
+
+interface Props {
+  drink: Drink;
+  widths?: number[];
+  sizes?: string;
+  eager?: boolean;
+}
+const { drink, widths = [240, 400, 600], sizes = "(max-width: 600px) 50vw, 240px", eager = false } = Astro.props;
+const image = drinkImage(drink.image);
+const glass = db.glasses.get(drink.recipe.glass);
+---
+
+{
+  image ? (
+    <Image
+      src={image}
+      alt=""
+      class="drink-image"
+      widths={widths}
+      sizes={sizes}
+      loading={eager ? "eager" : "lazy"}
+    />
+  ) : (
+    <div class="drink-image glass-placeholder" aria-hidden="true" set:html={glassSvg(glass?.icon ?? "cocktail")} />
+  )
+}

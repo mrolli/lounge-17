@@ -1,0 +1,16 @@
+---
+import CategoryTree from "../../../components/CategoryTree.astro";
+import { langPaths } from "../../../data/db.ts";
+import Base from "../../../layouts/Base.astro";
+import { ui } from "../../../lib/i18n.ts";
+import type { Lang } from "../../../lib/schemas.ts";
+
+export const getStaticPaths = langPaths;
+const lang = Astro.params.lang as Lang;
+const s = ui[lang];
+---
+
+<Base lang={lang} title={s.allIngredients} path="ingredients/">
+  <h1>{s.allIngredients}</h1>
+  <div class="my-bar-groups"><CategoryTree lang={lang} /></div>
+</Base>

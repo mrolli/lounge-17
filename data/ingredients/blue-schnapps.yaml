@@ -1,0 +1,6 @@
+# yaml-language-server: $schema=../../schemas/ingredient.json
+id: blue-schnapps
+name: { de: "Blauer Schnaps", en: "Blue schnapps" }
+category: liqueur
+aliases:
+  - "Blauer Schnapps"

@@ -1,0 +1,303 @@
+---
+import { db, drinks, sortedDrinks } from "../data/db.ts";
+import { t, techniqueLabels, typeLabels, ui } from "../lib/i18n.ts";
+import { byName, categoryDescendants, childCategories } from "../lib/resolve.ts";
+import type { Lang } from "../lib/schemas.ts";
+import { DRINK_TYPES, TECHNIQUES } from "../lib/schemas.ts";
+import { buildSearchIndex } from "../lib/search-index.ts";
+import DrinkCard from "./DrinkCard.astro";
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const s = ui[lang];
+const index = buildSearchIndex(db, drinks);
+const list = sortedDrinks(lang);
+const types = DRINK_TYPES.filter((ty) => drinks.some((d) => d.type === ty));
+const techniques = TECHNIQUES.filter((te) => drinks.some((d) => d.technique === te));
+
+// "My bar": ingredients actually used, grouped by top-level category
+const used = new Set(index.drinks.flatMap((d) => d.need.flat()));
+const groups = childCategories(db, undefined)
+  .map((c) => {
+    const sub = categoryDescendants(db, c.id);
+    const items = [...db.ingredients.values()]
+      .filter((i) => sub.has(i.category) && used.has(i.id))
+      .sort(byName(lang));
+    return { category: c, items };
+  })
+  .filter((g) => g.items.length > 0);
+
+const strings = {
+  kinds: lang === "de" ? { ingredient: "Zutat", category: "Kategorie", tag: "Geschmack" } : { ingredient: "ingredient", category: "category", tag: "flavour" },
+  remove: lang === "de" ? "entfernen" : "remove",
+  results: [s.results(0), s.results(1), s.results(2)],
+};
+---
+
+<section class="search-panel" data-lang={lang}>
+  <label for="search-input" class="muted">{s.search}</label>
+  <div class="chip-input">
+    <div class="chips" id="chips" style="display:contents"></div>
+    <input
+      id="search-input"
+      type="text"
+      autocomplete="off"
+      placeholder={s.searchPlaceholder}
+      role="combobox"
+      aria-expanded="false"
+      aria-controls="suggestions"
+      aria-autocomplete="list"
+    />
+    <ul id="suggestions" class="suggestions" role="listbox" hidden></ul>
+  </div>
+  <div class="filters">
+    <label>
+      {s.filterType}
+      <select id="filter-type">
+        <option value="">{s.all}</option>
+        {types.map((ty) => <option value={ty}>{typeLabels[ty][lang].other}</option>)}
+      </select>
+    </label>
+    <label>
+      {s.filterTechnique}
+      <select id="filter-technique">
+        <option value="">{s.all}</option>
+        {techniques.map((te) => <option value={te}>{techniqueLabels[te][lang]}</option>)}
+      </select>
+    </label>
+    <button type="button" class="button" id="mix-toggle" aria-pressed="false">{s.mixMode}</button>
+    <button type="button" class="button" id="reset">{s.clear}</button>
+  </div>
+  <div class="my-bar" id="my-bar" hidden>
+    <p class="muted">{s.mixModeHint}</p>
+    <div class="my-bar-groups">
+      {
+        groups.map((g) => (
+          <fieldset>
+            <legend>{t(g.category.name, lang)}</legend>
+            {g.items.map((i) => (
+              <label>
+                <input type="checkbox" value={i.id} /> {t(i.name, lang)}
+              </label>
+            ))}
+          </fieldset>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<p class="result-count" id="result-count" aria-live="polite">{s.results(list.length)}</p>
+<p class="muted" id="no-results" hidden>{s.noResults}</p>
+<div class="grid" id="results">
+  {list.map((d) => <DrinkCard drink={d} lang={lang} />)}
+</div>
+
+<script type="application/json" id="search-index" set:html={JSON.stringify(index)} />
+<script type="application/json" id="search-strings" set:html={JSON.stringify(strings)} />
+
+<script>
+  import type { SearchIndex, SearchTerm } from "../lib/search-index.ts";
+
+  type Lang = "de" | "en";
+  const panel = document.querySelector<HTMLElement>(".search-panel")!;
+  const lang = panel.dataset.lang as Lang;
+  const index: SearchIndex = JSON.parse(document.getElementById("search-index")!.textContent!);
+  const strings = JSON.parse(document.getElementById("search-strings")!.textContent!);
+  const input = document.getElementById("search-input") as HTMLInputElement;
+  const chipsEl = document.getElementById("chips")!;
+  const list = document.getElementById("suggestions")!;
+  const typeSel = document.getElementById("filter-type") as HTMLSelectElement;
+  const techSel = document.getElementById("filter-technique") as HTMLSelectElement;
+  const mixBtn = document.getElementById("mix-toggle")!;
+  const myBar = document.getElementById("my-bar")!;
+  const countEl = document.getElementById("result-count")!;
+  const noResults = document.getElementById("no-results")!;
+  const cards = new Map(
+    [...document.querySelectorAll<HTMLElement>("#results .card")].map((c) => [c.dataset.drink!, c]),
+  );
+  const termByKey = new Map(index.terms.map((t) => [t.key, t]));
+  const STORAGE = "cocktail-lounge-17:my-bar";
+
+  let chips: string[] = [];
+  let mix = false;
+  let have = new Set<string>(JSON.parse(localStorage.getItem(STORAGE) ?? "[]"));
+  let active = -1;
+  let suggestions: SearchTerm[] = [];
+
+  const norm = (s: string) =>
+    s
+      .toLowerCase()
+      .normalize("NFD")
+      .replace(/\p{Diacritic}/gu, "");
+
+  function readUrl() {
+    const p = new URLSearchParams(location.search);
+    chips = (p.get("q") ?? "").split(",").filter((k) => termByKey.has(k));
+    typeSel.value = p.get("type") ?? "";
+    techSel.value = p.get("technique") ?? "";
+    mix = p.get("mix") === "1";
+  }
+
+  function writeUrl() {
+    const p = new URLSearchParams();
+    if (chips.length) p.set("q", chips.join(","));
+    if (typeSel.value) p.set("type", typeSel.value);
+    if (techSel.value) p.set("technique", techSel.value);
+    if (mix) p.set("mix", "1");
+    const qs = p.toString();
+    history.replaceState(null, "", qs ? `?${qs}` : location.pathname);
+  }
+
+  function apply() {
+    let shown = 0;
+    for (const d of index.drinks) {
+      const card = cards.get(d.id);
+      if (!card) continue;
+      const ok =
+        chips.every((k) => d.keys.includes(k)) &&
+        (!typeSel.value || d.type === typeSel.value) &&
+        (!techSel.value || d.technique === techSel.value) &&
+        (!mix || d.need.every((g) => g.some((id) => have.has(id))));
+      card.hidden = !ok;
+      if (ok) shown++;
+    }
+    countEl.textContent = strings.results[Math.min(shown, 2)].replace(/\d+/, String(shown));
+    noResults.hidden = shown > 0;
+    mixBtn.setAttribute("aria-pressed", String(mix));
+    myBar.hidden = !mix;
+    renderChips();
+    writeUrl();
+  }
+
+  function renderChips() {
+    chipsEl.replaceChildren(
+      ...chips.map((key) => {
+        const term = termByKey.get(key)!;
+        const chip = document.createElement("span");
+        chip.className = "chip";
+        chip.textContent = term.name[lang];
+        const kind = document.createElement("span");
+        kind.className = "chip-kind";
+        kind.textContent = term.kind === "ingredient" ? "" : strings.kinds[term.kind];
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.setAttribute("aria-label", `${term.name[lang]} ${strings.remove}`);
+        btn.textContent = "×";
+        btn.addEventListener("click", () => {
+          chips = chips.filter((k) => k !== key);
+          apply();
+          input.focus();
+        });
+        chip.append(kind, btn);
+        return chip;
+      }),
+    );
+  }
+
+  function suggest() {
+    const q = norm(input.value.trim());
+    if (!q) return closeList();
+    const score = (t: SearchTerm) => {
+      const names = [t.name.de, t.name.en, ...t.aliases].map(norm);
+      if (names.some((n) => n.startsWith(q))) return 2;
+      if (names.some((n) => n.includes(q))) return 1;
+      return 0;
+    };
+    const kindRank = { category: 0, tag: 1, ingredient: 2 } as const;
+    suggestions = index.terms
+      .filter((t) => !chips.includes(t.key) && t.count > 0)
+      .map((t) => ({ t, s: score(t) }))
+      .filter((x) => x.s > 0)
+      .sort((a, b) => b.s - a.s || kindRank[a.t.kind] - kindRank[b.t.kind] || b.t.count - a.t.count)
+      .slice(0, 12)
+      .map((x) => x.t);
+    active = suggestions.length ? 0 : -1;
+    renderList();
+  }
+
+  function renderList() {
+    list.replaceChildren(
+      ...suggestions.map((t, i) => {
+        const li = document.createElement("li");
+        li.setAttribute("role", "option");
+        li.setAttribute("aria-selected", String(i === active));
+        const label = document.createElement("span");
+        label.textContent = t.name[lang];
+        const meta = document.createElement("span");
+        meta.className = "muted";
+        meta.textContent = `${t.kind === "ingredient" ? "" : `${strings.kinds[t.kind]} · `}${t.count}`;
+        li.append(label, meta);
+        li.addEventListener("mousedown", (e) => {
+          e.preventDefault();
+          pick(t);
+        });
+        return li;
+      }),
+    );
+    list.hidden = suggestions.length === 0;
+    input.setAttribute("aria-expanded", String(!list.hidden));
+  }
+
+  function closeList() {
+    suggestions = [];
+    active = -1;
+    renderList();
+  }
+
+  function pick(t: SearchTerm) {
+    chips.push(t.key);
+    input.value = "";
+    closeList();
+    apply();
+  }
+
+  input.addEventListener("input", suggest);
+  input.addEventListener("blur", closeList);
+  input.addEventListener("keydown", (e) => {
+    if (e.key === "ArrowDown" && suggestions.length) {
+      active = (active + 1) % suggestions.length;
+      renderList();
+      e.preventDefault();
+    } else if (e.key === "ArrowUp" && suggestions.length) {
+      active = (active - 1 + suggestions.length) % suggestions.length;
+      renderList();
+      e.preventDefault();
+    } else if (e.key === "Enter" && active >= 0) {
+      pick(suggestions[active]);
+      e.preventDefault();
+    } else if (e.key === "Escape") {
+      closeList();
+    } else if (e.key === "Backspace" && !input.value && chips.length) {
+      chips.pop();
+      apply();
+    }
+  });
+  typeSel.addEventListener("change", apply);
+  techSel.addEventListener("change", apply);
+  mixBtn.addEventListener("click", () => {
+    mix = !mix;
+    apply();
+  });
+  document.getElementById("reset")!.addEventListener("click", () => {
+    chips = [];
+    typeSel.value = "";
+    techSel.value = "";
+    mix = false;
+    apply();
+  });
+  for (const box of myBar.querySelectorAll<HTMLInputElement>("input[type=checkbox]")) {
+    box.checked = have.has(box.value);
+    box.addEventListener("change", () => {
+      if (box.checked) have.add(box.value);
+      else have.delete(box.value);
+      localStorage.setItem(STORAGE, JSON.stringify([...have]));
+      apply();
+    });
+  }
+
+  readUrl();
+  apply();
+</script>

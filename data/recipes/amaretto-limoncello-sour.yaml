@@ -1,0 +1,25 @@
+# yaml-language-server: $schema=../../schemas/recipe.json
+id: amaretto-limoncello-sour
+name: { de: Amaretto Limoncello Sour, en: Amaretto Limoncello Sour }
+type: cocktail
+technique: shaken
+glass: rocks
+ice: cubes
+ingredients:
+  - { ingredient: dark-rum, ml: 60, alternatives: [bourbon] }
+  - { ingredient: amaretto, ml: 30 }
+  - { ingredient: limoncello, ml: 30 }
+  - { ingredient: lemon-juice, ml: 22.5 }
+  - { ingredient: egg-white, amount: 1, unit: piece }
+  - { ingredient: angostura, amount: 3, unit: dash, role: float }
+garnish:
+  - { ingredient: lemon, amount: 1, unit: wedge }
+steps:
+  - de: Alle Zutaten ausser den Bitters ohne Eis kräftig shaken (Dry Shake), damit das Eiweiss aufschäumt.
+    en: Dry-shake all ingredients except the bitters without ice so the egg white foams up.
+  - de: Eis dazugeben, nochmals shaken und in den Tumbler auf frisches Eis abseihen.
+    en: Add ice, shake again and strain into the rocks glass over fresh ice.
+  - de: Bitters auf den Schaum tropfen und mit dem Zitronenschnitz dekorieren.
+    en: Drop the bitters onto the foam and garnish with the lemon wedge.
+image: amaretto-limoncello-sour.jpg
+source: { ref: booze-on-the-rocks }

@@ -1,0 +1,3 @@
+# yaml-language-server: $schema=../../schemas/tag.json
+id: honey
+name: { de: "Honig", en: "Honey" }

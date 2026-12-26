@@ -1,0 +1,32 @@
+---
+import DrinkCard from "../../../components/DrinkCard.astro";
+import { sortedDrinks, url } from "../../../data/db.ts";
+import Base from "../../../layouts/Base.astro";
+import { typeLabels, ui } from "../../../lib/i18n.ts";
+import { DRINK_TYPES, type DrinkType, LANGS, type Lang } from "../../../lib/schemas.ts";
+
+export function getStaticPaths() {
+  return LANGS.flatMap((lang) => DRINK_TYPES.map((type) => ({ params: { lang, type } })));
+}
+
+const lang = Astro.params.lang as Lang;
+const type = Astro.params.type as DrinkType;
+const s = ui[lang];
+const all = sortedDrinks(lang);
+const list = all.filter((d) => d.type === type);
+const present = DRINK_TYPES.filter((ty) => ty === type || all.some((d) => d.type === ty));
+---
+
+<Base lang={lang} title={typeLabels[type][lang].other} path={`types/${type}/`}>
+  <h1>{typeLabels[type][lang].other}</h1>
+  <nav class="type-tabs" aria-label={s.types}>
+    {
+      present.map((ty) => (
+        <a href={url(`${lang}/types/${ty}/`)} aria-current={ty === type ? "page" : undefined}>
+          {typeLabels[ty][lang].other} <span class="muted">({all.filter((d) => d.type === ty).length})</span>
+        </a>
+      ))
+    }
+  </nav>
+  {list.length === 0 ? <p class="muted">{s.noResults}</p> : <div class="grid">{list.map((d) => <DrinkCard drink={d} lang={lang} />)}</div>}
+</Base>

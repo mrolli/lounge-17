@@ -1,0 +1,24 @@
+# yaml-language-server: $schema=../../schemas/recipe.json
+id: peach-princess
+name: { de: Peach Princess, en: Peach Princess }
+type: cocktail
+technique: shaken
+glass: rocks
+ice: cubes
+ingredients:
+  - { ingredient: vodka, ml: 30 }
+  - { ingredient: peach-schnapps, ml: 15 }
+  - { ingredient: banana-liqueur, ml: 15 }
+  - { ingredient: peach-mango-juice, ml: 90 }
+  - { ingredient: lemon-lime-soda, ml: 60, role: top }
+steps:
+  - de: Wodka, Liköre und Saft mit Eis shaken.
+    en: Shake the vodka, liqueurs and juice with ice.
+  - de: In den Tumbler auf frisches Eis abseihen und mit Zitronenlimonade auffüllen.
+    en: Strain into the rocks glass over fresh ice and top up with lemon-lime soda.
+notes:
+  de: "Die Vorlage nennt «1 oz/60 ml» Wodka – hier 30 ml (1 oz) angenommen."
+  en: "The original card says \"1 oz/60 ml\" vodka – 30 ml (1 oz) assumed here."
+image: peach-princess.jpg
+source: { ref: booze-on-the-rocks }
+status: draft

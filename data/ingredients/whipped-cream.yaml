@@ -1,0 +1,8 @@
+# yaml-language-server: $schema=../../schemas/ingredient.json
+id: whipped-cream
+name: { de: "Schlagrahm", en: "Whipped cream" }
+category: dairy
+tags: [cream]
+aliases:
+  - "Sahnehäubchen"
+  - "Schlagsahne"

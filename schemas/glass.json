@@ -1,0 +1,50 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+    },
+    "name": {
+      "type": "object",
+      "properties": {
+        "de": {
+          "type": "string",
+          "minLength": 1
+        },
+        "en": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "de",
+        "en"
+      ],
+      "additionalProperties": false
+    },
+    "icon": {
+      "type": "string",
+      "enum": [
+        "cocktail",
+        "rocks",
+        "highball",
+        "hurricane",
+        "tulip",
+        "pint",
+        "mason-jar",
+        "shot",
+        "coupe",
+        "wine"
+      ]
+    }
+  },
+  "required": [
+    "id",
+    "name",
+    "icon"
+  ],
+  "additionalProperties": false,
+  "title": "Cocktail Lounge 17 glass"
+}

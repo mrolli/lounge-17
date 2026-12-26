@@ -1,0 +1,8 @@
+# yaml-language-server: $schema=../../schemas/ingredient.json
+id: gin
+name: { de: "Gin", en: "Gin" }
+category: gin
+aliases:
+  - "Dry Gin"
+  - "London Dry Gin"
+abv: 40

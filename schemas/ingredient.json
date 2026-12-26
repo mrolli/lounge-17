@@ -1,0 +1,117 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+    },
+    "name": {
+      "type": "object",
+      "properties": {
+        "de": {
+          "type": "string",
+          "minLength": 1
+        },
+        "en": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "de",
+        "en"
+      ],
+      "additionalProperties": false
+    },
+    "category": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+      "enum": [
+        "bitters",
+        "bourbon",
+        "dairy",
+        "dark-rum",
+        "flavoured-rum",
+        "flavoured-whiskey",
+        "fruit",
+        "gin",
+        "gold-rum",
+        "juice",
+        "liqueur",
+        "overproof-rum",
+        "pantry",
+        "rum",
+        "soda",
+        "spiced-rum",
+        "spirit",
+        "syrup",
+        "tequila",
+        "vodka",
+        "whiskey",
+        "white-rum"
+      ]
+    },
+    "tags": {
+      "default": [],
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+        "enum": [
+          "almond",
+          "banana",
+          "cherry",
+          "chocolate",
+          "cinnamon",
+          "coconut",
+          "coffee",
+          "cranberry",
+          "cream",
+          "elderflower",
+          "ginger",
+          "honey",
+          "lemon",
+          "lime",
+          "mango",
+          "maracuja",
+          "melon",
+          "mint",
+          "orange",
+          "peach",
+          "pineapple",
+          "strawberry",
+          "vanilla"
+        ]
+      }
+    },
+    "aliases": {
+      "default": [],
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "brands": {
+      "default": [],
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "abv": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 100
+    }
+  },
+  "required": [
+    "id",
+    "name",
+    "category"
+  ],
+  "additionalProperties": false,
+  "title": "Cocktail Lounge 17 ingredient"
+}

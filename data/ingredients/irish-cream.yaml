@@ -1,0 +1,10 @@
+# yaml-language-server: $schema=../../schemas/ingredient.json
+id: irish-cream
+name: { de: "Irish Cream", en: "Irish cream" }
+category: liqueur
+tags: [cream]
+brands:
+  - "Baileys"
+aliases:
+  - "Baileys"
+abv: 17

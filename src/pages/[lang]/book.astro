@@ -1,0 +1,34 @@
+---
+import { existsSync } from "node:fs";
+import { langPaths, url } from "../../data/db.ts";
+import Base from "../../layouts/Base.astro";
+import { ui } from "../../lib/i18n.ts";
+import type { Lang } from "../../lib/schemas.ts";
+
+export const getStaticPaths = langPaths;
+const lang = Astro.params.lang as Lang;
+const s = ui[lang];
+const formats = ["a5", "a4", "a5-binder"] as const;
+const file = (l: Lang, f: string) => `book/cocktail-book-${l}-${f}.pdf`;
+const exists = (l: Lang, f: string) => existsSync(`public/${file(l, f)}`);
+---
+
+<Base lang={lang} title={s.book} path="book/">
+  <h1>{s.book}</h1>
+  <p>{s.bookIntro}</p>
+  <ul class="downloads">
+    {
+      formats.map((f) => (
+        <li>
+          {s.bookFormats[f]}:{" "}
+          {(["de", "en"] as const).map((l, i) => (
+            <>
+              {i > 0 && " · "}
+              {exists(l, f) ? <a href={url(file(l, f))}>{l.toUpperCase()}</a> : <span class="muted">{l.toUpperCase()} –</span>}
+            </>
+          ))}
+        </li>
+      ))
+    }
+  </ul>
+</Base>
