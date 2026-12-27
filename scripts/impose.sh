@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
-# Cut-and-stack imposition: A5 pages → A4 landscape sheets, 2 pages per side.
-# Print duplex (flip on long edge), cut the stack in half, put the right pile
-# under the left pile: pages are then in order 1…N.
+# Imposition: A5 pages -> A4 landscape sheets, 4 consecutive pages per sheet.
+# Sheet k (1-based): front (4k | 4k-3), back (4k-2 | 4k-1).
+# Print duplex, flip on short edge (sheet turns over left/right). Cut each
+# sheet at the marks: right half = pages 4k-3/4k-2, left half = 4k-1/4k.
 # Adds cut marks (book/cutmarks.typ) at the centre line of each sheet.
 # Usage: scripts/impose.sh in-a5.pdf out-a4.pdf
 set -euo pipefail
@@ -19,13 +20,10 @@ while ((n % 4 != 0)); do
   n=$((n + 1))
 done
 
-# Sheet s (0-based), S = N/4 sheets. Left half of the stack holds pages 1…2S,
-# right half 2S+1…4S. Front: (2s+1 | 2S+2s+1); back: (2S+2s+2 | 2s+2).
 sheets=$((n / 4))
 order=()
-for ((s = 0; s < sheets; s++)); do
-  order+=($((2 * s + 1)) $((2 * sheets + 2 * s + 1)))
-  order+=($((2 * sheets + 2 * s + 2)) $((2 * s + 2)))
+for ((k = 1; k <= sheets; k++)); do
+  order+=($((4 * k)) $((4 * k - 3)) $((4 * k - 2)) $((4 * k - 1)))
 done
 seq=$(IFS=,; echo "${order[*]}")
 

@@ -72,9 +72,11 @@ alternative suffices) are all ticked in *My bar* (stored in the browser).
 | `cocktail-book-<lang>-a4.pdf` | A4, two recipes per page |
 | `cocktail-book-<lang>-a5-binder.pdf` | A5 binder pages, imposed on A4 |
 
-**Binder**: print duplex, *flip on long edge*, at 100 % (no scaling). Cut the
-stack in half along the cut marks, put the right pile under the left pile – the pages are now in
-order. Clip or punch on the wide (inner) margin (40 mm, room for binder clips).
+**Binder**: print duplex, *flip on short edge* (the sheet turns over
+left/right), at 100 % (no scaling). Each A4 sheet holds four consecutive pages
+(front 4 | 1, back 2 | 3). Cut each sheet at the cut marks and put the right
+half on top of the left half; keep the sheets in order. Clip or punch on the
+wide (inner) margin (20 mm): align the centre guide of the punch with the punch mark at the edge.
 
 ## Deployment
 
