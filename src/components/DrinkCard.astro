@@ -4,6 +4,7 @@ import { t, typeLabels, ui } from "../lib/i18n.ts";
 import type { Drink } from "../lib/resolve.ts";
 import type { Lang } from "../lib/schemas.ts";
 import DrinkImage from "./DrinkImage.astro";
+import Heart from "./Heart.astro";
 
 interface Props {
   drink: Drink;
@@ -15,6 +16,7 @@ const s = ui[lang];
 
 <a class="card" href={url(`${lang}/recipes/${drink.id}/`)} data-drink={drink.id}>
   <DrinkImage drink={drink} />
+  {drink.favorite && <Heart lang={lang} class="fav" />}
   <div class="card-body">
     <h3 class="card-title">{t(drink.name, lang)}</h3>
     <div class="card-meta">

@@ -49,6 +49,9 @@ data/
 - `role: top | float | rinse | rim` – e.g. "top up with soda".
 - `variants:` – a named copy with ingredient replacements (Wild Horse → Wild Passion).
 - `status: draft` – shown with a badge on the site, left out of the book.
+- `favorite: true` – on a recipe or a variant entry (each has its own flag):
+  a red heart on the site, the filter _Favourites only_, and the favorites
+  binder.
 - Images: `src/assets/drinks/<file>`, credited to the recipe's `source`.
 
 ### Drink images
@@ -91,12 +94,17 @@ ingredient, any alternative suffices.
 
 ## Book formats
 
-| File                                         | Format                         |
-| -------------------------------------------- | ------------------------------ |
-| `cocktail-book-<lang>-a5.pdf`                | A5, one recipe per page        |
-| `cocktail-book-<lang>-a4.pdf`                | A4, two recipes per page       |
-| `cocktail-book-<lang>-a5-binder.pdf`         | A5 binder pages, imposed on A4 |
-| `cocktail-book-<lang>-a5-binder-rotated.pdf` | same, back sides turned 180°   |
+| File                                                   | Format                         |
+| ------------------------------------------------------ | ------------------------------ |
+| `cocktail-book-<lang>-a5.pdf`                          | A5, one recipe per page        |
+| `cocktail-book-<lang>-a4.pdf`                          | A4, two recipes per page       |
+| `cocktail-book-<lang>-a5-binder.pdf`                   | A5 binder pages, imposed on A4 |
+| `cocktail-book-<lang>-a5-binder-rotated.pdf`           | same, back sides turned 180°   |
+| `cocktail-book-<lang>-a5-binder-favorites.pdf`         | A5 binder, favorites only      |
+| `cocktail-book-<lang>-a5-binder-favorites-rotated.pdf` | same, back sides turned 180°   |
+
+The favorites binder holds the drinks marked `favorite: true`; without any,
+it is not built.
 
 **Binder**: print duplex, _flip on short edge_ (the sheet turns over
 left/right), at 100 % (no scaling). Printers that only offer "double-sided"

@@ -24,6 +24,10 @@
       ],
       "additionalProperties": false
     },
+    "favorite": {
+      "default": false,
+      "type": "boolean"
+    },
     "type": {
       "type": "string",
       "enum": [
@@ -769,6 +773,10 @@
               "en"
             ],
             "additionalProperties": false
+          },
+          "favorite": {
+            "default": false,
+            "type": "boolean"
           },
           "replace": {
             "default": {},

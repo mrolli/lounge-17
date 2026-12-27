@@ -1,5 +1,6 @@
 ---
 import DrinkImage from "../../../components/DrinkImage.astro";
+import Heart from "../../../components/Heart.astro";
 import IngredientLines from "../../../components/IngredientLines.astro";
 import Multiplier from "../../../components/Multiplier.astro";
 import { db, drinks, url } from "../../../data/db.ts";
@@ -36,6 +37,7 @@ const family = drink.family.filter((f) => f.id !== drink.id);
       </p>
       <h1>
         {t(drink.name, lang)}
+        {drink.favorite && <Heart lang={lang} class="fav-inline" />}
         {r.status === "draft" && <span class="badge draft">{s.draft}</span>}
       </h1>
       <ul class="facts">

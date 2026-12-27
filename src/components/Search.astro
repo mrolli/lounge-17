@@ -16,6 +16,7 @@ const index = buildSearchIndex(db, drinks);
 const list = sortedDrinks(lang);
 const types = DRINK_TYPES.filter((ty) => drinks.some((d) => d.type === ty));
 const techniques = TECHNIQUES.filter((te) => drinks.some((d) => d.technique === te));
+const hasFavorites = drinks.some((d) => d.favorite);
 
 // "My bar": ingredients actually used, grouped by top-level category
 const used = new Set(index.drinks.flatMap((d) => d.need.flat()));
@@ -74,6 +75,13 @@ const strings = {
         {techniques.map((te) => <option value={te}>{techniqueLabels[te][lang]}</option>)}
       </select>
     </label>
+    {
+      hasFavorites && (
+        <button type="button" class="button" id="fav-toggle" aria-pressed="false">
+          ♥ {s.favoritesOnly}
+        </button>
+      )
+    }
     <button type="button" class="button" id="mix-toggle" aria-pressed="false">{s.mixMode}</button>
     <button type="button" class="button" id="reset">{s.clear}</button>
   </div>
@@ -119,6 +127,7 @@ const strings = {
   const typeSel = document.getElementById("filter-type") as HTMLSelectElement;
   const techSel = document.getElementById("filter-technique") as HTMLSelectElement;
   const mixBtn = document.getElementById("mix-toggle")!;
+  const favBtn = document.getElementById("fav-toggle");
   const myBar = document.getElementById("my-bar")!;
   const countEl = document.getElementById("result-count")!;
   const noResults = document.getElementById("no-results")!;
@@ -134,6 +143,7 @@ const strings = {
 
   let chips: string[] = [];
   let mix = false;
+  let fav = false;
   let have = new Set<string>(JSON.parse(localStorage.getItem(STORAGE) ?? "[]"));
   let active = -1;
   let suggestions: SearchTerm[] = [];
@@ -150,6 +160,7 @@ const strings = {
     typeSel.value = p.get("type") ?? "";
     techSel.value = p.get("technique") ?? "";
     mix = p.get("mix") === "1";
+    fav = favBtn !== null && p.get("fav") === "1";
   }
 
   function writeUrl() {
@@ -157,6 +168,7 @@ const strings = {
     if (chips.length) p.set("q", chips.join(","));
     if (typeSel.value) p.set("type", typeSel.value);
     if (techSel.value) p.set("technique", techSel.value);
+    if (fav) p.set("fav", "1");
     if (mix) p.set("mix", "1");
     const qs = p.toString();
     history.replaceState(null, "", qs ? `?${qs}` : location.pathname);
@@ -195,7 +207,8 @@ const strings = {
       let ok =
         chips.every((k) => d.keys.includes(k)) &&
         (!typeSel.value || d.type === typeSel.value) &&
-        (!techSel.value || d.technique === techSel.value);
+        (!techSel.value || d.technique === techSel.value) &&
+        (!fav || d.favorite);
       let missing: string[][] | null = null;
       if (mix) {
         missing = d.need.filter((g) => !g.some((id) => have.has(id)));
@@ -218,6 +231,7 @@ const strings = {
       : strings.results[Math.min(shown, 2)].replace(/\d+/, String(shown));
     noResults.hidden = shown > 0;
     mixBtn.setAttribute("aria-pressed", String(mix));
+    favBtn?.setAttribute("aria-pressed", String(fav));
     myBar.hidden = !mix;
     renderChips();
     writeUrl();
@@ -328,6 +342,10 @@ const strings = {
   });
   typeSel.addEventListener("change", apply);
   techSel.addEventListener("change", apply);
+  favBtn?.addEventListener("click", () => {
+    fav = !fav;
+    apply();
+  });
   mixBtn.addEventListener("click", () => {
     mix = !mix;
     apply();
@@ -337,6 +355,7 @@ const strings = {
     typeSel.value = "";
     techSel.value = "";
     mix = false;
+    fav = false;
     apply();
   });
   for (const box of myBar.querySelectorAll<HTMLInputElement>("input[type=checkbox]")) {

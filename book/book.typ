@@ -1,12 +1,14 @@
 // Cocktail Lounge 17 – cocktail book.
 // typst compile --root . --input lang=de --input format=a5 book/book.typ out.pdf
+// selection: "" (all drinks) or "-favorites" (book-data-<lang>-favorites.json)
 // format: a5 (one recipe per page), a4 (two per page), a5-binder (mirrored 30 mm gutter, imposed on A4)
 
 #import "lib/recipe.typ": accent, muted, recipe
 
 #let lang = sys.inputs.at("lang", default: "de")
 #let format = sys.inputs.at("format", default: "a5")
-#let data = json("build/book-data-" + lang + ".json")
+#let selection = sys.inputs.at("selection", default: "")
+#let data = json("build/book-data-" + lang + selection + ".json")
 #let s = data.strings
 #let binder = format == "a5-binder"
 #let two-up = format == "a4"

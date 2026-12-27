@@ -18,6 +18,8 @@ export interface Drink {
   recipe: Recipe;
   /** set when this drink is a variant of `recipe` */
   variantOf?: string;
+  /** the base recipe's or the variant's own favorite flag */
+  favorite: boolean;
   type: DrinkType;
   technique: Technique;
   ingredients: IngredientLine[];
@@ -43,6 +45,7 @@ export function expandDrinks(db: Db): Drink[] {
       id: r.id,
       name: r.name,
       recipe: r,
+      favorite: r.favorite,
       type: r.type,
       technique: r.technique,
       ingredients: r.ingredients,
@@ -57,6 +60,7 @@ export function expandDrinks(db: Db): Drink[] {
         name: v.name,
         recipe: r,
         variantOf: r.id,
+        favorite: v.favorite,
         type: r.type,
         technique: r.technique,
         ingredients: r.ingredients.map((l) => replaceLine(l, v.replace)),

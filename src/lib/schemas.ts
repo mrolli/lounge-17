@@ -146,6 +146,8 @@ export const variantSchema = z
   .object({
     id,
     name: text,
+    /** marked as a favorite: heart on the website, part of the favorites book */
+    favorite: z.boolean().default(false),
     /** ingredient id in the base recipe → replacement ingredient id */
     replace: z.record(id, id).default({}),
     notes: text.optional(),
@@ -157,6 +159,8 @@ export const recipeSchema = z
   .object({
     id,
     name: text,
+    /** marked as a favorite: heart on the website, part of the favorites book */
+    favorite: z.boolean().default(false),
     type: z.enum(DRINK_TYPES),
     technique: z.enum(TECHNIQUES),
     glass: id,

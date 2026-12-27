@@ -24,6 +24,7 @@ export interface SearchDrink {
   image?: string;
   variantOf?: string;
   draft: boolean;
+  favorite: boolean;
 }
 
 export interface SearchIndex {
@@ -50,6 +51,7 @@ export function buildSearchIndex(
     image: d.image ? imageUrl(d.image) : undefined,
     variantOf: d.variantOf,
     draft: d.recipe.status === "draft",
+    favorite: d.favorite,
   }));
 
   const count = (key: string) => searchDrinks.filter((d) => d.keys.includes(key)).length;

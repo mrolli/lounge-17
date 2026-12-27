@@ -109,6 +109,35 @@ describe("search index", () => {
   });
 });
 
+describe("favorites", () => {
+  let tmp: string | undefined;
+  afterEach(() => {
+    if (tmp) rmSync(tmp, { recursive: true, force: true });
+  });
+
+  /** Drinks of a data copy with wild-horse.yaml changed from `from` to `to`. */
+  const favorites = (from: string, to: string): string[] => {
+    tmp = mkdtempSync(join(tmpdir(), "cocktail-lounge-17-"));
+    cpSync(join(root, "data"), join(tmp, "data"), { recursive: true });
+    cpSync(join(root, "src/assets/drinks"), join(tmp, "src/assets/drinks"), { recursive: true });
+    const path = join(tmp, "data/recipes/wild-horse.yaml");
+    writeFileSync(path, readFileSync(path, "utf8").replace(from, to));
+    return expandDrinks(loadDb(tmp))
+      .filter((d) => d.favorite)
+      .map((d) => d.id);
+  };
+
+  it("marks a recipe without its variants", () => {
+    expect(favorites("id: wild-horse\n", "id: wild-horse\nfavorite: true\n")).toEqual(["wild-horse"]);
+  });
+
+  it("marks a variant on its own", () => {
+    expect(favorites("  - id: wild-passion\n", "  - id: wild-passion\n    favorite: true\n")).toEqual([
+      "wild-passion",
+    ]);
+  });
+});
+
 describe("integrity checks", () => {
   let tmp: string | undefined;
   afterEach(() => {
