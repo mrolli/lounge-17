@@ -19,7 +19,14 @@ const link = (id: string) => url(`${lang}/ingredients/${id}/`);
       const f = formatLine(db, line, lang);
       return (
         <li>
-          <span class="qty">{f.quantity || f.role}</span>
+          {f.quantityCl ? (
+            <span class="qty">
+              <span data-unit="ml">{f.quantity}</span>
+              <span data-unit="cl">{f.quantityCl}</span>
+            </span>
+          ) : (
+            <span class="qty">{f.quantity || f.role}</span>
+          )}
           <span>
             <a href={link(f.ingredientId)}>{f.name}</a>
             {f.alternatives.map((a) => (

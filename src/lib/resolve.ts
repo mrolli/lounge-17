@@ -177,17 +177,19 @@ function fraction(n: number): string {
 
 const plural = (p: { one: string; other: string }, n: number) => (n === 1 ? p.one : p.other);
 
-/** ml as shown to the reader: DE "4.5 cl", EN "4.5 cl · 1½ oz". */
-export function formatMl(ml: number, lang: Lang): string {
-  const cl = `${number(ml / 10, lang)} cl`;
-  if (lang === "de") return cl;
+export type VolumeUnit = "ml" | "cl";
+
+/** ml as shown to the reader: DE "45 ml" / "4.5 cl", EN adds " · 1½ oz". */
+export function formatMl(ml: number, lang: Lang, unit: VolumeUnit = "ml"): string {
+  const volume = unit === "cl" ? `${number(ml / 10, lang)} cl` : `${number(ml, lang)} ml`;
+  if (lang === "de") return volume;
   const oz = Math.round((ml / 30) * 4) / 4;
-  return oz > 0 ? `${cl} · ${fraction(oz)} oz` : cl;
+  return oz > 0 ? `${volume} · ${fraction(oz)} oz` : volume;
 }
 
 /** Quantity part of an ingredient line, empty when none. */
-export function formatQuantity(line: IngredientLine, lang: Lang): string {
-  if (line.ml !== undefined) return formatMl(line.ml, lang);
+export function formatQuantity(line: IngredientLine, lang: Lang, unit: VolumeUnit = "ml"): string {
+  if (line.ml !== undefined) return formatMl(line.ml, lang, unit);
   if (line.parts !== undefined) return `${fraction(line.parts)} ${plural(partLabels[lang], line.parts)}`;
   if (line.amount !== undefined && line.unit) {
     const unit = plural(unitLabels[line.unit][lang], line.amount);
@@ -197,7 +199,10 @@ export function formatQuantity(line: IngredientLine, lang: Lang): string {
 }
 
 export interface FormattedLine {
+  /** volumes in ml */
   quantity: string;
+  /** the same volume in cl, only for ml lines */
+  quantityCl?: string;
   name: string;
   ingredientId: string;
   alternatives: { id: string; name: string }[];
@@ -213,6 +218,7 @@ export function formatLine(db: Db, line: IngredientLine, lang: Lang): FormattedL
   };
   return {
     quantity: formatQuantity(line, lang),
+    quantityCl: line.ml !== undefined ? formatMl(line.ml, lang, "cl") : undefined,
     name: name(line.ingredient),
     ingredientId: line.ingredient,
     alternatives: line.alternatives.map((id) => ({ id, name: name(id) })),

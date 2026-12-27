@@ -34,10 +34,11 @@ const nav = [
     <link rel="icon" href={url("favicon.svg")} type="image/svg+xml" />
     <link rel="alternate" hreflang={other} href={url(`${other}/${path}`)} />
     <script is:inline>
-      // Apply a stored theme choice before the first paint. No entry: follow the system.
+      // Apply stored choices before the first paint. No entry: system theme, ml.
       try {
         const theme = localStorage.getItem("theme");
         if (theme === "light" || theme === "dark") document.documentElement.dataset.theme = theme;
+        if (localStorage.getItem("volume") === "cl") document.documentElement.dataset.volume = "cl";
       } catch {}
     </script>
   </head>
@@ -51,7 +52,11 @@ const nav = [
         {nav.map((n) => <a href={n.href}>{n.label}</a>)}
       </nav>
       <div class="header-tools">
-        <button class="theme-switch" type="button" role="switch" aria-checked="false" aria-label={s.darkMode} title={s.darkMode}>
+        <button class="toggle unit-switch" type="button" role="switch" aria-checked="false" aria-label={s.volumeCl} title={s.volumeCl}>
+          <span aria-hidden="true">ml</span>
+          <span aria-hidden="true">cl</span>
+        </button>
+        <button class="toggle theme-switch" type="button" role="switch" aria-checked="false" aria-label={s.darkMode} title={s.darkMode}>
           <span aria-hidden="true">☀</span>
           <span aria-hidden="true">☾</span>
         </button>
@@ -93,6 +98,21 @@ const nav = [
       });
       system.addEventListener("change", sync);
       sync();
+
+      // Unit switch: on = cl. ml is the default and is not stored.
+      const unitButton = document.querySelector<HTMLButtonElement>(".unit-switch");
+      const syncUnit = () => unitButton?.setAttribute("aria-checked", String(root.dataset.volume === "cl"));
+      unitButton?.addEventListener("click", () => {
+        const cl = root.dataset.volume !== "cl";
+        if (cl) root.dataset.volume = "cl";
+        else delete root.dataset.volume;
+        try {
+          if (cl) localStorage.setItem("volume", "cl");
+          else localStorage.removeItem("volume");
+        } catch {}
+        syncUnit();
+      });
+      syncUnit();
     </script>
   </body>
 </html>

@@ -76,10 +76,11 @@ describe("what can I mix?", () => {
 });
 
 describe("formatting", () => {
-  it("shows cl in German and cl + oz in English", () => {
-    expect(formatMl(45, "de")).toBe("4.5 cl");
-    expect(formatMl(45, "en")).toBe("4.5 cl · 1½ oz");
-    expect(formatMl(22.5, "en")).toBe("2.25 cl · ¾ oz");
+  it("shows ml or cl, with oz in English", () => {
+    expect(formatMl(45, "de")).toBe("45 ml");
+    expect(formatMl(45, "de", "cl")).toBe("4.5 cl");
+    expect(formatMl(45, "en")).toBe("45 ml · 1½ oz");
+    expect(formatMl(22.5, "en", "cl")).toBe("2.25 cl · ¾ oz");
   });
 
   it("formats parts and units with plurals", () => {

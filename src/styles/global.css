@@ -114,7 +114,7 @@ h2 {
   align-items: center;
   gap: 0.8rem;
 }
-.theme-switch {
+.toggle {
   position: relative;
   display: inline-flex;
   align-items: center;
@@ -130,7 +130,7 @@ h2 {
   line-height: 1;
   cursor: pointer;
 }
-.theme-switch::after {
+.toggle::after {
   content: "";
   position: absolute;
   top: 0.15rem;
@@ -141,17 +141,22 @@ h2 {
   background: var(--accent);
   transition: transform 0.2s ease;
 }
-.theme-switch[aria-checked="true"]::after {
+.toggle[aria-checked="true"]::after {
   transform: translateX(1.6rem);
 }
-.theme-switch:focus-visible {
+.toggle:focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 2px;
 }
 @media (prefers-reduced-motion: reduce) {
-  .theme-switch::after {
+  .toggle::after {
     transition: none;
   }
+}
+/* ml/cl: both are rendered, the unit switch picks one */
+:root:not([data-volume="cl"]) [data-unit="cl"],
+:root[data-volume="cl"] [data-unit="ml"] {
+  display: none;
 }
 .lang-switch {
   border: 1px solid var(--line);
