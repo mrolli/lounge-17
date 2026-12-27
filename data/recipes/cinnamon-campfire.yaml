@@ -18,4 +18,6 @@ steps:
   - de: Grenadine zuletzt hineingiessen, sodass sie zu Boden sinkt.
     en: Pour in the grenadine last so it sinks to the bottom.
 image: cinnamon-campfire.jpg
-source: { ref: booze-on-the-rocks }
+source:
+  ref: booze-on-the-rocks
+  url: https://www.youtube.com/watch?v=qKluP7ukZk0

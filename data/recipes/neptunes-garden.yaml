@@ -17,4 +17,6 @@ steps:
   - de: Eis dazugeben, nochmals shaken und in den Tumbler auf frisches Eis abseihen.
     en: Add ice, shake again and strain into the rocks glass over fresh ice.
 image: neptunes-garden.jpg
-source: { ref: booze-on-the-rocks }
+source:
+  ref: booze-on-the-rocks
+  url: https://www.youtube.com/watch?v=BvyV8b2HhyM

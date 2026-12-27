@@ -18,4 +18,6 @@ steps:
   - de: Vorsichtig mit Zitronenlimonade auffüllen.
     en: Carefully top up with the lemon-lime soda.
 image: double-diamond.jpg
-source: { ref: booze-on-the-rocks }
+source:
+  ref: booze-on-the-rocks
+  url: https://www.youtube.com/watch?v=cUfvtx8J_5Q

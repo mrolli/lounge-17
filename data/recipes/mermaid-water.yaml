@@ -17,4 +17,6 @@ steps:
   - de: Ins Pint-Glas auf frisches Eis abseihen.
     en: Strain into the pint glass over fresh ice.
 image: mermaid-water.jpg
-source: { ref: booze-on-the-rocks }
+source:
+  ref: booze-on-the-rocks
+  url: https://www.youtube.com/watch?v=JKhRMHZaXPo

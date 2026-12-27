@@ -17,4 +17,6 @@ steps:
   - de: In den Tumbler auf Crushed Ice abseihen und mit einer Haube Crushed Ice abschliessen.
     en: Strain into the rocks glass over crushed ice and crown with more crushed ice.
 image: caribbean-splashdown.jpg
-source: { ref: booze-on-the-rocks }
+source:
+  ref: booze-on-the-rocks
+  url: https://www.youtube.com/watch?v=GoLJK6lu-w8

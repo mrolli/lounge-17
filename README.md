@@ -51,6 +51,24 @@ data/
 - `status: draft` – shown with a badge on the site, left out of the book.
 - Images: `src/assets/drinks/<file>`, credited to the recipe's `source`.
 
+### Drink images
+
+All drink images are **4:5** (at most 800×1000), and the site and book show
+them in 4:5 boxes, so nothing is cropped twice. Raw sources stay in `temp/`
+(not committed).
+
+1. `scripts/fetch-thumbnails.sh [id …]` – downloads the YouTube thumbnail of
+   every recipe whose `source.url` is a video into `temp/thumbs/<id>.jpg`.
+2. Add a line to the table in `scripts/crop-images.sh`: source (`thumb` or a
+   screenshot in `temp/`), a 4:5 crop box centred on the glass, and optional
+   text masks. Masks are removed by interpolation (`scripts/inpaint.py`,
+   OpenCV); keep them right of the glass.
+3. `scripts/crop-images.sh --preview [id …]` – writes
+   `temp/crop-preview.png`: source with crop box (red) and masks (yellow) next
+   to the result. Adjust until it looks right.
+4. `scripts/crop-images.sh [id …]` – writes `src/assets/drinks/<id>.jpg`; set
+   `image: <id>.jpg` in the recipe.
+
 Every data file starts with a `yaml-language-server` modeline pointing to the
 generated JSON schema, so any editor with yaml-language-server offers
 autocomplete (including all existing ingredient ids) and validation.

@@ -20,5 +20,7 @@ notes:
   de: "Die Vorlage nennt «1 oz/60 ml» Wodka – hier 30 ml (1 oz) angenommen."
   en: "The original card says \"1 oz/60 ml\" vodka – 30 ml (1 oz) assumed here."
 image: peach-princess.jpg
-source: { ref: booze-on-the-rocks }
+source:
+  ref: booze-on-the-rocks
+  url: https://www.youtube.com/watch?v=csVDwxaMxR8
 status: draft

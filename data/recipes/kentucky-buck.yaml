@@ -25,4 +25,6 @@ steps:
   - de: Ins Highball-Glas auf frisches Eis abseihen, mit Ginger Beer auffüllen und mit dem Zitronenrad dekorieren.
     en: Strain into the highball glass over fresh ice, top up with ginger beer and garnish with the lemon wheel.
 image: kentucky-buck.jpg
-source: { ref: booze-on-the-rocks }
+source:
+  ref: booze-on-the-rocks
+  url: https://www.youtube.com/watch?v=-7klTvChp10

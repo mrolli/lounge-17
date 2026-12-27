@@ -22,4 +22,6 @@ steps:
   - de: Bitters auf den Schaum tropfen und mit dem Zitronenschnitz dekorieren.
     en: Drop the bitters onto the foam and garnish with the lemon wedge.
 image: amaretto-limoncello-sour.jpg
-source: { ref: booze-on-the-rocks }
+source:
+  ref: booze-on-the-rocks
+  url: https://www.youtube.com/watch?v=Myo4gD9dXng

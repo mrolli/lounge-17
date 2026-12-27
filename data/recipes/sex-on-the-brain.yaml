@@ -20,4 +20,6 @@ steps:
   - de: Grenadine langsam hineingiessen, sodass sie absinkt, und mit der Kirsche dekorieren.
     en: Slowly pour in the grenadine so it sinks and garnish with the cherry.
 image: sex-on-the-brain.jpg
-source: { ref: booze-on-the-rocks }
+source:
+  ref: booze-on-the-rocks
+  url: https://www.youtube.com/watch?v=jVgQ_UpkOk4

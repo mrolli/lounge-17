@@ -24,5 +24,7 @@ notes:
   de: "In der Vorlage als «layered?» markiert – Schichtung prüfen."
   en: "Marked as \"layered?\" in the original notes – check the layering."
 image: caribbean-sunset.jpg
-source: { ref: booze-on-the-rocks }
+source:
+  ref: booze-on-the-rocks
+  url: https://www.youtube.com/watch?v=WOJALA5K3IM
 status: draft

@@ -1,37 +1,97 @@
 #!/usr/bin/env bash
-# One-off: crop the drink photo (left side) out of the recipe-card screenshots.
-# Usage: scripts/crop-images.sh [source-dir]   (default: temp/)
-# Output: src/assets/drinks/<recipe-id>.jpg, portrait, about 2:3 (shown with object-fit: cover).
+# Crop the drink photos (4:5) out of YouTube thumbnails or recipe-card
+# screenshots, optionally removing overlay text by inpainting first.
+#
+# Usage: scripts/crop-images.sh [--preview] [recipe-id ...]
+#   default    write src/assets/drinks/<recipe-id>.jpg (at most 800x1000)
+#   --preview  write temp/crop-preview.png only: source with crop box (red)
+#              and text masks (yellow), next to the result
+#
+# Sources (temp/ is not committed):
+#   thumb        temp/thumbs/<recipe-id>.jpg  (scripts/fetch-thumbnails.sh)
+#   <file>       temp/<file>                  (screenshot)
+# Masks: see scripts/inpaint.py (WxH+X+Y = white text, rect:WxH+X+Y = all).
 set -euo pipefail
 
-src="${1:-temp}"
-out="src/assets/drinks"
-mkdir -p "$out"
-
-# file            recipe-id                 crop geometry (WxH+X+Y)
-table=$(cat <<'TABLE'
-IMG_7377.jpeg   havana-zombie             720x1080+0+0
-IMG_7378.jpeg   greek-honey               720x1080+0+0
-IMG_7379.jpeg   caribbean-splashdown      720x1080+0+0
-IMG_7380.jpeg   midori-splice             720x1080+0+0
-IMG_7381.jpeg   cinnamon-campfire         720x1080+0+0
-IMG_7382.jpeg   kentucky-buck             720x1080+0+0
-IMG_7486.jpeg   sex-in-the-jungle         720x1080+0+0
-IMG_7492.jpeg   peach-princess            720x1080+0+0
-IMG_7516.jpeg   neptunes-garden           720x1080+0+0
-IMG_7521.jpeg   jamaican-me-crazy         800x1080+0+0
-IMG_7578.jpeg   sex-on-the-brain          720x1080+0+0
-IMG_7642.jpeg   bonsai-margarita          720x1080+0+0
-IMG_7643.jpeg   psychedelic-frog          720x1080+0+0
-IMG_7666.jpeg   mermaid-water             720x1080+0+0
-IMG_7667.jpeg   caribbean-sunset          720x1080+0+0
-IMG_7830.jpeg   double-diamond            720x1080+0+0
-IMG_8034.jpeg   amaretto-limoncello-sour  780x1080+0+0
+# recipe-id                 source          crop (4:5)        text masks
+table=$(
+  cat <<'TABLE'
+amaretto-limoncello-sour    IMG_8034.jpeg   800x1000+0+90
+bonsai-margarita            thumb           480x600+140+96    150x720+556+0
+caribbean-splashdown        thumb           448x560+174+78    110x720+584+0
+caribbean-sunset            IMG_7667.jpeg   800x1000+0+110
+cinnamon-campfire           thumb           480x600+148+62    140x720+575+0
+double-diamond              IMG_7830.jpeg   800x1000+0+110
+greek-honey                 thumb           512x640+159+56    120x720+636+0
+havana-zombie               thumb           536x670+102+26    250x720+485+0
+jamaican-me-crazy           thumb           464x580+130+116   rect:110x150+568+190
+kentucky-buck               IMG_7382.jpeg   800x1000+0+125
+mermaid-water               thumb           512x640+132+56    170x720+555+0
+midori-splice               thumb           512x640+159+56    140x720+612+0
+neptunes-garden             thumb           464x580+143+110   135x720+556+0
+peach-princess              thumb           432x540+184+156   120x720+580+0
+psychedelic-frog            thumb           536x670+57+26     150x720+536+0
+sex-in-the-jungle           thumb           536x670+157+26    165x720+615+0
+sex-on-the-brain            thumb           536x670+27+26     115x720+536+0
 TABLE
 )
 
-while read -r file id geometry; do
-  [ -z "$file" ] && continue
-  magick "$src/$file" -crop "$geometry" +repage -resize 800x1200\> -strip -quality 82 "$out/$id.jpg"
-  echo "$out/$id.jpg"
+preview=false
+if [ "${1:-}" = "--preview" ]; then
+  preview=true
+  shift
+fi
+only=" $* "
+
+out="${OUT:-src/assets/drinks}"
+work="$(mktemp -d)"
+trap 'rm -rf "$work"' EXIT
+here="$(dirname "$0")"
+rows=()
+
+while read -r id source geometry masks; do
+  [ -z "$id" ] && continue
+  [ "$only" != "  " ] && [[ "$only" != *" $id "* ]] && continue
+
+  if [ "$source" = "thumb" ]; then src="temp/thumbs/$id.jpg"; else src="temp/$source"; fi
+  [ -f "$src" ] || {
+    echo "missing source for $id: $src" >&2
+    exit 1
+  }
+
+  # crop must be 4:5 (±1 %)
+  read -r w h x y < <(sed -E 's/^([0-9]+)x([0-9]+)\+([0-9]+)\+([0-9]+)$/\1 \2 \3 \4/' <<<"$geometry")
+  if ((w * 5 * 100 < h * 4 * 99 || w * 5 * 100 > h * 4 * 101)); then
+    echo "$id: crop $geometry is not 4:5" >&2
+    exit 1
+  fi
+
+  input="$src"
+  if [ -n "${masks:-}" ]; then
+    # shellcheck disable=SC2086 # masks is a space-separated list
+    python3 "$here/inpaint.py" "$src" "$work/$id-clean.png" --mask-out "$work/$id-mask.png" $masks
+    input="$work/$id-clean.png"
+  fi
+
+  if $preview; then
+    magick "$input" -crop "$geometry" +repage -resize x400 "$work/$id-result.png"
+    if [ -n "${masks:-}" ]; then
+      magick "$src" \( "$work/$id-mask.png" -colorspace sRGB -fill yellow -opaque white -transparent black \) -composite "$work/$id-src.png"
+    else
+      cp "$src" "$work/$id-src.png"
+    fi
+    magick "$work/$id-src.png" -fill none -stroke red -strokewidth 6 \
+      -draw "rectangle $x,$y $((x + w - 1)),$((y + h - 1))" -resize x400 "$work/$id-src.png"
+    magick "$work/$id-src.png" "$work/$id-result.png" -background white -splice 10x0 +append \
+      -gravity north -splice 0x30 -pointsize 22 -annotate +0+4 "$id ($source)" "$work/$id-row.png"
+    rows+=("$work/$id-row.png")
+  else
+    magick "$input" -crop "$geometry" +repage -resize '800x1000>' -strip -quality 82 "$out/$id.jpg"
+    echo "$out/$id.jpg"
+  fi
 done <<<"$table"
+
+if $preview; then
+  magick montage "${rows[@]}" -tile 2x -geometry +8+8 -background white temp/crop-preview.png
+  echo "temp/crop-preview.png"
+fi

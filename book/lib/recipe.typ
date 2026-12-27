@@ -10,9 +10,11 @@
   width: width,
 )
 
-#let picture(d, height) = box(
-  width: 100%,
-  height: height,
+// Drink picture: full width of its column, 4:5 like the image files
+// (scripts/crop-images.sh), so "cover" never crops anything.
+#let picture(d) = layout(size => box(
+  width: size.width,
+  height: size.width * 5 / 4,
   radius: 3pt,
   clip: true,
   fill: rgb("#f1ebe0"),
@@ -21,7 +23,7 @@
   } else {
     align(center + horizon, glass-icon(d.glassIcon, 40%))
   },
-)
+))
 
 #let line-row(l, s) = {
   let role = l.at("role", default: none)
@@ -102,9 +104,9 @@
   ))
   if wide {
     block(height: 100%, breakable: false, grid(
-      columns: (50mm, 1fr),
+      columns: (55mm, 1fr),
       column-gutter: 8mm,
-      picture(d, 100%),
+      align(top, picture(d)),
       {
         header(d, s)
         grid(
@@ -120,9 +122,9 @@
       header(d, s)
       v(3mm)
       grid(
-        columns: (1fr, 40%),
+        columns: (1fr, 44%),
         column-gutter: 6mm,
-        body(d, s), picture(d, 82mm),
+        body(d, s), picture(d),
       )
       preparation(d, s)
       place(bottom + left, credit(d, s))

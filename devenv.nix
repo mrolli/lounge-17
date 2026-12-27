@@ -8,9 +8,14 @@
     tinymist
     pdfcpu
     imagemagick
+    # scripts/inpaint.py: remove thumbnail text by interpolation
+    (python3.withPackages (p: [ p.opencv4 ]))
     yaml-language-server
     vscode-langservers-extracted
   ];
+
+  # fonts for ImageMagick labels (crop preview sheet)
+  env.FONTCONFIG_FILE = pkgs.makeFontsConf { fontDirectories = [ pkgs.dejavu_fonts ]; };
 
   languages = {
     javascript = {
