@@ -1,6 +1,7 @@
 # yaml-language-server: $schema=../../schemas/recipe.json
 id: edding-2000
 name: { de: "Edding 2000", en: "Edding 2000" }
+favorite: true
 type: cocktail
 technique: shaken
 glass: cocktail

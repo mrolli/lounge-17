@@ -1,6 +1,7 @@
 # yaml-language-server: $schema=../../schemas/recipe.json
 id: dark-and-stormy
 name: { de: Dark & Stormy, en: Dark & Stormy }
+favorite: true
 type: longdrink
 technique: built
 glass: highball

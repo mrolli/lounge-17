@@ -1,6 +1,7 @@
 # yaml-language-server: $schema=../../schemas/recipe.json
 id: teufelchens-engelchen-killer
 name: { de: "Teufelchens Engelchen Killer", en: "Teufelchens Engelchen Killer" }
+favorite: true
 type: cocktail
 technique: shaken
 glass: balloon

@@ -1,6 +1,7 @@
 # yaml-language-server: $schema=../../schemas/recipe.json
 id: hakuna-matata
 name: { de: Hakuna Matata, en: Hakuna Matata }
+favorite: true
 type: cocktail
 technique: shaken
 glass: rocks

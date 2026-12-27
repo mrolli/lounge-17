@@ -1,6 +1,7 @@
 # yaml-language-server: $schema=../../schemas/recipe.json
 id: midori-splice
 name: { de: Midori Splice, en: Midori Splice }
+favorite: true
 type: cocktail
 technique: shaken
 glass: tulip

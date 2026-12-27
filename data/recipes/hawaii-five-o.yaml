@@ -1,6 +1,7 @@
 # yaml-language-server: $schema=../../schemas/recipe.json
 id: hawaii-five-o
 name: { de: Hawaii Five-O, en: Hawaii Five-O }
+favorite: true
 type: cocktail
 technique: shaken
 glass: highball

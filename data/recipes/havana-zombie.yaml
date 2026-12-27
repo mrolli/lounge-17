@@ -1,6 +1,7 @@
 # yaml-language-server: $schema=../../schemas/recipe.json
 id: havana-zombie
 name: { de: Havana Zombie, en: Havana Zombie }
+favorite: true
 type: cocktail
 technique: shaken
 glass: hurricane

@@ -1,6 +1,7 @@
 # yaml-language-server: $schema=../../schemas/recipe.json
 id: velvet-cream
 name: { de: "Velvet Cream", en: "Velvet Cream" }
+favorite: true
 type: longdrink
 technique: shaken
 glass: highball

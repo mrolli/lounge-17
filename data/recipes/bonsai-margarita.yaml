@@ -1,6 +1,7 @@
 # yaml-language-server: $schema=../../schemas/recipe.json
 id: bonsai-margarita
 name: { de: Bonsai Margarita, en: Bonsai Margarita }
+favorite: true
 type: cocktail
 technique: shaken
 glass: rocks

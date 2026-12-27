@@ -1,6 +1,7 @@
 # yaml-language-server: $schema=../../schemas/recipe.json
 id: thorny-cactus
 name: { de: "Thorny Cactus", en: "Thorny Cactus" }
+favorite: true
 type: cocktail
 technique: blended
 glass: hurricane

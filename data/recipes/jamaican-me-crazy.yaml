@@ -1,6 +1,7 @@
 # yaml-language-server: $schema=../../schemas/recipe.json
 id: jamaican-me-crazy
 name: { de: Jamaican Me Crazy, en: Jamaican Me Crazy }
+favorite: true
 type: cocktail
 technique: shaken
 glass: rocks

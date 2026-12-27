@@ -1,6 +1,7 @@
 # yaml-language-server: $schema=../../schemas/recipe.json
 id: wild-horse
 name: { de: Wild Horse, en: Wild Horse }
+favorite: true
 type: cocktail
 technique: shaken
 glass: hurricane
@@ -32,6 +33,7 @@ steps:
 variants:
   - id: wild-passion
     name: { de: Wild Passion, en: Wild Passion }
+    favorite: true
     replace: { bourbon: dark-rum }
 source:
   ref: youtube

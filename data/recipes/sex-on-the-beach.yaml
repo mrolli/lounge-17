@@ -1,6 +1,7 @@
 # yaml-language-server: $schema=../../schemas/recipe.json
 id: sex-on-the-beach
 name: { de: Sex on the Beach, en: Sex on the Beach }
+favorite: true
 type: cocktail
 technique: layered
 glass: hurricane

@@ -1,6 +1,7 @@
 # yaml-language-server: $schema=../../schemas/recipe.json
 id: b52
 name: { de: B52, en: B-52 }
+favorite: true
 type: shooter
 technique: layered
 glass: shot

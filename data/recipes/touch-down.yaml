@@ -1,6 +1,7 @@
 # yaml-language-server: $schema=../../schemas/recipe.json
 id: touch-down
 name: { de: "Touch Down", en: "Touch Down" }
+favorite: true
 type: longdrink
 technique: shaken
 glass: highball

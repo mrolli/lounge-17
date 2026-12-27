@@ -1,6 +1,7 @@
 # yaml-language-server: $schema=../../schemas/recipe.json
 id: yellow-bird
 name: { de: Yellow Bird, en: Yellow Bird }
+favorite: true
 type: cocktail
 technique: shaken
 glass: rocks

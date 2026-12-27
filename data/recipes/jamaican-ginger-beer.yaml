@@ -1,6 +1,7 @@
 # yaml-language-server: $schema=../../schemas/recipe.json
 id: jamaican-ginger-beer
 name: { de: Jamaican Ginger Beer, en: Jamaican Ginger Beer }
+favorite: true
 type: cocktail
 technique: built
 glass: rocks
