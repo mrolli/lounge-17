@@ -1,0 +1,25 @@
+# yaml-language-server: $schema=../../schemas/recipe.json
+id: vanilla-surprise
+name: { de: "Vanilla Surprise", en: "Vanilla Surprise" }
+type: mocktail
+technique: shaken
+glass: balloon
+ice: none
+ingredients:
+  - { ingredient: orange-juice, ml: 50 }
+  - { ingredient: maracuja-juice, ml: 20 }
+  - { ingredient: vanilla-syrup, ml: 20 }
+  - { ingredient: lime-juice, ml: 20 }
+  - { ingredient: cola, role: top }
+steps:
+  - de: "Alle Zutaten ausser Cola mit Eis gut shaken."
+    en: "Shake all ingredients except the cola well with ice."
+  - de: "Ins Ballonglas abseihen und mit Cola auffüllen."
+    en: "Strain into the balloon glass and top up with cola."
+notes:
+  de: "Auf der Website «Vanilla Suprise». Rezept von «christi81» aus der Cocktaildreams-Community, erfragt in deren Lieblingsbar."
+  en: "Called “Vanilla Suprise” on the website. Recipe by “christi81” from the Cocktaildreams community, coaxed out of their favourite bar."
+image: vanilla-surprise.jpg
+source:
+  ref: cocktaildreams
+  url: https://www.cocktaildreams.de/cooldrinks/cocktailrezept.vanilla-suprise.2122.html

@@ -1,0 +1,5 @@
+# yaml-language-server: $schema=../../schemas/ingredient.json
+id: vanilla-syrup
+name: { de: "Vanillesirup", en: "Vanilla syrup" }
+category: syrup
+tags: [vanilla]

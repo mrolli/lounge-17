@@ -23,11 +23,12 @@ bloodsport                  ../cocktaildreams/bloodsport.jpg  768x960+128+0
 bonsai-margarita            thumb           480x600+140+96    150x720+556+0
 bora-bora                   ../cocktaildreams/bora-bora.jpg  768x960+128+0
 boulevardier                frame           760x950+100+30
+caribbean-dream             ../cocktaildreams/caribbean-dream.jpg  768x960+128+0
 caribbean-splashdown        thumb           448x560+174+78    110x720+584+0
 caribbean-sunset            IMG_7667.jpeg   800x1000+0+110
-caribbean-dream             ../cocktaildreams/caribbean-dream.jpg  768x960+128+0
 cinnamon-campfire           thumb           480x600+148+62    140x720+575+0
 cosmopolitan                ../cocktaildreams/cosmopolitan.jpg  768x960+128+0
+creamy-fruit                ../cocktaildreams/creamy-fruit.jpg  768x960+128+0
 dark-and-stormy             thumb           512x640+766+30
 double-diamond              IMG_7830.jpeg   800x1000+0+110
 edding-2000                 ../cocktaildreams/edding-2000.jpg  768x960+128+0
@@ -57,6 +58,7 @@ pirate-punch                thumb           384x480+443+216
 planters-punch              thumb           512x640+0+22
 psychedelic-frog            thumb           536x670+57+26     150x720+536+0
 ranglum                     ../cocktaildreams/ranglum.jpg  768x960+128+0
+red-orchid                  ../cocktaildreams/red-orchid.jpg  768x960+128+0
 rum-runner                  thumb           568x710+708+5
 san-francisco               ../cocktaildreams/san-francisco.jpg  768x960+128+0
 sex-in-the-jungle           thumb           536x670+157+26    165x720+615+0
@@ -67,6 +69,7 @@ the-rock                    ../cocktaildreams/the-rock.jpg  768x960+128+0
 thorny-cactus               ../cocktaildreams/thorny-cactus.jpg  768x960+128+0
 toreador-classic            ../cocktaildreams/toreador-classic.jpg  768x960+128+0
 touch-down                  ../cocktaildreams/touch-down.jpg  768x960+128+0
+vanilla-surprise            ../cocktaildreams/vanilla-surprise.jpg  768x960+128+0
 velvet-cream                ../cocktaildreams/velvet-cream.jpg  768x960+128+0
 yellow-bird                 frame           800x1000+70+6
 TABLE

@@ -1,0 +1,25 @@
+# yaml-language-server: $schema=../../schemas/recipe.json
+id: red-orchid
+name: { de: "Red Orchid", en: "Red Orchid" }
+type: mocktail
+technique: shaken
+glass: hurricane
+ice: none
+ingredients:
+  - { ingredient: grenadine, ml: 20 }
+  - { ingredient: lime-syrup, ml: 20 }
+  - { ingredient: lemon-juice, ml: 10 }
+  - { ingredient: orange-juice, ml: 100 }
+  - { ingredient: grapefruit-juice, ml: 60 }
+steps:
+  - de: "Alle Zutaten mit etwas Eis gut shaken."
+    en: "Shake all ingredients well with some ice."
+  - de: "Ins Hurricane-Glas abseihen."
+    en: "Strain into the hurricane glass."
+notes:
+  de: "Süss mit leicht saurem Nachgeschmack, im Original mit Granatapfelsirup. Rezept von «peper» aus der Cocktaildreams-Community."
+  en: "Sweet with a slightly sour finish; the original uses pomegranate syrup. Recipe by “peper” from the Cocktaildreams community."
+image: red-orchid.jpg
+source:
+  ref: cocktaildreams
+  url: https://www.cocktaildreams.de/cooldrinks/cocktailrezept.red-orchid.3651.html

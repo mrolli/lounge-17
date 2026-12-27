@@ -1,0 +1,9 @@
+# yaml-language-server: $schema=../../schemas/ingredient.json
+id: lime-syrup
+name: { de: "Limettensirup", en: "Lime syrup" }
+category: syrup
+tags: [lime]
+brands:
+  - "Rose's Lime Juice Cordial"
+aliases:
+  - "Lime Cordial"
