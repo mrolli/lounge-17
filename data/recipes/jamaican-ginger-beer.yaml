@@ -1,0 +1,22 @@
+# yaml-language-server: $schema=../../schemas/recipe.json
+id: jamaican-ginger-beer
+name: { de: Jamaican Ginger Beer, en: Jamaican Ginger Beer }
+type: cocktail
+technique: built
+glass: rocks
+ice: cubes
+ingredients:
+  - { ingredient: jamaican-rum, ml: 60 }
+  - { ingredient: ginger-beer, ml: 120 }
+  - { ingredient: lime-juice, ml: 15 }
+garnish:
+  - { ingredient: lime, amount: 1, unit: wedge }
+steps:
+  - de: Tumbler mit Eis füllen, alle Zutaten eingiessen und kurz verrühren.
+    en: Fill the rocks glass with ice, add all ingredients and stir briefly.
+  - de: Mit dem Limettenschnitz dekorieren.
+    en: Garnish with the lime wedge.
+image: jamaican-ginger-beer.jpg
+source:
+  ref: booze-on-the-rocks
+  url: https://www.youtube.com/watch?v=oFM6KzBkBIY

@@ -1,0 +1,8 @@
+# yaml-language-server: $schema=../../schemas/ingredient.json
+id: jamaican-rum
+name: { de: "Jamaika-Rum", en: "Jamaican rum" }
+category: dark-rum
+brands:
+  - "Appleton Estate"
+  - "Myers's"
+abv: 40

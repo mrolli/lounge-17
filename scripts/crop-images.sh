@@ -38,6 +38,7 @@ frostbite                   thumb           456x570+52+126    120x720+485+0
 hakuna-matata               frame           760x950+18+43
 hawaii-five-o               frame           800x1000+96+6
 jack-frost                  frame           800x1000+171+6
+jamaican-ginger-beer        frame           800x1000+107+6
 killer-cocktail             frame           800x1000+36+6
 mudslide                    frame           800x1000+124+6
 pirate-punch                thumb           384x480+443+216
