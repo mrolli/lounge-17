@@ -8,13 +8,9 @@ ice: none
 ingredients:
   - { ingredient: cherry-liqueur, parts: 1 }
   - { ingredient: banana-liqueur, parts: 1 }
-  - { ingredient: blue-schnapps, parts: 1 }
+  - { ingredient: blue-curacao, parts: 1 }
 steps:
   - de: Kirschlikör ins Shotglas giessen.
     en: Pour the cherry liqueur into the shot glass.
-  - de: Bananenlikör und dann den blauen Schnaps langsam über einen Barlöffel darüberschichten.
-    en: Layer the banana liqueur and then the blue schnapps slowly over a bar spoon.
-notes:
-  de: "Welcher blaue Schnaps genau gemeint ist, ist offen (evtl. Blue Curaçao)."
-  en: "Which blue schnapps is meant is unclear (possibly blue curaçao)."
-status: draft
+  - de: Bananenlikör und dann den Blue Curaçao langsam über einen Barlöffel darüberschichten.
+    en: Layer the banana liqueur and then the blue curaçao slowly over a bar spoon.

@@ -2,7 +2,7 @@
 id: caribbean-sunset
 name: { de: Caribbean Sunset, en: Caribbean Sunset }
 type: cocktail
-technique: built
+technique: layered
 glass: pint
 ice: cubes
 ingredients:
@@ -20,11 +20,7 @@ steps:
     en: Slowly pour the blue curaçao on top so it sinks and creates a colour gradient.
   - de: Mit dem Orangenrad dekorieren.
     en: Garnish with the orange wheel.
-notes:
-  de: "In der Vorlage als «layered?» markiert – Schichtung prüfen."
-  en: "Marked as \"layered?\" in the original notes – check the layering."
 image: caribbean-sunset.jpg
 source:
   ref: booze-on-the-rocks
   url: https://www.youtube.com/watch?v=WOJALA5K3IM
-status: draft

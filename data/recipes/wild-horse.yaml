@@ -9,7 +9,11 @@ ingredients:
   - ingredient: lime
     amount: 3
     unit: wedge
-    note: { de: "Achtel, ausgepresst und ins Glas", en: "eighths, squeezed into the glass" }
+    note:
+      {
+        de: "Achtel, ausgepresst und ins Glas",
+        en: "eighths, squeezed into the glass",
+      }
   - { ingredient: maracuja-syrup, ml: 30 }
   - { ingredient: lemon-juice, ml: 10 }
   - { ingredient: bourbon, ml: 50 }
@@ -32,4 +36,3 @@ variants:
 source:
   ref: youtube
   url: https://www.youtube.com/watch?v=PkKiYPluWRc
-status: draft
