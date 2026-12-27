@@ -1,32 +1,25 @@
 :root {
-  --bg: #12100e;
-  --bg-raised: #1c1916;
-  --bg-sunken: #0c0a09;
-  --fg: #efe7da;
-  --fg-muted: #b3a894;
-  --accent: #d4a24c;
-  --accent-soft: #d4a24c22;
-  --line: #3a332b;
-  --draft: #c96a4a;
+  /* light-dark(light, dark): follows color-scheme, which follows the system
+     unless the theme switch sets data-theme on <html>. */
+  --bg: light-dark(#faf6ef, #12100e);
+  --bg-raised: light-dark(#ffffff, #1c1916);
+  --bg-sunken: light-dark(#f1ebe0, #0c0a09);
+  --fg: light-dark(#2a241d, #efe7da);
+  --fg-muted: light-dark(#6d6252, #b3a894);
+  --accent: light-dark(#9a6b17, #d4a24c);
+  --accent-soft: light-dark(#9a6b1718, #d4a24c22);
+  --line: light-dark(#e1d7c6, #3a332b);
+  --draft: light-dark(#b0502f, #c96a4a);
   --radius: 10px;
   --serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
   --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-  color-scheme: dark;
+  color-scheme: light dark;
 }
-
-@media (prefers-color-scheme: light) {
-  :root {
-    --bg: #faf6ef;
-    --bg-raised: #ffffff;
-    --bg-sunken: #f1ebe0;
-    --fg: #2a241d;
-    --fg-muted: #6d6252;
-    --accent: #9a6b17;
-    --accent-soft: #9a6b1718;
-    --line: #e1d7c6;
-    --draft: #b0502f;
-    color-scheme: light;
-  }
+:root[data-theme="light"] {
+  color-scheme: light;
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
 }
 
 * {
@@ -115,6 +108,50 @@ h2 {
 }
 .site-header nav a:hover {
   color: var(--accent);
+}
+.header-tools {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+}
+.theme-switch {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 3.2rem;
+  height: 1.6rem;
+  padding: 0 0.35rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--bg-raised);
+  color: var(--fg-muted);
+  font-size: 0.75rem;
+  line-height: 1;
+  cursor: pointer;
+}
+.theme-switch::after {
+  content: "";
+  position: absolute;
+  top: 0.15rem;
+  left: 0.15rem;
+  width: 1.2rem;
+  height: 1.2rem;
+  border-radius: 50%;
+  background: var(--accent);
+  transition: transform 0.2s ease;
+}
+.theme-switch[aria-checked="true"]::after {
+  transform: translateX(1.6rem);
+}
+.theme-switch:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .theme-switch::after {
+    transition: none;
+  }
 }
 .lang-switch {
   border: 1px solid var(--line);
