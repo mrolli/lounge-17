@@ -1,0 +1,31 @@
+# yaml-language-server: $schema=../../schemas/recipe.json
+id: hakuna-matata
+name: { de: Hakuna Matata, en: Hakuna Matata }
+type: cocktail
+technique: shaken
+glass: rocks
+ice: cubes
+ingredients:
+  - { ingredient: coconut-rum, ml: 30 }
+  - { ingredient: spiced-rum, ml: 30 }
+  - { ingredient: banana-liqueur, ml: 30 }
+  - { ingredient: pineapple-juice, ml: 120 }
+  - { ingredient: grenadine, ml: 22.5 }
+garnish:
+  - { ingredient: orange, amount: 1, unit: slice }
+steps:
+  - de: Alle Zutaten ausser der Grenadine 8–10 Sekunden mit Eis shaken.
+    en: Shake all ingredients except the grenadine with ice for 8–10 seconds.
+  - de: Den Tumbler mit Eis füllen und den Drink hineingiessen.
+    en: Fill the rocks glass with ice and pour in the drink.
+  - de: Grenadine langsam dazugiessen, sodass sie auf den Boden sinkt (Sunrise-Effekt).
+    en: Slowly pour in the grenadine so it sinks to the bottom (sunrise effect).
+  - de: Mit einer Orangenscheibe dekorieren.
+    en: Garnish with an orange slice.
+notes:
+  de: Inspiriert von Disneys «Der König der Löwen» (1994).
+  en: Inspired by Disney's The Lion King (1994).
+image: hakuna-matata.jpg
+source:
+  ref: booze-on-the-rocks
+  url: https://www.youtube.com/watch?v=dygTfDIS8M4

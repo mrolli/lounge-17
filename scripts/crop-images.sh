@@ -7,9 +7,10 @@
 #   --preview  write temp/crop-preview.png only: source with crop box (red)
 #              and text masks (yellow), next to the result
 #
-# Sources (temp/ is not committed):
-#   thumb        temp/thumbs/<recipe-id>.jpg  (scripts/fetch-thumbnails.sh)
-#   <file>       temp/<file>                  (screenshot)
+# Sources, under RAW (default temp/booze, not committed):
+#   thumb        $RAW/thumbs/<recipe-id>.jpg  (scripts/fetch-thumbnails.sh)
+#   frame        $RAW/frames/<recipe-id>.jpg  (scripts/fetch-frame.sh, 1920x1012)
+#   <file>       $RAW/<file>                  (screenshot)
 # Masks: see scripts/inpaint.py (WxH+X+Y = white text, rect:WxH+X+Y = all).
 set -euo pipefail
 
@@ -33,6 +34,13 @@ peach-princess              thumb           432x540+184+156   120x720+580+0
 psychedelic-frog            thumb           536x670+57+26     150x720+536+0
 sex-in-the-jungle           thumb           536x670+157+26    165x720+615+0
 sex-on-the-brain            thumb           536x670+27+26     115x720+536+0
+frostbite                   thumb           456x570+52+126    120x720+485+0
+hakuna-matata               frame           760x950+18+43
+hawaii-five-o               frame           800x1000+96+6
+jack-frost                  frame           800x1000+171+6
+killer-cocktail             frame           800x1000+36+6
+mudslide                    frame           800x1000+124+6
+pirate-punch                thumb           384x480+443+216
 TABLE
 )
 
@@ -44,6 +52,7 @@ fi
 only=" $* "
 
 out="${OUT:-src/assets/drinks}"
+raw="${RAW:-temp/booze}"
 work="$(mktemp -d)"
 trap 'rm -rf "$work"' EXIT
 here="$(dirname "$0")"
@@ -53,7 +62,11 @@ while read -r id source geometry masks; do
   [ -z "$id" ] && continue
   [ "$only" != "  " ] && [[ "$only" != *" $id "* ]] && continue
 
-  if [ "$source" = "thumb" ]; then src="temp/thumbs/$id.jpg"; else src="temp/$source"; fi
+  case "$source" in
+    thumb) src="$raw/thumbs/$id.jpg" ;;
+    frame) src="$raw/frames/$id.jpg" ;;
+    *) src="$raw/$source" ;;
+  esac
   [ -f "$src" ] || {
     echo "missing source for $id: $src" >&2
     exit 1

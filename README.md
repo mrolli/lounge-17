@@ -18,16 +18,16 @@ devenv up           # run the dev server at http://localhost:4321
 devenv test         # all git hooks + data check + type check + unit tests
 ```
 
-| Command | What it does |
-| --- | --- |
-| `pnpm dev` / `bar-dev` | Astro dev server |
-| `pnpm check:data` | validate `data/` (schemas, references, images) |
-| `pnpm check` | data check + `astro check` |
-| `pnpm test` | unit tests (vitest) |
-| `pnpm schemas` | regenerate `schemas/*.json` (editor autocomplete) |
-| `pnpm book` / `bar-book` | build the 6 PDFs into `public/book/` |
-| `pnpm build` | book + site into `dist/` |
-| `bar-new <kind> <id>` | create a data file from `data/_templates/` |
+| Command                  | What it does                                      |
+| ------------------------ | ------------------------------------------------- |
+| `pnpm dev` / `bar-dev`   | Astro dev server                                  |
+| `pnpm check:data`        | validate `data/` (schemas, references, images)    |
+| `pnpm check`             | data check + `astro check`                        |
+| `pnpm test`              | unit tests (vitest)                               |
+| `pnpm schemas`           | regenerate `schemas/*.json` (editor autocomplete) |
+| `pnpm book` / `bar-book` | build the 6 PDFs into `public/book/`              |
+| `pnpm build`             | book + site into `dist/`                          |
+| `bar-new <kind> <id>`    | create a data file from `data/_templates/`        |
 
 Set `BOOK_INCLUDE_DRAFTS=1` to include recipes with `status: draft` in the book.
 
@@ -54,13 +54,18 @@ data/
 ### Drink images
 
 All drink images are **4:5** (at most 800×1000), and the site and book show
-them in 4:5 boxes, so nothing is cropped twice. Raw sources stay in `temp/`
+them in 4:5 boxes, so nothing is cropped twice. Raw sources stay in `temp/booze/`
 (not committed).
 
 1. `scripts/fetch-thumbnails.sh [id …]` – downloads the YouTube thumbnail of
-   every recipe whose `source.url` is a video into `temp/thumbs/<id>.jpg`.
-2. Add a line to the table in `scripts/crop-images.sh`: source (`thumb` or a
-   screenshot in `temp/`), a 4:5 crop box centred on the glass, and optional
+   every recipe whose `source.url` is a video into `temp/booze/thumbs/<id>.jpg`.
+   If the title text covers the glass, use a video frame instead:
+   `scripts/fetch-frame.sh --sheet <id>` writes a contact sheet of the last
+   60 s (labels = seconds before the end); `scripts/fetch-frame.sh <id> <s>`
+   saves that frame to `temp/booze/frames/<id>.jpg`. Booze On The Rocks
+   videos end with a recipe card that shows the glass free of text.
+2. Add a line to the table in `scripts/crop-images.sh`: source (`thumb`,
+   `frame` or a screenshot in `temp/booze/`), a 4:5 crop box centred on the glass, and optional
    text masks. Masks are removed by interpolation (`scripts/inpaint.py`,
    OpenCV); keep them right of the glass.
 3. `scripts/crop-images.sh --preview [id …]` – writes
@@ -76,23 +81,23 @@ autocomplete (including all existing ingredient ids) and validation.
 ### Search
 
 A search chip is an ingredient, a category or a tag. A drink matches when it
-contains every chip (AND); categories include their whole subtree, so *Rum*
+contains every chip (AND); categories include their whole subtree, so _Rum_
 matches white, dark, spiced … rum. Garnish does not count.
 
 "What can I mix?" shows every drink that uses at least one ingredient ticked
-in *My bar* (stored in the browser): complete drinks first, then by number of
+in _My bar_ (stored in the browser): complete drinks first, then by number of
 missing ingredients, each with a note on what is missing. For a required
 ingredient, any alternative suffices.
 
 ## Book formats
 
-| File | Format |
-| --- | --- |
-| `cocktail-book-<lang>-a5.pdf` | A5, one recipe per page |
-| `cocktail-book-<lang>-a4.pdf` | A4, two recipes per page |
+| File                                 | Format                         |
+| ------------------------------------ | ------------------------------ |
+| `cocktail-book-<lang>-a5.pdf`        | A5, one recipe per page        |
+| `cocktail-book-<lang>-a4.pdf`        | A4, two recipes per page       |
 | `cocktail-book-<lang>-a5-binder.pdf` | A5 binder pages, imposed on A4 |
 
-**Binder**: print duplex, *flip on short edge* (the sheet turns over
+**Binder**: print duplex, _flip on short edge_ (the sheet turns over
 left/right), at 100 % (no scaling). Each A4 sheet holds four consecutive pages
 (front 4 | 1, back 2 | 3). Cut each sheet at the cut marks and put the right
 half on top of the left half; keep the sheets in order. Clip or punch on the
@@ -101,10 +106,10 @@ wide (inner) margin (20 mm): align the centre guide of the punch with the punch 
 ## Deployment
 
 Pushing to `main` runs `.github/workflows/deploy.yml`: `devenv test`, then
-`pnpm build`, then deploys `dist/` to GitHub Pages (enable *Settings → Pages →
-Source: GitHub Actions* once). Tagging `v*` also attaches the PDFs to a release.
+`pnpm build`, then deploys `dist/` to GitHub Pages (enable _Settings → Pages →
+Source: GitHub Actions_ once). Tagging `v*` also attaches the PDFs to a release.
 
 ## Credits
 
-Recipes and images marked with *Booze On The Rocks* are used with the kind
+Recipes and images marked with _Booze On The Rocks_ are used with the kind
 permission of [Booze On The Rocks](https://www.youtube.com/@BoozeOnTheRocks).

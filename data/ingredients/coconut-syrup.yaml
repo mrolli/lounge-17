@@ -1,0 +1,7 @@
+# yaml-language-server: $schema=../../schemas/ingredient.json
+id: coconut-syrup
+name: { de: "Kokossirup", en: "Coconut syrup" }
+category: syrup
+tags: [coconut]
+aliases:
+  - "Kokosnusssirup"

@@ -2,10 +2,10 @@
 # Download the YouTube thumbnail of every recipe whose source.url is a YouTube
 # video, as raw input for scripts/crop-images.sh.
 # Usage: scripts/fetch-thumbnails.sh [recipe-id ...]   (default: all)
-# Output: temp/thumbs/<recipe-id>.jpg (temp/ is not committed)
+# Output: $RAW/thumbs/<recipe-id>.jpg, RAW defaults to temp/booze (not committed)
 set -euo pipefail
 
-out="temp/thumbs"
+out="${RAW:-temp/booze}/thumbs"
 mkdir -p "$out"
 
 video_id() {

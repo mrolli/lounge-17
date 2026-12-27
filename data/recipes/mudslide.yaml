@@ -1,0 +1,28 @@
+# yaml-language-server: $schema=../../schemas/recipe.json
+id: mudslide
+name: { de: Mudslide, en: Mudslide }
+type: cocktail
+technique: shaken
+glass: rocks
+ice: cubes
+ingredients:
+  - { ingredient: vodka, ml: 30 }
+  - { ingredient: coffee-liqueur, ml: 30 }
+  - { ingredient: irish-cream, ml: 30 }
+  - { ingredient: cream, ml: 45 }
+garnish:
+  - { ingredient: chocolate, note: { de: gerieben, en: grated } }
+steps:
+  - de: Alle Zutaten in den Shaker geben und 8–10 Sekunden mit Eis shaken.
+    en: Add all ingredients to a shaker and shake with ice for 8–10 seconds.
+  - de: In den Tumbler auf frisches Eis abseihen.
+    en: Strain into the rocks glass over fresh ice.
+  - de: Mit geriebener Schokolade dekorieren.
+    en: Garnish with grated chocolate.
+notes:
+  de: Ein cremiger Dessert-Klassiker, entstanden als Variante des White Russian.
+  en: A creamy dessert classic, born as a twist on the White Russian.
+image: mudslide.jpg
+source:
+  ref: booze-on-the-rocks
+  url: https://www.youtube.com/watch?v=KH1CZmNAbpU

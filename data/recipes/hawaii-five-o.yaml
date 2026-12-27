@@ -1,0 +1,34 @@
+# yaml-language-server: $schema=../../schemas/recipe.json
+id: hawaii-five-o
+name: { de: Hawaii Five-O, en: Hawaii Five-O }
+type: cocktail
+technique: shaken
+glass: highball
+ice: cubes
+ingredients:
+  - { ingredient: white-rum, ml: 60 }
+  - { ingredient: blue-curacao, ml: 60 }
+  - { ingredient: overproof-rum, ml: 30 }
+  - { ingredient: pineapple-juice, ml: 90 }
+  - { ingredient: lemon-juice, ml: 15 }
+  - { ingredient: lime-juice, ml: 15 }
+  - { ingredient: simple-syrup, ml: 15 }
+garnish:
+  - ingredient: maraschino-cherry
+    amount: 3
+    unit: piece
+    note: { de: am Spiess, en: on a pick }
+steps:
+  - de: Alle Zutaten in den Shaker geben und 10–15 Sekunden mit Eis shaken.
+    en: Add all ingredients to a shaker and shake with ice for 10–15 seconds.
+  - de: Ins Highball-Glas auf Eis abseihen.
+    en: Strain into the highball glass over ice.
+  - de: Mit Cocktailkirschen am Spiess dekorieren.
+    en: Garnish with cherries on a pick.
+notes:
+  de: Inspiriert von der Fernsehserie «Hawaii Five-O». Kräftig – 150 ml Spirituosen.
+  en: Inspired by the TV show Hawaii Five-O. Strong – 150 ml of spirits.
+image: hawaii-five-o.jpg
+source:
+  ref: booze-on-the-rocks
+  url: https://www.youtube.com/watch?v=IoveOq30JdQ

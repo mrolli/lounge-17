@@ -60,7 +60,15 @@
   '';
 
   git-hooks.hooks = {
-    biome.enable = true;
+    biome = {
+      enable = true;
+      # same paths biome.json ignores: biome fails when it gets only ignored files
+      excludes = [
+        "^schemas/"
+        "^pnpm-lock\\.yaml$"
+        "^\\.astro/"
+      ];
+    };
     yamllint = {
       enable = true;
       settings.configPath = ".yamllint.yaml";

@@ -1,0 +1,30 @@
+# yaml-language-server: $schema=../../schemas/recipe.json
+id: pirate-punch
+name: { de: Pirate Punch, en: Pirate Punch }
+type: cocktail
+technique: built
+glass: pint
+ice: cubes
+ingredients:
+  - { ingredient: white-rum, ml: 30 }
+  - { ingredient: coconut-rum, ml: 30 }
+  - { ingredient: orange-liqueur, ml: 30 }
+  - { ingredient: banana-liqueur, ml: 30 }
+  - { ingredient: orange-juice, ml: 45 }
+  - { ingredient: pineapple-juice, ml: 45 }
+  - { ingredient: grenadine, ml: 10 }
+  - { ingredient: dark-rum, ml: 30, role: float }
+steps:
+  - de: Alle Zutaten ausser Grenadine und braunem Rum in ein Glas mit Eis geben und umrühren.
+    en: Add all ingredients except the grenadine and dark rum to an ice-filled glass and stir.
+  - de: Einen Schuss Grenadine dazugiessen.
+    en: Pour in the splash of grenadine.
+  - de: Den braunen Rum obenauf floaten.
+    en: Float the dark rum on top.
+notes:
+  de: "Orangenlikör im Original: Triple Sec."
+  en: "Orange liqueur in the original: triple sec."
+image: pirate-punch.jpg
+source:
+  ref: booze-on-the-rocks
+  url: https://www.youtube.com/watch?v=qiFvD-jzzpk

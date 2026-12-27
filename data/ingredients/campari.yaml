@@ -1,0 +1,11 @@
+# yaml-language-server: $schema=../../schemas/ingredient.json
+id: campari
+name: { de: "Campari", en: "Campari" }
+category: liqueur
+tags: [bitter, orange]
+brands:
+  - "Campari"
+aliases:
+  - "Bitter-Aperitif"
+  - "Bitter aperitivo"
+abv: 25

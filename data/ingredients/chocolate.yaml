@@ -1,0 +1,5 @@
+# yaml-language-server: $schema=../../schemas/ingredient.json
+id: chocolate
+name: { de: "Schokolade", en: "Chocolate" }
+category: pantry
+tags: [chocolate]

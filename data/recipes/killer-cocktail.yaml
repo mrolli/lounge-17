@@ -1,0 +1,40 @@
+# yaml-language-server: $schema=../../schemas/recipe.json
+id: killer-cocktail
+name: { de: Killer Cocktail, en: Killer Cocktail }
+type: cocktail
+technique: shaken
+glass: rocks
+ice: cubes
+ingredients:
+  - { ingredient: amaretto, ml: 45 }
+  - { ingredient: gin, ml: 30 }
+  - { ingredient: campari, ml: 10 }
+  - { ingredient: lemon-juice, ml: 30 }
+  - { ingredient: maracuja-syrup, ml: 10 }
+garnish:
+  - ingredient: lemon
+    amount: 1
+    unit: twist
+    note: { de: als Haifischflosse geschnitten, en: cut into a shark fin }
+steps:
+  - de: Alle Zutaten in den Shaker geben und 10–15 Sekunden mit Eis shaken.
+    en: Add all ingredients to a shaker and shake with ice for 10–15 seconds.
+  - de: Doppelt in den Tumbler auf Eis abseihen.
+    en: Fine strain into the ice-filled rocks glass.
+  - de: Mit der Zitronenzeste in Form einer Haifischflosse dekorieren.
+    en: Garnish with the lemon peel cut into a shark fin.
+notes:
+  de: >-
+    Kreiert 2013 von Tess Posthumus (Amsterdam) für das Finale der Disaronno
+    Mixing Stars, inspiriert vom Film «Der weisse Hai». Maracujasirup selbst
+    gemacht: 120 g Zucker, 120 ml Wasser und das Fruchtfleisch von 3–4
+    Maracujas aufkochen, 4–5 Minuten köcheln lassen, fein absieben.
+  en: >-
+    Created in 2013 by Tess Posthumus (Amsterdam) for the Disaronno Mixing
+    Stars finals, inspired by the film Jaws. Homemade passion fruit syrup:
+    heat 120 g sugar, 120 ml water and the pulp of 3–4 passion fruits,
+    simmer for 4–5 minutes, fine strain.
+image: killer-cocktail.jpg
+source:
+  ref: booze-on-the-rocks
+  url: https://www.youtube.com/watch?v=WbKPShZ8sZ4

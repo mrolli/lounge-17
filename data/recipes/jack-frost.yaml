@@ -1,0 +1,24 @@
+# yaml-language-server: $schema=../../schemas/recipe.json
+id: jack-frost
+name: { de: Jack Frost, en: Jack Frost }
+type: cocktail
+technique: shaken
+glass: rocks
+ice: cubes
+ingredients:
+  - { ingredient: tequila-blanco, ml: 45 }
+  - { ingredient: blue-curacao, ml: 22.5 }
+  - { ingredient: lime-juice, ml: 22.5 }
+  - { ingredient: coconut-syrup, ml: 22.5 }
+steps:
+  - de: Alle Zutaten in den Shaker geben und 10 Sekunden mit Eis shaken.
+    en: Add all ingredients to a shaker and shake with ice for 10 seconds.
+  - de: In den Tumbler auf frisches Eis abseihen.
+    en: Strain into the rocks glass over fresh ice.
+notes:
+  de: Eine weihnachtliche Variante der Margarita.
+  en: A Christmas variation of the margarita.
+image: jack-frost.jpg
+source:
+  ref: booze-on-the-rocks
+  url: https://www.youtube.com/watch?v=EbemSH50DMA
