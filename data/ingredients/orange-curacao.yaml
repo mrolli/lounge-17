@@ -1,0 +1,10 @@
+# yaml-language-server: $schema=../../schemas/ingredient.json
+id: orange-curacao
+name: { de: "Orange Curaçao", en: "Orange curaçao" }
+category: liqueur
+tags: [orange]
+brands:
+  - "Pierre Ferrand Dry Curaçao"
+aliases:
+  - "Dry Curaçao"
+abv: 40

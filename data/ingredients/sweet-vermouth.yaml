@@ -1,0 +1,10 @@
+# yaml-language-server: $schema=../../schemas/ingredient.json
+id: sweet-vermouth
+name: { de: "Roter Wermut", en: "Sweet vermouth" }
+category: wine
+brands:
+  - "Martini Rosso"
+  - "Carpano Antica Formula"
+aliases:
+  - "Vermouth Rosso"
+abv: 16

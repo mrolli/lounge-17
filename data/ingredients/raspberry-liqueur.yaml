@@ -1,0 +1,9 @@
+# yaml-language-server: $schema=../../schemas/ingredient.json
+id: raspberry-liqueur
+name: { de: "Himbeerlikör", en: "Raspberry liqueur" }
+category: liqueur
+brands:
+  - "Chambord"
+aliases:
+  - "Chambord"
+abv: 16.5

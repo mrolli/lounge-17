@@ -1,0 +1,8 @@
+# yaml-language-server: $schema=../../schemas/ingredient.json
+id: creme-de-cassis
+name: { de: "Crème de Cassis", en: "Crème de cassis" }
+category: liqueur
+aliases:
+  - "Cassislikör"
+  - "Johannisbeerlikör"
+abv: 20

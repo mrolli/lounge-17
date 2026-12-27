@@ -1,0 +1,32 @@
+# yaml-language-server: $schema=../../schemas/recipe.json
+id: sex-on-the-beach
+name: { de: Sex on the Beach, en: Sex on the Beach }
+type: cocktail
+technique: layered
+glass: hurricane
+ice: cubes
+ingredients:
+  - { ingredient: peach-schnapps, ml: 30 }
+  - { ingredient: orange-juice, ml: 30 }
+  - { ingredient: pineapple-juice, ml: 30 }
+  - { ingredient: raspberry-liqueur, ml: 7.5 }
+  - { ingredient: vodka, ml: 30 }
+  - { ingredient: cranberry-juice, ml: 45 }
+garnish:
+  - { ingredient: orange, amount: 1, unit: slice }
+  - { ingredient: maraschino-cherry, amount: 1, unit: piece }
+steps:
+  - de: Pfirsichlikör, Orangen- und Ananassaft 10–15 Sekunden mit Eis shaken.
+    en: Shake the peach schnapps, orange juice and pineapple juice with ice for 10–15 seconds.
+  - de: Himbeerlikör, Wodka und Cranberrysaft in einem zweiten Shaker 10–15 Sekunden mit Eis shaken.
+    en: Shake the raspberry liqueur, vodka and cranberry juice with ice in a second shaker for 10–15 seconds.
+  - de: Hurricane-Glas mit Eis füllen und die erste Mischung hineingiessen.
+    en: Fill the hurricane glass with ice and pour in the first mix.
+  - de: Die zweite Mischung langsam darübergiessen, sodass sich zwei Schichten bilden.
+    en: Slowly pour the second mix on top so it forms a second layer.
+  - de: Mit Orangenscheibe und Cocktailkirsche dekorieren.
+    en: Garnish with the orange slice and the cherry.
+image: sex-on-the-beach.jpg
+source:
+  ref: booze-on-the-rocks
+  url: https://www.youtube.com/watch?v=_gS14tFtpGA

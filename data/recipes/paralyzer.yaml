@@ -1,0 +1,29 @@
+# yaml-language-server: $schema=../../schemas/recipe.json
+id: paralyzer
+name: { de: Paralyzer, en: Paralyzer }
+type: longdrink
+technique: layered
+glass: highball
+ice: cubes
+ingredients:
+  - { ingredient: vodka, ml: 30 }
+  - { ingredient: coffee-liqueur, ml: 30 }
+  - { ingredient: cream, ml: 45 }
+  - { ingredient: cola, ml: 45 }
+  - { ingredient: tequila-blanco, ml: 30 }
+garnish:
+  - { ingredient: maraschino-cherry, amount: 1, unit: piece }
+steps:
+  - de: Longdrinkglas mit Eis füllen, Wodka und Kaffeelikör hineingiessen.
+    en: Fill the Collins glass with ice and pour in the vodka and coffee liqueur.
+  - de: Rahm, dann Cola und zuletzt Tequila nacheinander langsam über einen Barlöffel darüberschichten.
+    en: Layer the cream, then the cola and finally the tequila slowly over a bar spoon.
+  - de: Mit der Cocktailkirsche dekorieren.
+    en: Garnish with the cherry.
+notes:
+  de: Kanadischer Klassiker aus Winnipeg (1980er), eine Abwandlung des White Russian. Statt Rahm geht auch Milch.
+  en: A Canadian classic from Winnipeg (1980s), a spin on the White Russian. Milk works instead of cream.
+image: paralyzer.jpg
+source:
+  ref: booze-on-the-rocks
+  url: https://www.youtube.com/watch?v=F2PfTSAWT6Q

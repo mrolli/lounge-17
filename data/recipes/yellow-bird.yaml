@@ -1,0 +1,31 @@
+# yaml-language-server: $schema=../../schemas/recipe.json
+id: yellow-bird
+name: { de: Yellow Bird, en: Yellow Bird }
+type: cocktail
+technique: shaken
+glass: rocks
+ice: cubes
+ingredients:
+  - { ingredient: gold-rum, ml: 22.5 }
+  - { ingredient: white-rum, ml: 22.5 }
+  - { ingredient: banana-liqueur, ml: 15 }
+  - { ingredient: vanilla-liqueur, ml: 10 }
+  - { ingredient: orange-juice, ml: 45 }
+  - { ingredient: pineapple-juice, ml: 30 }
+  - { ingredient: lime-juice, ml: 15 }
+garnish:
+  - { ingredient: pineapple, amount: 2, unit: leaf }
+steps:
+  - de: Alle Zutaten in den Shaker geben und 8–10 Sekunden mit Eis shaken.
+    en: Add all ingredients to a shaker and shake with ice for 8–10 seconds.
+  - de: In den Tumbler auf frisches Eis abseihen.
+    en: Strain into the rocks glass over fresh ice.
+  - de: Mit Ananasblättern dekorieren.
+    en: Garnish with pineapple fronds.
+notes:
+  de: Im Video «leicht gereifter Rum» und Galliano Vanilla.
+  en: The video uses lightly aged rum and Galliano Vanilla.
+image: yellow-bird.jpg
+source:
+  ref: booze-on-the-rocks
+  url: https://www.youtube.com/watch?v=b1o3t6ga5LQ

@@ -1,0 +1,4 @@
+# yaml-language-server: $schema=../../schemas/glass.json
+id: tiki
+name: { de: "Tiki-Glas", en: "Tiki glass" }
+icon: highball

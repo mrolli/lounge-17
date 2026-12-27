@@ -3,3 +3,5 @@ id: vanilla-liqueur
 name: { de: "Vanillelikör", en: "Vanilla liqueur" }
 category: liqueur
 tags: [vanilla]
+brands:
+  - "Galliano Vanilla"

@@ -1,0 +1,30 @@
+# yaml-language-server: $schema=../../schemas/recipe.json
+id: mai-tai
+name: { de: Mai Tai, en: Mai Tai }
+type: cocktail
+technique: shaken
+glass: tiki
+ice: crushed
+ingredients:
+  - { ingredient: jamaican-rum, ml: 60 }
+  - { ingredient: orange-curacao, ml: 15, alternatives: [orange-liqueur] }
+  - { ingredient: orgeat-syrup, ml: 15 }
+  - { ingredient: simple-syrup, ml: 7.5 }
+  - { ingredient: lime-juice, ml: 30 }
+garnish:
+  - { ingredient: lime, amount: 1, unit: piece, note: { de: ausgepresste Hälfte, en: spent half } }
+  - { ingredient: mint, amount: 1, unit: sprig }
+steps:
+  - de: Alle Zutaten in den Shaker geben und 10–15 Sekunden mit Eis shaken.
+    en: Add all ingredients to a shaker and shake with ice for 10–15 seconds.
+  - de: Ins Tiki-Glas auf Crushed Ice giessen.
+    en: Pour into the tiki glass over crushed ice.
+  - de: Mit der ausgepressten Limettenhälfte und dem Minzzweig dekorieren.
+    en: Garnish with the spent lime half and the mint sprig.
+notes:
+  de: Die Version von Trader Vic.
+  en: The Trader Vic version.
+image: mai-tai.jpg
+source:
+  ref: booze-on-the-rocks
+  url: https://www.youtube.com/watch?v=TYLWhB43wlA

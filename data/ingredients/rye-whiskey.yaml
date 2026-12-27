@@ -1,0 +1,7 @@
+# yaml-language-server: $schema=../../schemas/ingredient.json
+id: rye-whiskey
+name: { de: "Rye Whiskey", en: "Rye whiskey" }
+category: whiskey
+aliases:
+  - "Roggenwhiskey"
+abv: 45

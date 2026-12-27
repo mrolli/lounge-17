@@ -1,0 +1,24 @@
+# yaml-language-server: $schema=../../schemas/recipe.json
+id: boulevardier
+name: { de: Boulevardier, en: Boulevardier }
+type: cocktail
+technique: stirred
+glass: rocks
+ice: cubes
+ingredients:
+  - { ingredient: rye-whiskey, ml: 45, alternatives: [bourbon] }
+  - { ingredient: sweet-vermouth, ml: 30 }
+  - { ingredient: campari, ml: 30 }
+garnish:
+  - { ingredient: orange, amount: 1, unit: twist, note: { de: abgeflämmt, en: flamed } }
+steps:
+  - de: Alle Zutaten ins Rührglas geben und 30–60 Sekunden mit Eis rühren.
+    en: Add all ingredients to a mixing glass and stir with ice for 30–60 seconds.
+  - de: In den Tumbler auf frisches Eis abseihen.
+    en: Strain into the rocks glass over fresh ice.
+  - de: Mit der abgeflämmten Orangenzeste dekorieren.
+    en: Garnish with the flamed orange peel.
+image: boulevardier.jpg
+source:
+  ref: booze-on-the-rocks
+  url: https://www.youtube.com/watch?v=v0EV0PDhJ9o

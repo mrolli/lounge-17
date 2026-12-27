@@ -1,0 +1,26 @@
+# yaml-language-server: $schema=../../schemas/recipe.json
+id: planters-punch
+name: { de: Planter's Punch, en: Planter's Punch }
+type: cocktail
+technique: shaken
+glass: rocks
+ice: crushed
+ingredients:
+  - { ingredient: jamaican-rum, ml: 90 }
+  - { ingredient: simple-syrup, ml: 30 }
+  - { ingredient: lime-juice, ml: 30 }
+  - { ingredient: grenadine, amount: 1, unit: barspoon }
+garnish:
+  - { ingredient: orange, amount: 1, unit: wedge }
+  - { ingredient: lime, amount: 1, unit: wedge }
+steps:
+  - de: Alle Zutaten in den Shaker geben und kurz (etwa 5 Sekunden) mit wenig Eis shaken.
+    en: Add all ingredients to a shaker and whip shake for about 5 seconds.
+  - de: Glas zur Hälfte mit Crushed Ice füllen, den Drink ungesiebt hineingiessen und mit Crushed Ice auffüllen.
+    en: Fill the glass halfway with crushed ice, pour in the drink unstrained and top up with crushed ice.
+  - de: Mit Orangen- und Limettenschnitz dekorieren.
+    en: Garnish with an orange wedge and a lime wedge.
+image: planters-punch.jpg
+source:
+  ref: booze-on-the-rocks
+  url: https://www.youtube.com/watch?v=VshsNaEDJaI

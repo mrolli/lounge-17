@@ -1,0 +1,27 @@
+# yaml-language-server: $schema=../../schemas/recipe.json
+id: dark-and-stormy
+name: { de: Dark & Stormy, en: Dark & Stormy }
+type: longdrink
+technique: built
+glass: highball
+ice: cubes
+ingredients:
+  - { ingredient: dark-rum, ml: 60 }
+  - { ingredient: ginger-beer, ml: 120 }
+  - { ingredient: lime-juice, ml: 15 }
+garnish:
+  - { ingredient: lime, amount: 1, unit: wedge }
+steps:
+  - de: Longdrinkglas mit Eis füllen, Ingwerbier und Limettensaft eingiessen.
+    en: Fill the highball glass with ice and add the ginger beer and lime juice.
+  - de: Den Rum obenauf giessen, sodass er eine dunkle Schicht bildet.
+    en: Pour the rum on top so it forms a dark layer.
+  - de: Mit dem Limettenschnitz dekorieren.
+    en: Garnish with the lime wedge.
+notes:
+  de: Klassisch mit Gosling's Black Seal Rum.
+  en: Classically made with Gosling's Black Seal rum.
+image: dark-and-stormy.jpg
+source:
+  ref: booze-on-the-rocks
+  url: https://www.youtube.com/watch?v=nWd1oE5Httc

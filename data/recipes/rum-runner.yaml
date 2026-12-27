@@ -1,0 +1,34 @@
+# yaml-language-server: $schema=../../schemas/recipe.json
+id: rum-runner
+name: { de: Rum Runner, en: Rum Runner }
+type: longdrink
+technique: built
+glass: highball
+ice: cubes
+ingredients:
+  - { ingredient: white-rum, ml: 30 }
+  - { ingredient: dark-rum, ml: 30 }
+  - { ingredient: pineapple-juice, ml: 30 }
+  - { ingredient: banana-liqueur, ml: 30 }
+  - { ingredient: creme-de-cassis, ml: 30, note: { de: oder Brombeerlikör, en: or blackberry liqueur } }
+  - { ingredient: orange-juice, ml: 30 }
+  - { ingredient: grenadine, ml: 15 }
+  - { ingredient: overproof-rum, ml: 15, role: float }
+garnish:
+  - { ingredient: orange, amount: 1, unit: slice }
+steps:
+  - de: Glas mit Eis füllen und alle Zutaten ausser dem hochprozentigen Rum in dieser Reihenfolge eingiessen.
+    en: Fill the glass with ice and add all ingredients except the overproof rum in this order.
+  - de: Kurz verrühren.
+    en: Stir briefly.
+  - de: Den hochprozentigen Rum über einen Barlöffel obenauf floaten.
+    en: Float the overproof rum on top over a bar spoon.
+  - de: Mit der Orangenscheibe dekorieren.
+    en: Garnish with the orange slice.
+notes:
+  de: Das Original verlangt Brombeerlikör; im Video wird Crème de Cassis verwendet. Hochprozentiger Rum = 151 Proof.
+  en: The original calls for blackberry liqueur; the video uses crème de cassis. Overproof rum = 151 proof.
+image: rum-runner.jpg
+source:
+  ref: booze-on-the-rocks
+  url: https://www.youtube.com/watch?v=KVkuE1YxFz8
