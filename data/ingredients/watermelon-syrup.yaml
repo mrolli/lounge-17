@@ -1,0 +1,5 @@
+# yaml-language-server: $schema=../../schemas/ingredient.json
+id: watermelon-syrup
+name: { de: "Wassermelonensirup", en: "Watermelon syrup" }
+category: syrup
+tags: [melon]

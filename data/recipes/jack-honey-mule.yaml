@@ -1,0 +1,29 @@
+# yaml-language-server: $schema=../../schemas/recipe.json
+id: jack-honey-mule
+name: { de: Jack Honey Mule, en: Jack Honey Mule }
+type: longdrink
+technique: muddled
+glass: highball
+ice: cubes
+ingredients:
+  - { ingredient: apple, amount: 1, unit: piece, note: { de: in Stücken, en: in pieces } }
+  - { ingredient: honey-whiskey, ml: 50 }
+  - { ingredient: apple-juice, ml: 30 }
+  - { ingredient: ginger-beer, ml: 200, role: top }
+garnish:
+  - { ingredient: apple, amount: 1, unit: slice }
+  - { ingredient: apple, amount: 1, unit: twist, note: { de: Schale, en: peel } }
+steps:
+  - de: Den Apfel im Shaker zerstampfen.
+    en: Muddle the apple in the shaker.
+  - de: Whiskey, Apfelsaft und einige Eiswürfel dazugeben und etwa 30 Sekunden gut shaken.
+    en: Add the whiskey, apple juice and a few ice cubes and shake well for about 30 seconds.
+  - de: Einige Eiswürfel ins Glas geben, den Drink durch ein feines Sieb dazugiessen und mit Ingwerbier auffüllen.
+    en: Put a few ice cubes in the glass, fine strain the drink over them and top with ginger beer.
+  - de: Mit Apfelscheibe und Apfelschale dekorieren.
+    en: Garnish with an apple slice and apple peel.
+notes:
+  de: "Honig-Whiskey im Original: Jack Daniel's Tennessee Honey."
+  en: "Honey whiskey in the original: Jack Daniel's Tennessee Honey."
+source:
+  ref: cocktails-app

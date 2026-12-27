@@ -60,6 +60,7 @@
         "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
         "enum": [
           "almond",
+          "apple",
           "banana",
           "bitter",
           "cherry",
@@ -81,6 +82,7 @@
           "orange",
           "peach",
           "pineapple",
+          "pomegranate",
           "strawberry",
           "vanilla"
         ]

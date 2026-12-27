@@ -1,0 +1,5 @@
+# yaml-language-server: $schema=../../schemas/ingredient.json
+id: dried-cranberries
+name: { de: "Getrocknete Cranberries", en: "Dried cranberries" }
+category: fruit
+tags: [cranberry]

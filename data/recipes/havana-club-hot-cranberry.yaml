@@ -1,0 +1,29 @@
+# yaml-language-server: $schema=../../schemas/recipe.json
+id: havana-club-hot-cranberry
+name: { de: Havana Club Hot Cranberry, en: Havana Club Hot Cranberry }
+type: hot
+technique: built
+glass: tea-glass
+ice: none
+ingredients:
+  - { ingredient: dark-rum, ml: 50 }
+  - { ingredient: ginger-beer, ml: 150 }
+  - { ingredient: cranberry-juice, ml: 20 }
+  - { ingredient: sugar-cube, amount: 1, unit: piece }
+garnish:
+  - { ingredient: ginger, amount: 2, unit: slice }
+  - { ingredient: dried-cranberries }
+steps:
+  - de: Rum, Ingwerbier, Cranberrysaft und Würfelzucker in eine Pfanne geben und aufkochen.
+    en: Put the rum, ginger beer, cranberry juice and sugar cube in a pan and bring to the boil.
+  - de: Etwa 5 Minuten ziehen lassen.
+    en: Let it steep for about 5 minutes.
+  - de: Durch ein Sieb ins Teeglas giessen.
+    en: Pour through a strainer into the tea glass.
+  - de: Mit Ingwerscheiben und getrockneten Cranberries dekorieren.
+    en: Garnish with ginger slices and dried cranberries.
+notes:
+  de: "Brauner Rum im Original: Havana Club."
+  en: "Dark rum in the original: Havana Club."
+source:
+  ref: cocktails-app

@@ -1,0 +1,26 @@
+# yaml-language-server: $schema=../../schemas/recipe.json
+id: yellow-sex-on-the-beach
+name: { de: Yellow Sex on the Beach, en: Yellow Sex on the Beach }
+type: longdrink
+technique: shaken
+glass: highball
+ice: crushed
+ingredients:
+  - { ingredient: vodka, ml: 40 }
+  - { ingredient: melon-liqueur, ml: 30 }
+  - { ingredient: maracuja-juice, ml: 50 }
+  - { ingredient: orange-juice, ml: 60 }
+  - { ingredient: lime-juice, ml: 10 }
+  - { ingredient: watermelon-syrup, ml: 20, role: float }
+steps:
+  - de: Wodka, Melonenlikör, Maracujanektar, Orangensaft und Limettensaft mit ein paar Eiswürfeln kurz shaken.
+    en: Briefly shake the vodka, melon liqueur, passion fruit nectar, orange juice and lime juice with a few ice cubes.
+  - de: Ins Glas abseihen und mit Crushed Ice auffüllen.
+    en: Strain into the glass and fill up with crushed ice.
+  - de: Den Wassermelonensirup darübergiessen und zum Schluss noch einmal kurz umrühren.
+    en: Pour the watermelon syrup over the top and give it one last short stir.
+notes:
+  de: Die App nennt ein Cocktailglas; mit Crushed Ice passt ein Longdrinkglas besser.
+  en: The app says cocktail glass; with crushed ice a highball works better.
+source:
+  ref: cocktails-app

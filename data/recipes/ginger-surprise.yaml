@@ -1,0 +1,27 @@
+# yaml-language-server: $schema=../../schemas/recipe.json
+id: ginger-surprise
+name: { de: Ginger Surprise, en: Ginger Surprise }
+type: cocktail
+technique: shaken
+glass: highball
+ice: cubes
+ingredients:
+  - { ingredient: lemon-juice, parts: 3 }
+  - { ingredient: agave-syrup, parts: 2 }
+  - { ingredient: ginger, parts: 2, note: { de: frisch gerieben oder gepresst, en: freshly grated or juiced } }
+  - { ingredient: maracuja-juice, parts: 5 }
+  - { ingredient: cranberry-juice, parts: 3 }
+  - { ingredient: pineapple-juice, parts: 3 }
+  - { ingredient: lemon-lime-soda, parts: 3, role: top }
+steps:
+  - de: Zitronensaft, Agavendicksaft und Ingwer zu einem Ginger Shot mischen.
+    en: Mix the lemon juice, agave syrup and ginger into a ginger shot.
+  - de: Den Ginger Shot mit Maracujanektar, Cranberry- und Ananassaft auf Eis shaken.
+    en: Shake the ginger shot with the passion fruit nectar, cranberry and pineapple juice on ice.
+  - de: Ins Glas auf frisches Eis abseihen und mit Zitronenlimonade auffüllen.
+    en: Strain into the glass over fresh ice and top with lemon-lime soda.
+notes:
+  de: "Zitronenlimonade im Original: Sprite."
+  en: "Lemon-lime soda in the original: Sprite."
+source:
+  ref: cocktails-app

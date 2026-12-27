@@ -1,0 +1,27 @@
+# yaml-language-server: $schema=../../schemas/recipe.json
+id: targa-911
+name: { de: Targa 911, en: Targa 911 }
+type: cocktail
+technique: shaken
+glass: highball
+ice: cubes
+ingredients:
+  - { ingredient: maracuja-juice, ml: 70 }
+  - { ingredient: orange-juice, ml: 60 }
+  - { ingredient: pineapple-juice, ml: 30 }
+  - { ingredient: lemon-juice, ml: 20 }
+  - { ingredient: grenadine, ml: 30 }
+  - { ingredient: maracuja, amount: 0.5, unit: piece, note: { de: Fruchtfleisch, en: pulp } }
+garnish:
+  - { ingredient: orange, amount: 1, unit: slice }
+steps:
+  - de: Eis in den Shaker und ins Longdrinkglas geben.
+    en: Put ice in the shaker and in the highball glass.
+  - de: Alle Säfte und die Grenadine in den Shaker geben, ordentlich shaken und ins Glas abseihen.
+    en: Add all the juices and the grenadine to the shaker, shake well and strain into the glass.
+  - de: Das Fruchtfleisch einer halben Maracuja auskratzen und in den Drink geben.
+    en: Scoop the pulp of half a passion fruit into the drink.
+  - de: Eine Orangenscheibe an den Glasrand stecken.
+    en: Place an orange slice on the rim.
+source:
+  ref: cocktails-app

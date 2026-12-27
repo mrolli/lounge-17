@@ -1,0 +1,10 @@
+# yaml-language-server: $schema=../../schemas/ingredient.json
+id: honey-whiskey
+name: { de: "Honig-Whiskey", en: "Honey whiskey" }
+category: flavoured-whiskey
+tags: [honey]
+brands:
+  - "Jack Daniel's Tennessee Honey"
+aliases:
+  - "Whiskey Honig"
+abv: 35

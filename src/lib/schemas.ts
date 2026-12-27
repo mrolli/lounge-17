@@ -31,7 +31,7 @@ export const UNITS = [
   "scoop",
 ] as const;
 export const ROLES = ["top", "float", "rinse", "rim"] as const;
-export const SOURCE_KINDS = ["youtube", "book", "website", "person", "own"] as const;
+export const SOURCE_KINDS = ["youtube", "book", "website", "app", "person", "own"] as const;
 export const GLASS_ICONS = [
   "cocktail",
   "rocks",

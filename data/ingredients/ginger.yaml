@@ -1,0 +1,8 @@
+# yaml-language-server: $schema=../../schemas/ingredient.json
+id: ginger
+name: { de: "Ingwer", en: "Ginger" }
+category: fruit
+tags: [ginger]
+aliases:
+  - "Frischer Ingwer"
+  - "Fresh ginger"

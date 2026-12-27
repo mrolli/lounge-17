@@ -1,0 +1,22 @@
+# yaml-language-server: $schema=../../schemas/recipe.json
+id: orange-rise-ernest-special
+name: { de: Orange Rise Ernest Special, en: Orange Rise Ernest Special }
+type: longdrink
+technique: shaken
+glass: highball
+ice: cubes
+ingredients:
+  - { ingredient: gin, ml: 20 }
+  - { ingredient: campari, ml: 30 }
+  - { ingredient: pineapple-juice, ml: 30 }
+  - { ingredient: orange-juice, ml: 50 }
+  - { ingredient: grenadine, ml: 20, role: float }
+steps:
+  - de: Ananassaft, Orangensaft, Gin und Campari mit 2 Eiswürfeln gut shaken.
+    en: Shake the pineapple juice, orange juice, gin and Campari well with 2 ice cubes.
+  - de: In ein hohes Glas abgiessen und 2 frische Eiswürfel dazugeben.
+    en: Pour into a tall glass and add 2 fresh ice cubes.
+  - de: Die Grenadine langsam darübergiessen.
+    en: Slowly pour the grenadine over the top.
+source:
+  ref: cocktails-app

@@ -1,0 +1,21 @@
+# yaml-language-server: $schema=../../schemas/recipe.json
+id: rabbits-revenge
+name: { de: Rabbits Revenge, en: Rabbits Revenge }
+type: longdrink
+technique: shaken
+glass: rocks
+ice: cubes
+ingredients:
+  - { ingredient: bourbon, ml: 30 }
+  - { ingredient: pineapple-juice, ml: 20 }
+  - { ingredient: pomegranate-juice, ml: 20 }
+  - { ingredient: tonic-water, ml: 120, role: top }
+steps:
+  - de: Alle Zutaten ausser dem Tonic Water mit einigen Eiswürfeln kräftig shaken.
+    en: Shake all ingredients except the tonic water hard with a few ice cubes.
+  - de: Durch das Barsieb in den Tumbler auf frisches Eis abseihen.
+    en: Strain through the bar strainer into the rocks glass over fresh ice.
+  - de: Nach Geschmack mit Tonic Water auffüllen und gut umrühren.
+    en: Top with tonic water to taste and stir well.
+source:
+  ref: cocktails-app

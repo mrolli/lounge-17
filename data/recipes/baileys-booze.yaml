@@ -1,0 +1,28 @@
+# yaml-language-server: $schema=../../schemas/recipe.json
+id: baileys-booze
+name: { de: Baileys Booze, en: Baileys Booze }
+type: longdrink
+technique: shaken
+glass: highball
+ice: none
+ingredients:
+  - { ingredient: coffee, ml: 60 }
+  - { ingredient: irish-cream, ml: 50 }
+  - { ingredient: whipped-cream, ml: 40, role: float }
+garnish:
+  - { ingredient: cinnamon, amount: 1, unit: pinch }
+  - { ingredient: coffee-beans, amount: 3, unit: piece }
+steps:
+  - de: Kaffee mit einigen Eiswürfeln etwa 30 Sekunden gut shaken und ins Glas giessen.
+    en: Shake the coffee with a few ice cubes for about 30 seconds and pour into the glass.
+  - de: Irish Cream dazugiessen, bis sie sich absetzt.
+    en: Pour in the Irish cream and let it settle.
+  - de: Geschlagenen Rahm darauf verteilen.
+    en: Spread the whipped cream on top.
+  - de: Mit Zimt und Kaffeebohnen dekorieren.
+    en: Garnish with cinnamon and coffee beans.
+notes:
+  de: "Irish Cream im Original: Baileys."
+  en: "Irish cream in the original: Baileys."
+source:
+  ref: cocktails-app

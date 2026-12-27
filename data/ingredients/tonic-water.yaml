@@ -1,0 +1,6 @@
+# yaml-language-server: $schema=../../schemas/ingredient.json
+id: tonic-water
+name: { de: "Tonic Water", en: "Tonic water" }
+category: soda
+brands:
+  - "Schweppes Indian Tonic Water"

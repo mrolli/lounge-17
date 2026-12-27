@@ -1,0 +1,7 @@
+# yaml-language-server: $schema=../../schemas/ingredient.json
+id: apple-juice
+name: { de: "Apfelsaft", en: "Apple juice" }
+category: juice
+tags: [apple]
+aliases:
+  - "Süssmost"
