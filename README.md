@@ -104,7 +104,7 @@ usually flip on the long edge and print the back upside down: use the
 `-rotated` PDF for them. Print one sheet (pages 1–2) first to check. Each A4 sheet holds four consecutive pages
 (front 4 | 1, back 2 | 3). Cut each sheet in half and put the right
 half on top of the left half; keep the sheets in order. Clip or punch on the
-wide (inner) margin (20 mm).
+wide (inner) margin (30 mm).
 
 ## Deployment
 

@@ -1,6 +1,6 @@
 // Cocktail Lounge 17 – cocktail book.
 // typst compile --root . --input lang=de --input format=a5 book/book.typ out.pdf
-// format: a5 (one recipe per page), a4 (two per page), a5-binder (mirrored 20 mm gutter, imposed on A4)
+// format: a5 (one recipe per page), a4 (two per page), a5-binder (mirrored 30 mm gutter, imposed on A4)
 
 #import "lib/recipe.typ": accent, muted, recipe
 
@@ -21,7 +21,7 @@
 #set par(justify: false, leading: 0.6em)
 
 #let margin = if binder {
-  (inside: 20mm, outside: 12mm, top: 14mm, bottom: 16mm)
+  (inside: 30mm, outside: 12mm, top: 14mm, bottom: 16mm)
 } else if two-up {
   (x: 14mm, top: 12mm, bottom: 14mm)
 } else {
