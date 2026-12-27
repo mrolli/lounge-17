@@ -1,4 +1,4 @@
-import { cpSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { cpSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { afterEach, describe, expect, it } from "vitest";
@@ -115,12 +115,20 @@ describe("favorites", () => {
     if (tmp) rmSync(tmp, { recursive: true, force: true });
   });
 
-  /** Drinks of a data copy with wild-horse.yaml changed from `from` to `to`. */
+  /**
+   * Favorite drinks of a data copy with every favorite mark removed, then
+   * wild-horse.yaml changed from `from` to `to`.
+   */
   const favorites = (from: string, to: string): string[] => {
     tmp = mkdtempSync(join(tmpdir(), "cocktail-lounge-17-"));
     cpSync(join(root, "data"), join(tmp, "data"), { recursive: true });
     cpSync(join(root, "src/assets/drinks"), join(tmp, "src/assets/drinks"), { recursive: true });
-    const path = join(tmp, "data/recipes/wild-horse.yaml");
+    const recipes = join(tmp, "data/recipes");
+    for (const file of readdirSync(recipes)) {
+      const path = join(recipes, file);
+      writeFileSync(path, readFileSync(path, "utf8").replace(/^ *favorite: true\n/gm, ""));
+    }
+    const path = join(recipes, "wild-horse.yaml");
     writeFileSync(path, readFileSync(path, "utf8").replace(from, to));
     return expandDrinks(loadDb(tmp))
       .filter((d) => d.favorite)
