@@ -91,14 +91,17 @@ ingredient, any alternative suffices.
 
 ## Book formats
 
-| File                                 | Format                         |
-| ------------------------------------ | ------------------------------ |
-| `cocktail-book-<lang>-a5.pdf`        | A5, one recipe per page        |
-| `cocktail-book-<lang>-a4.pdf`        | A4, two recipes per page       |
-| `cocktail-book-<lang>-a5-binder.pdf` | A5 binder pages, imposed on A4 |
+| File                                         | Format                         |
+| -------------------------------------------- | ------------------------------ |
+| `cocktail-book-<lang>-a5.pdf`                | A5, one recipe per page        |
+| `cocktail-book-<lang>-a4.pdf`                | A4, two recipes per page       |
+| `cocktail-book-<lang>-a5-binder.pdf`         | A5 binder pages, imposed on A4 |
+| `cocktail-book-<lang>-a5-binder-rotated.pdf` | same, back sides turned 180°   |
 
 **Binder**: print duplex, _flip on short edge_ (the sheet turns over
-left/right), at 100 % (no scaling). Each A4 sheet holds four consecutive pages
+left/right), at 100 % (no scaling). Printers that only offer "double-sided"
+usually flip on the long edge and print the back upside down: use the
+`-rotated` PDF for them. Print one sheet (pages 1–2) first to check. Each A4 sheet holds four consecutive pages
 (front 4 | 1, back 2 | 3). Cut each sheet at the cut marks and put the right
 half on top of the left half; keep the sheets in order. Clip or punch on the
 wide (inner) margin (20 mm): align the centre guide of the punch with the punch mark at the edge.

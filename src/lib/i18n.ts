@@ -141,7 +141,10 @@ export const ui = {
     bookFormats: {
       a5: "A5, ein Rezept pro Seite",
       a4: "A4, zwei Rezepte pro Seite",
-      "a5-binder": "A5-Ordner: auf A4 doppelseitig drucken (lange Kante), halbieren, stapeln, lochen",
+      "a5-binder":
+        "A5-Ordner: auf A4 doppelseitig drucken (Wenden an der kurzen Kante), halbieren, stapeln, lochen",
+      "a5-binder-rotated":
+        "A5-Ordner, Rückseiten gedreht: für Drucker, die nur «doppelseitig» kennen und die Rückseite auf den Kopf stellen",
     },
     home: "Start",
     language: "Sprache",
@@ -189,7 +192,9 @@ export const ui = {
     bookFormats: {
       a5: "A5, one recipe per page",
       a4: "A4, two recipes per page",
-      "a5-binder": "A5 binder: print on A4 duplex (long edge), cut in half, stack, punch",
+      "a5-binder": "A5 binder: print on A4 duplex (flip on short edge), cut in half, stack, punch",
+      "a5-binder-rotated":
+        "A5 binder, backs rotated: for printers that only offer “double-sided” and print the back upside down",
     },
     home: "Home",
     language: "Language",

@@ -15,5 +15,7 @@ for lang in de en; do
   compile "$lang" a4 "public/book/cocktail-book-$lang-a4.pdf"
   compile "$lang" a5-binder "book/build/binder-$lang-a5.pdf"
   bash scripts/impose.sh "book/build/binder-$lang-a5.pdf" "public/book/cocktail-book-$lang-a5-binder.pdf"
+  bash scripts/impose.sh --rotate-backs "book/build/binder-$lang-a5.pdf" \
+    "public/book/cocktail-book-$lang-a5-binder-rotated.pdf"
 done
 ls -lh public/book

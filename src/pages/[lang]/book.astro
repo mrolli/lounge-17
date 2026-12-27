@@ -8,7 +8,7 @@ import type { Lang } from "../../lib/schemas.ts";
 export const getStaticPaths = langPaths;
 const lang = Astro.params.lang as Lang;
 const s = ui[lang];
-const formats = ["a5", "a4", "a5-binder"] as const;
+const formats = ["a5", "a4", "a5-binder", "a5-binder-rotated"] as const;
 const file = (l: Lang, f: string) => `book/cocktail-book-${l}-${f}.pdf`;
 const exists = (l: Lang, f: string) => existsSync(`public/${file(l, f)}`);
 ---

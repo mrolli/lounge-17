@@ -4,8 +4,15 @@
 # Print duplex, flip on short edge (sheet turns over left/right). Cut each
 # sheet at the marks: right half = pages 4k-3/4k-2, left half = 4k-1/4k.
 # Adds cut marks (book/cutmarks.typ) at the centre line of each sheet.
-# Usage: scripts/impose.sh in-a5.pdf out-a4.pdf
+# --rotate-backs: turn every back side by 180°, for printers that only offer
+# "double-sided" and flip on the long edge (they print the back upside down).
+# Usage: scripts/impose.sh [--rotate-backs] in-a5.pdf out-a4.pdf
 set -euo pipefail
+rotate_backs=0
+if [ "${1:-}" = "--rotate-backs" ]; then
+  rotate_backs=1
+  shift
+fi
 in="$1"
 out="$2"
 work="$(mktemp -d)"
@@ -36,4 +43,7 @@ typst compile --root "$(dirname "$0")/.." --ignore-system-fonts \
   "$(dirname "$0")/../book/cutmarks.typ" "$work/cutmarks.pdf"
 pdfcpu stamp add -q --mode pdf -- "$work/cutmarks.pdf:1" "scale:1 abs, pos:c, rot:0" \
   "$work/nup.pdf" "$out"
+if ((rotate_backs)); then
+  pdfcpu rotate -q -p even -- "$out" 180
+fi
 echo "$out: $n A5 pages on $sheets A4 sheets"
