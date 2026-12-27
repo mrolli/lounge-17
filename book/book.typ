@@ -1,6 +1,6 @@
 // Cocktail Lounge 17 – cocktail book.
 // typst compile --root . --input lang=de --input format=a5 book/book.typ out.pdf
-// format: a5 (one recipe per page), a4 (two per page), a5-binder (mirrored 20 mm gutter, punch mark, imposed on A4)
+// format: a5 (one recipe per page), a4 (two per page), a5-binder (mirrored 20 mm gutter, imposed on A4)
 
 #import "lib/recipe.typ": accent, muted, recipe
 
@@ -28,20 +28,9 @@
   (x: 14mm, top: 14mm, bottom: 16mm)
 }
 
-// Punch mark: a short line at the inside edge, halfway down the page (the
-// centre between the two ISO 838 holes, 80 mm apart), styled like the cut
-// marks. Align the punch's centre guide with it. Only on odd (front) pages:
-// punch from the front.
-#let punch-mark = context {
-  if calc.odd(counter(page).get().first()) {
-    place(left + horizon, line(length: 5mm, stroke: 0.4pt + black))
-  }
-}
-
 #set page(
   paper: if two-up { "a4" } else { "a5" },
   margin: margin,
-  background: if binder { punch-mark },
   footer: context {
     let n = counter(page).get().first()
     if n > 1 {
