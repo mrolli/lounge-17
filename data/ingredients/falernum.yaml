@@ -1,0 +1,8 @@
+# yaml-language-server: $schema=../../schemas/ingredient.json
+id: falernum
+name: { de: "Falernum", en: "Falernum" }
+category: liqueur
+tags: [lime, almond]
+brands:
+  - "John D. Taylor's Velvet Falernum"
+abv: 11

@@ -1,0 +1,7 @@
+# yaml-language-server: $schema=../../schemas/ingredient.json
+id: tequila-anejo
+name: { de: "Tequila Añejo", en: "Tequila añejo" }
+category: tequila
+aliases:
+  - "Tequila Anejo"
+abv: 38

@@ -1,0 +1,8 @@
+# yaml-language-server: $schema=../../schemas/source.json
+id: cocktaildreams
+name: Cocktails & Dreams
+kind: website
+url: https://www.cocktaildreams.de/
+note:
+  de: "Rezepte aus der Community von Cocktails & Dreams (cocktaildreams.de), übersetzt und leicht vereinheitlicht. Die Bilder sind KI-generiert und stammen ebenfalls von dort."
+  en: "Recipes from the Cocktails & Dreams community (cocktaildreams.de), translated and lightly standardised. The images are AI-generated and also come from there."

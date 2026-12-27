@@ -1,0 +1,7 @@
+# yaml-language-server: $schema=../../schemas/ingredient.json
+id: apricot-brandy
+name: { de: "Apricot Brandy", en: "Apricot brandy" }
+category: liqueur
+aliases:
+  - "Aprikosenlikör"
+abv: 24

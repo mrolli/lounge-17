@@ -1,0 +1,28 @@
+# yaml-language-server: $schema=../../schemas/recipe.json
+id: velvet-cream
+name: { de: "Velvet Cream", en: "Velvet Cream" }
+type: longdrink
+technique: shaken
+glass: highball
+ice: cubes
+ingredients:
+  - { ingredient: white-rum, ml: 30 }
+  - { ingredient: banana-liqueur, ml: 30, note: { de: "grün", en: "green" } }
+  - { ingredient: cream, ml: 40 }
+  - { ingredient: orange-juice, ml: 40 }
+  - { ingredient: grenadine, amount: 1, unit: dash }
+  - { ingredient: blue-curacao, amount: 1, unit: dash }
+steps:
+  - de: "Rum, Bananenlikör, Orangensaft und Rahm mit Eis shaken und ins Longdrinkglas abseihen."
+    en: "Shake the rum, banana liqueur, orange juice and cream with ice and strain into the highball glass."
+  - de: "Grenadine langsam über die Mitte ins Glas geben."
+    en: "Slowly pour the grenadine into the middle of the glass."
+  - de: "Zum Schluss den Blue Curaçao dazugeben."
+    en: "Finally add the blue curaçao."
+notes:
+  de: "Eigenkreation von «Lezzra83» aus der Cocktaildreams-Community."
+  en: "An original by “Lezzra83” from the Cocktaildreams community."
+image: velvet-cream.jpg
+source:
+  ref: cocktaildreams
+  url: https://www.cocktaildreams.de/cooldrinks/cocktailrezept.velvet-cream.2827.html

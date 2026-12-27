@@ -1,0 +1,6 @@
+# yaml-language-server: $schema=../../schemas/ingredient.json
+id: drambuie
+name: { de: "Drambuie", en: "Drambuie" }
+category: liqueur
+tags: [honey]
+abv: 40

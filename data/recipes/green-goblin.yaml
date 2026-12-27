@@ -1,0 +1,26 @@
+# yaml-language-server: $schema=../../schemas/recipe.json
+id: green-goblin
+name: { de: "Green Goblin", en: "Green Goblin" }
+type: cocktail
+technique: shaken
+glass: cocktail
+ice: cubes
+ingredients:
+  - { ingredient: vodka, ml: 25 }
+  - { ingredient: blue-curacao, ml: 30 }
+  - { ingredient: lime-juice, amount: 1, unit: dash }
+  - { ingredient: maracuja-juice, role: top }
+steps:
+  - de: "Wodka, Blue Curaçao und einen Spritzer Limettensaft mit Eis shaken."
+    en: "Shake the vodka, blue curaçao and a splash of lime juice with ice."
+  - de: "Ein grosses Cocktailglas mit Eiswürfeln füllen und den Drink hineinabseihen."
+    en: "Fill a large cocktail glass with ice cubes and strain the drink into it."
+  - de: "Mit Maracujanektar auffüllen."
+    en: "Top up with passion fruit nectar."
+notes:
+  de: "Beitrag von «Marcoman» zum Cocktail-Award, laut Jury gut für den St. Patrick's Day. Eingetragen von «talex» in der Cocktaildreams-Community."
+  en: "An entry by “Marcoman” for the cocktail award; the jury found it good for St. Patrick's Day. Added by “talex” in the Cocktaildreams community."
+image: green-goblin.jpg
+source:
+  ref: cocktaildreams
+  url: https://www.cocktaildreams.de/cooldrinks/cocktailrezept.green-goblin.292.html

@@ -1,0 +1,25 @@
+# yaml-language-server: $schema=../../schemas/recipe.json
+id: ranglum
+name: { de: "Ranglum", en: "Ranglum" }
+type: cocktail
+technique: shaken
+glass: rocks
+ice: block
+ingredients:
+  - { ingredient: dark-rum, ml: 50 }
+  - { ingredient: overproof-rum, ml: 15, note: { de: "aus Jamaika", en: "Jamaican" } }
+  - { ingredient: simple-syrup, amount: 1, unit: dash }
+  - { ingredient: falernum, ml: 20 }
+  - { ingredient: lime-juice, ml: 25 }
+steps:
+  - de: "Alle Zutaten mit viel Eis shaken."
+    en: "Shake all ingredients with plenty of ice."
+  - de: "In einen Tumbler mit grossen Eiswürfeln abseihen."
+    en: "Strain into a rocks glass filled with large ice cubes."
+notes:
+  de: "Rezept von «ZeeD» aus der Cocktaildreams-Community."
+  en: "Recipe by “ZeeD” from the Cocktaildreams community."
+image: ranglum.jpg
+source:
+  ref: cocktaildreams
+  url: https://www.cocktaildreams.de/cooldrinks/cocktailrezept.ranglum.3659.html

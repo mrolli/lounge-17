@@ -1,0 +1,6 @@
+# yaml-language-server: $schema=../../schemas/ingredient.json
+id: allspice
+name: { de: "Piment", en: "Allspice" }
+category: pantry
+aliases:
+  - "Pimentkörner"

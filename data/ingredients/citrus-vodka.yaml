@@ -1,0 +1,10 @@
+# yaml-language-server: $schema=../../schemas/ingredient.json
+id: citrus-vodka
+name: { de: "Zitronenwodka", en: "Citrus vodka" }
+category: vodka
+tags: [lemon]
+brands:
+  - "Absolut Citron"
+aliases:
+  - "Wodka Zitrone"
+abv: 40

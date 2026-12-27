@@ -1,0 +1,8 @@
+# yaml-language-server: $schema=../../schemas/ingredient.json
+id: scotch-whisky
+name: { de: "Scotch Whisky", en: "Scotch whisky" }
+category: whiskey
+aliases:
+  - "Single Malt Whisky"
+  - "Schottischer Whisky"
+abv: 40

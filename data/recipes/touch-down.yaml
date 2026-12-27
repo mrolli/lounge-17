@@ -1,0 +1,25 @@
+# yaml-language-server: $schema=../../schemas/recipe.json
+id: touch-down
+name: { de: "Touch Down", en: "Touch Down" }
+type: longdrink
+technique: shaken
+glass: highball
+ice: cubes
+ingredients:
+  - { ingredient: vodka, ml: 25 }
+  - { ingredient: apricot-brandy, ml: 15 }
+  - { ingredient: grenadine, ml: 10 }
+  - { ingredient: lemon-juice, ml: 15 }
+  - { ingredient: maracuja-juice, ml: 90 }
+steps:
+  - de: "Alle Zutaten mit Eis shaken."
+    en: "Shake all ingredients with ice."
+  - de: "Ins Longdrinkglas auf drei Eiswürfel abseihen."
+    en: "Strain into the highball glass over three ice cubes."
+notes:
+  de: "Rezept von «talex» aus der Cocktaildreams-Community."
+  en: "Recipe by “talex” from the Cocktaildreams community."
+image: touch-down.jpg
+source:
+  ref: cocktaildreams
+  url: https://www.cocktaildreams.de/cooldrinks/cocktailrezept.touch-down.199.html

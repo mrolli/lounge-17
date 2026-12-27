@@ -1,0 +1,24 @@
+# yaml-language-server: $schema=../../schemas/recipe.json
+id: bora-bora
+name: { de: "Bora Bora", en: "Bora Bora" }
+type: mocktail
+technique: shaken
+glass: highball
+ice: cubes
+ingredients:
+  - { ingredient: grenadine, ml: 10 }
+  - { ingredient: lemon-juice, ml: 10 }
+  - { ingredient: maracuja-juice, ml: 55 }
+  - { ingredient: pineapple-juice, ml: 85 }
+steps:
+  - de: "Alle Zutaten mit Eis kräftig shaken."
+    en: "Shake all ingredients hard with ice."
+  - de: "In ein Longdrinkglas auf frisches Eis abseihen."
+    en: "Strain into a highball glass over fresh ice."
+notes:
+  de: "Fruchtiger Drink ohne Alkohol. Rezept von «backju» aus der Cocktaildreams-Community."
+  en: "A fruity alcohol-free drink. Recipe by “backju” from the Cocktaildreams community."
+image: bora-bora.jpg
+source:
+  ref: cocktaildreams
+  url: https://www.cocktaildreams.de/cooldrinks/cocktailrezept.bora-bora.2999.html

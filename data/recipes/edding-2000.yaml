@@ -1,0 +1,27 @@
+# yaml-language-server: $schema=../../schemas/recipe.json
+id: edding-2000
+name: { de: "Edding 2000", en: "Edding 2000" }
+type: cocktail
+technique: shaken
+glass: cocktail
+ice: none
+ingredients:
+  - { ingredient: scotch-whisky, ml: 50 }
+  - { ingredient: drambuie, ml: 10 }
+  - { ingredient: sugar, amount: 1, unit: teaspoon }
+  - { ingredient: lemon-juice, ml: 20 }
+  - { ingredient: grenadine, amount: 1, unit: dash }
+steps:
+  - de: "Alle Zutaten ausser Grenadine gründlich mit Eis shaken."
+    en: "Shake all ingredients except the grenadine thoroughly with ice."
+  - de: "In eine nicht zu kleine Cocktailschale abseihen."
+    en: "Strain into a generous cocktail glass."
+  - de: "Grenadine vorsichtig ins Glas laufen lassen, sodass sich unten ein roter Klecks bildet."
+    en: "Let the grenadine run carefully into the glass so it forms a red blot at the bottom."
+notes:
+  de: "Mit Single Malt Scotch. Rezept von «SirMixalot» aus der Cocktaildreams-Community."
+  en: "Made with single malt Scotch. Recipe by “SirMixalot” from the Cocktaildreams community."
+image: edding-2000.jpg
+source:
+  ref: cocktaildreams
+  url: https://www.cocktaildreams.de/cooldrinks/cocktailrezept.edding-2000.1880.html

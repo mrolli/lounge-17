@@ -1,0 +1,27 @@
+# yaml-language-server: $schema=../../schemas/recipe.json
+id: the-rock
+name: { de: "The Rock", en: "The Rock" }
+type: cocktail
+technique: muddled
+glass: cocktail
+ice: none
+ingredients:
+  - { ingredient: allspice, amount: 2, unit: piece }
+  - { ingredient: lime-juice, ml: 15 }
+  - { ingredient: vanilla-liqueur, ml: 20, note: { de: "Galliano", en: "Galliano" } }
+  - { ingredient: drambuie, ml: 35 }
+  - { ingredient: cranberry-juice, ml: 35 }
+steps:
+  - de: "Limettensaft und Pimentkörner im Shaker kräftig muddeln."
+    en: "Muddle the lime juice and allspice berries hard in the shaker."
+  - de: "Die übrigen Zutaten dazugeben und mit Eis hart shaken."
+    en: "Add the remaining ingredients and shake hard with ice."
+  - de: "Doppelt in die Cocktailschale abseihen."
+    en: "Double strain into the cocktail glass."
+notes:
+  de: "Beitrag zur Drambuie Bar Experience 2008. Rezept von «comander02» aus der Cocktaildreams-Community."
+  en: "An entry for the Drambuie Bar Experience 2008. Recipe by “comander02” from the Cocktaildreams community."
+image: the-rock.jpg
+source:
+  ref: cocktaildreams
+  url: https://www.cocktaildreams.de/cooldrinks/cocktailrezept.the-rock.3521.html

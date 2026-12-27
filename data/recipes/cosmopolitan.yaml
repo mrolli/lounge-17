@@ -1,0 +1,26 @@
+# yaml-language-server: $schema=../../schemas/recipe.json
+id: cosmopolitan
+name: { de: "Cosmopolitan", en: "Cosmopolitan" }
+type: cocktail
+technique: shaken
+glass: cocktail
+ice: none
+ingredients:
+  - { ingredient: citrus-vodka, ml: 30, alternatives: [vodka] }
+  - { ingredient: orange-liqueur, ml: 10 }
+  - { ingredient: cranberry-juice, ml: 40 }
+  - { ingredient: lime-juice, ml: 10 }
+steps:
+  - de: "Den Rand des vorgekühlten Martiniglases mit einem Stück Limettenschale abreiben."
+    en: "Rub the rim of the chilled martini glass with a piece of lime peel."
+  - de: "Alle Zutaten mit etwa vier Eiswürfeln kräftig shaken."
+    en: "Shake all ingredients hard with about four ice cubes."
+  - de: "Durch das Barsieb ins Glas abseihen."
+    en: "Strain into the glass."
+notes:
+  de: "Rezept von «talex» aus der Cocktaildreams-Community."
+  en: "Recipe by “talex” from the Cocktaildreams community."
+image: cosmopolitan.jpg
+source:
+  ref: cocktaildreams
+  url: https://www.cocktaildreams.de/cooldrinks/cocktailrezept.cosmopolitan.287.html

@@ -1,0 +1,25 @@
+# yaml-language-server: $schema=../../schemas/recipe.json
+id: ladykiller
+name: { de: "Ladykiller", en: "Ladykiller" }
+type: longdrink
+technique: shaken
+glass: highball
+ice: cubes
+ingredients:
+  - { ingredient: gin, ml: 25 }
+  - { ingredient: apricot-brandy, ml: 15 }
+  - { ingredient: orange-liqueur, ml: 15 }
+  - { ingredient: pineapple-juice, ml: 50 }
+  - { ingredient: maracuja-juice, ml: 55 }
+steps:
+  - de: "Alle Zutaten mit Eis shaken."
+    en: "Shake all ingredients with ice."
+  - de: "In ein Longdrinkglas auf frisches Eis abseihen."
+    en: "Strain into a highball glass over fresh ice."
+notes:
+  de: "Rezept von «talex» aus der Cocktaildreams-Community."
+  en: "Recipe by “talex” from the Cocktaildreams community."
+image: ladykiller.jpg
+source:
+  ref: cocktaildreams
+  url: https://www.cocktaildreams.de/cooldrinks/cocktailrezept.ladykiller.299.html

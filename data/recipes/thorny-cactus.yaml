@@ -1,0 +1,26 @@
+# yaml-language-server: $schema=../../schemas/recipe.json
+id: thorny-cactus
+name: { de: "Thorny Cactus", en: "Thorny Cactus" }
+type: cocktail
+technique: blended
+glass: hurricane
+ice: none
+ingredients:
+  - { ingredient: white-rum, ml: 40 }
+  - { ingredient: banana-liqueur, amount: 1, unit: dash, note: { de: "grün", en: "green" } }
+  - { ingredient: vanilla-liqueur, ml: 20, note: { de: "Galliano", en: "Galliano" } }
+  - { ingredient: peach-juice, ml: 50 }
+  - { ingredient: lime-juice, ml: 30 }
+  - { ingredient: prickly-pear, amount: 1, unit: piece, note: { de: "Fruchtfleisch", en: "flesh" } }
+steps:
+  - de: "Eiswürfel in den Blender geben, dann das Fruchtfleisch der Kaktusfeige und alle flüssigen Zutaten."
+    en: "Put ice cubes in the blender, then add the prickly pear flesh and all liquid ingredients."
+  - de: "Gut blenden und ins Hurricane-Glas abseihen."
+    en: "Blend well and strain into the hurricane glass."
+notes:
+  de: "Der Name kommt von der Kaktusfeige. Rezept von «FabioH» aus der Cocktaildreams-Community."
+  en: "Named after the prickly pear. Recipe by “FabioH” from the Cocktaildreams community."
+image: thorny-cactus.jpg
+source:
+  ref: cocktaildreams
+  url: https://www.cocktaildreams.de/cooldrinks/cocktailrezept.thorny-cactus.1845.html

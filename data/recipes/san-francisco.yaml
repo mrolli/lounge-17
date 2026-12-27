@@ -1,0 +1,25 @@
+# yaml-language-server: $schema=../../schemas/recipe.json
+id: san-francisco
+name: { de: "San Francisco", en: "San Francisco" }
+type: mocktail
+technique: shaken
+glass: balloon
+ice: cubes
+ingredients:
+  - { ingredient: pineapple-juice, ml: 55 }
+  - { ingredient: grenadine, ml: 15 }
+  - { ingredient: lemon-juice, ml: 25 }
+  - { ingredient: orange-juice, ml: 60 }
+  - { ingredient: maracuja-juice, ml: 60 }
+steps:
+  - de: "Alle Zutaten mit vier bis fünf Eiswürfeln gut shaken."
+    en: "Shake all ingredients well with four or five ice cubes."
+  - de: "Ins Ballonglas auf frisches Eis giessen."
+    en: "Pour into the balloon glass over fresh ice."
+notes:
+  de: "Drink ohne Alkohol, im Original mit Granatapfelsirup. Rezept von «Stewo» aus der Cocktaildreams-Community."
+  en: "An alcohol-free drink; the original uses pomegranate syrup. Recipe by “Stewo” from the Cocktaildreams community."
+image: san-francisco.jpg
+source:
+  ref: cocktaildreams
+  url: https://www.cocktaildreams.de/cooldrinks/cocktailrezept.san-francisco.1470.html

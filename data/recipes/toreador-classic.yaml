@@ -1,0 +1,23 @@
+# yaml-language-server: $schema=../../schemas/recipe.json
+id: toreador-classic
+name: { de: "Toreador Classic", en: "Toreador Classic" }
+type: cocktail
+technique: shaken
+glass: cocktail
+ice: none
+ingredients:
+  - { ingredient: tequila-anejo, ml: 50 }
+  - { ingredient: apricot-brandy, ml: 20 }
+  - { ingredient: lemon-juice, ml: 25 }
+steps:
+  - de: "Alle Zutaten mit Eis kräftig shaken."
+    en: "Shake all ingredients hard with ice."
+  - de: "In ein vorgekühltes Cocktailglas abseihen."
+    en: "Strain into a chilled cocktail glass."
+notes:
+  de: "Rezept von «backju» aus der Cocktaildreams-Community."
+  en: "Recipe by “backju” from the Cocktaildreams community."
+image: toreador-classic.jpg
+source:
+  ref: cocktaildreams
+  url: https://www.cocktaildreams.de/cooldrinks/cocktailrezept.toreador-classic.3250.html

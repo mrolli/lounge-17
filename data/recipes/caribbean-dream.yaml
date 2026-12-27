@@ -1,0 +1,29 @@
+# yaml-language-server: $schema=../../schemas/recipe.json
+id: caribbean-dream
+name: { de: "Caribbean Dream", en: "Caribbean Dream" }
+type: cocktail
+technique: shaken
+glass: hurricane
+ice: crushed
+ingredients:
+  - { ingredient: white-rum, ml: 30 }
+  - { ingredient: dark-rum, ml: 30 }
+  - { ingredient: grenadine, ml: 10 }
+  - { ingredient: lemon-juice, ml: 35 }
+  - { ingredient: pineapple-juice, ml: 35 }
+  - { ingredient: orange-juice, ml: 35 }
+  - { ingredient: maracuja-juice, ml: 35 }
+steps:
+  - de: "Weissen und braunen Rum, Grenadine und Zitronensaft etwa 30 Sekunden mit Eis shaken."
+    en: "Shake the white and dark rum, grenadine and lemon juice with ice for about 30 seconds."
+  - de: "In ein Hurricane-Glas auf Crushed Ice giessen."
+    en: "Pour into a hurricane glass over crushed ice."
+  - de: "Ananas-, Maracuja- und Orangensaft darübergiessen. Mit Trinkhalm servieren."
+    en: "Pour the pineapple, passion fruit and orange juice on top. Serve with a straw."
+notes:
+  de: "Im Original Bacardi und Coruba. Rezept von «talex» aus der Cocktaildreams-Community."
+  en: "The original uses Bacardi and Coruba. Recipe by “talex” from the Cocktaildreams community."
+image: caribbean-dream.jpg
+source:
+  ref: cocktaildreams
+  url: https://www.cocktaildreams.de/cooldrinks/cocktailrezept.carribean-dream.215.html

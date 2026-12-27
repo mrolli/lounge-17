@@ -1,0 +1,27 @@
+# yaml-language-server: $schema=../../schemas/recipe.json
+id: el-ponche-maguey
+name: { de: "El Ponche Maguey", en: "El Ponche Maguey" }
+type: cocktail
+technique: shaken
+glass: rocks
+ice: cubes
+ingredients:
+  - { ingredient: tequila-anejo, ml: 45 }
+  - { ingredient: angostura, amount: 1, unit: dash }
+  - { ingredient: orange-bitters, amount: 2, unit: dash, note: { de: "im Original nur «Bitters»", en: "the original just says “bitters”" } }
+  - { ingredient: maracuja-syrup, ml: 10 }
+  - { ingredient: falernum, ml: 15 }
+  - { ingredient: lime-juice, ml: 15 }
+  - { ingredient: orange-juice, ml: 50 }
+steps:
+  - de: "Alle Zutaten mit Eis shaken."
+    en: "Shake all ingredients with ice."
+  - de: "In einen Tumbler auf frisches Eis abseihen."
+    en: "Strain into a rocks glass over fresh ice."
+notes:
+  de: "Beitrag zum Cocktail-Award am Forumtreffen 2009, von «Senor Maguey». Eingetragen von «backju» in der Cocktaildreams-Community."
+  en: "Entry for the cocktail award at the 2009 forum meeting, by “Senor Maguey”. Added by “backju” in the Cocktaildreams community."
+image: el-ponche-maguey.jpg
+source:
+  ref: cocktaildreams
+  url: https://www.cocktaildreams.de/cooldrinks/cocktailrezept.el-ponche-maguey.3717.html

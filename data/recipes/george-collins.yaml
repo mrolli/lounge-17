@@ -1,0 +1,24 @@
+# yaml-language-server: $schema=../../schemas/recipe.json
+id: george-collins
+name: { de: "George Collins", en: "George Collins" }
+type: longdrink
+technique: shaken
+glass: highball
+ice: cubes
+ingredients:
+  - { ingredient: vodka, ml: 20 }
+  - { ingredient: orange-liqueur, ml: 20 }
+  - { ingredient: lemon-juice, ml: 20 }
+  - { ingredient: bitter-lemon, role: top }
+steps:
+  - de: "Wodka, Cointreau und Zitronensaft mit Eis shaken."
+    en: "Shake the vodka, Cointreau and lemon juice with ice."
+  - de: "In ein Longdrinkglas auf Eis abseihen und mit Bitter Lemon auffüllen."
+    en: "Strain into a highball glass over ice and top up with bitter lemon."
+notes:
+  de: "Rezept von «schafschen» aus der Cocktaildreams-Community."
+  en: "Recipe by “schafschen” from the Cocktaildreams community."
+image: george-collins.jpg
+source:
+  ref: cocktaildreams
+  url: https://www.cocktaildreams.de/cooldrinks/cocktailrezept.george-collins.887.html

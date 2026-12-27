@@ -1,0 +1,30 @@
+# yaml-language-server: $schema=../../schemas/recipe.json
+id: teufelchens-engelchen-killer
+name: { de: "Teufelchens Engelchen Killer", en: "Teufelchens Engelchen Killer" }
+type: cocktail
+technique: shaken
+glass: balloon
+ice: crushed
+ingredients:
+  - { ingredient: gin, ml: 30 }
+  - { ingredient: orange-liqueur, ml: 15 }
+  - { ingredient: apricot-brandy, ml: 15 }
+  - { ingredient: lime-juice, ml: 15 }
+  - { ingredient: orange-juice, ml: 40 }
+  - { ingredient: maracuja-juice, ml: 40 }
+  - { ingredient: pineapple-juice, ml: 40 }
+  - { ingredient: grenadine, amount: 1, unit: dash }
+steps:
+  - de: "Alle Zutaten ausser Grenadine mit vier bis fünf Eiswürfeln gut shaken."
+    en: "Shake all ingredients except the grenadine well with four or five ice cubes."
+  - de: "Ins Ballonglas auf Crushed Ice abseihen."
+    en: "Strain into the balloon glass over crushed ice."
+  - de: "Einen Spritzer Grenadine ins Glas geben."
+    en: "Add a dash of grenadine to the glass."
+notes:
+  de: "Eine Abwandlung des Ladykiller. Statt Limettensaft geht auch der Saft einer halben Limette. Rezept von «senseman» aus der Cocktaildreams-Community."
+  en: "A variation of the Ladykiller. The juice of half a lime works instead of bottled lime juice. Recipe by “senseman” from the Cocktaildreams community."
+image: teufelchens-engelchen-killer.jpg
+source:
+  ref: cocktaildreams
+  url: https://www.cocktaildreams.de/cooldrinks/cocktailrezept.teufelchens-engelchen-killer.2016.html
