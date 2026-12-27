@@ -17,15 +17,20 @@ const link = (id: string) => url(`${lang}/ingredients/${id}/`);
   {
     lines.map((line) => {
       const f = formatLine(db, line, lang);
+      // raw line for the drink multiplier; parts (ratios) don't scale
+      const scalable = line.ml !== undefined || line.amount !== undefined;
+      const data = scalable ? JSON.stringify(line) : undefined;
       return (
         <li>
           {f.quantityCl ? (
-            <span class="qty">
+            <span class="qty" data-line={data}>
               <span data-unit="ml">{f.quantity}</span>
               <span data-unit="cl">{f.quantityCl}</span>
             </span>
           ) : (
-            <span class="qty">{f.quantity || f.role}</span>
+            <span class="qty" data-line={data}>
+              {f.quantity || f.role}
+            </span>
           )}
           <span>
             <a href={link(f.ingredientId)}>{f.name}</a>

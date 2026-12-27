@@ -1,0 +1,61 @@
+---
+import { ui } from "../lib/i18n.ts";
+import type { Lang } from "../lib/schemas.ts";
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const s = ui[lang];
+---
+
+<div class="multiplier" role="group" aria-label={s.drinkCount}>
+  <span class="muted">{s.drinkCount}</span>
+  <button type="button" data-step="-1" aria-label={s.fewer} title={s.fewer} disabled>−</button>
+  <output aria-live="polite">1</output>
+  <button type="button" data-step="1" aria-label={s.more} title={s.more}>+</button>
+</div>
+
+<script>
+  // Drink multiplier: re-format every scalable quantity for n drinks.
+  import { formatMl, formatQuantity, scaleLine } from "../lib/resolve.ts";
+  import type { IngredientLine, Lang } from "../lib/schemas.ts";
+
+  const MIN = 1;
+  const MAX = 20;
+  const lang: Lang = document.documentElement.lang.startsWith("de") ? "de" : "en";
+  const box = document.querySelector<HTMLElement>(".multiplier");
+  const output = box?.querySelector("output");
+  const buttons = box?.querySelectorAll<HTMLButtonElement>("button[data-step]") ?? [];
+  const lines = [...document.querySelectorAll<HTMLElement>(".qty[data-line]")].map((el) => ({
+    el,
+    line: JSON.parse(el.dataset.line ?? "{}") as IngredientLine,
+  }));
+  let n = MIN;
+
+  function render() {
+    if (output) output.textContent = String(n);
+    for (const b of buttons) {
+      const step = Number(b.dataset.step);
+      b.disabled = n + step < MIN || n + step > MAX;
+    }
+    for (const { el, line } of lines) {
+      const scaled = scaleLine(line, n);
+      const ml = el.querySelector('[data-unit="ml"]');
+      const cl = el.querySelector('[data-unit="cl"]');
+      if (scaled.ml !== undefined && ml && cl) {
+        ml.textContent = formatMl(scaled.ml, lang);
+        cl.textContent = formatMl(scaled.ml, lang, "cl");
+      } else {
+        el.textContent = formatQuantity(scaled, lang);
+      }
+    }
+  }
+
+  for (const b of buttons) {
+    b.addEventListener("click", () => {
+      n = Math.min(MAX, Math.max(MIN, n + Number(b.dataset.step)));
+      render();
+    });
+  }
+</script>

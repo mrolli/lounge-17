@@ -1,6 +1,7 @@
 ---
 import DrinkImage from "../../../components/DrinkImage.astro";
 import IngredientLines from "../../../components/IngredientLines.astro";
+import Multiplier from "../../../components/Multiplier.astro";
 import { db, drinks, url } from "../../../data/db.ts";
 import Base from "../../../layouts/Base.astro";
 import { iceLabels, t, techniqueDescriptions, techniqueLabels, typeLabels, ui } from "../../../lib/i18n.ts";
@@ -43,7 +44,10 @@ const family = drink.family.filter((f) => f.id !== drink.id);
         <li>{s.ice}: <strong>{iceLabels[r.ice][lang]}</strong></li>
       </ul>
 
-      <h2>{s.ingredients}</h2>
+      <div class="ingredients-head">
+        <h2>{s.ingredients}</h2>
+        <Multiplier lang={lang} />
+      </div>
       <IngredientLines lines={drink.ingredients} lang={lang} />
 
       {

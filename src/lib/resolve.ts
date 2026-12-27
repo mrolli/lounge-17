@@ -187,6 +187,15 @@ export function formatMl(ml: number, lang: Lang, unit: VolumeUnit = "ml"): strin
   return oz > 0 ? `${volume} · ${fraction(oz)} oz` : volume;
 }
 
+/** Line for `factor` drinks: ml and amounts scale, parts (ratios) don't. */
+export function scaleLine(line: IngredientLine, factor: number): IngredientLine {
+  return {
+    ...line,
+    ...(line.ml !== undefined && { ml: line.ml * factor }),
+    ...(line.amount !== undefined && { amount: line.amount * factor }),
+  };
+}
+
 /** Quantity part of an ingredient line, empty when none. */
 export function formatQuantity(line: IngredientLine, lang: Lang, unit: VolumeUnit = "ml"): string {
   if (line.ml !== undefined) return formatMl(line.ml, lang, unit);

@@ -12,6 +12,7 @@ import {
   formatQuantity,
   matchesAll,
   requiredGroups,
+  scaleLine,
 } from "../src/lib/resolve.ts";
 import { buildSearchIndex } from "../src/lib/search-index.ts";
 
@@ -88,6 +89,13 @@ describe("formatting", () => {
     expect(formatQuantity({ ...line, parts: 1 }, "de")).toBe("1 Teil");
     expect(formatQuantity({ ...line, amount: 2, unit: "dash" }, "en")).toBe("2 dashes");
     expect(formatQuantity({ ...line, amount: 0.5, unit: "piece" }, "de")).toBe("½");
+  });
+
+  it("scales ml and amounts for several drinks, but not parts", () => {
+    const line = { ingredient: "x", alternatives: [], optional: false };
+    expect(scaleLine({ ...line, ml: 22.5 }, 3).ml).toBe(67.5);
+    expect(scaleLine({ ...line, amount: 1, unit: "slice" }, 3).amount).toBe(3);
+    expect(scaleLine({ ...line, parts: 2 }, 3).parts).toBe(2);
   });
 });
 
