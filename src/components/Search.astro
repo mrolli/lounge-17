@@ -127,8 +127,8 @@ const strings = {
   );
   const termByKey = new Map(index.terms.map((t) => [t.key, t]));
   const STORAGE = "cocktail-lounge-17:my-bar";
-  /** In mix mode, also show drinks missing up to this many ingredients. */
-  const MAX_MISSING = 2;
+  /** Mix-mode note: list at most this many missing ingredients, then "+n". */
+  const MAX_LISTED = 3;
   const grid = document.getElementById("results")!;
   const order = [...cards.keys()];
 
@@ -179,7 +179,9 @@ const strings = {
     }
     note.classList.toggle("ready", missing.length === 0);
     note.textContent = missing.length
-      ? `${strings.missing}: ${missing.map(groupName).join(", ")}`
+      ? `${strings.missing} (${missing.length}): ${missing.slice(0, MAX_LISTED).map(groupName).join(", ")}${
+          missing.length > MAX_LISTED ? ` +${missing.length - MAX_LISTED}` : ""
+        }`
       : strings.ready;
   }
 
@@ -198,7 +200,7 @@ const strings = {
       if (mix) {
         missing = d.need.filter((g) => !g.some((id) => have.has(id)));
         const usesSome = missing.length < d.need.length;
-        ok = ok && usesSome && missing.length <= MAX_MISSING;
+        ok = ok && usesSome;
         if (ok && missing.length === 0) ready++;
         missingCount.set(d.id, missing.length);
       }

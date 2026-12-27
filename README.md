@@ -79,8 +79,10 @@ A search chip is an ingredient, a category or a tag. A drink matches when it
 contains every chip (AND); categories include their whole subtree, so *Rum*
 matches white, dark, spiced … rum. Garnish does not count.
 
-"What can I mix?" shows only drinks whose required ingredients (any
-alternative suffices) are all ticked in *My bar* (stored in the browser).
+"What can I mix?" shows every drink that uses at least one ingredient ticked
+in *My bar* (stored in the browser): complete drinks first, then by number of
+missing ingredients, each with a note on what is missing. For a required
+ingredient, any alternative suffices.
 
 ## Book formats
 

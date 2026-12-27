@@ -112,9 +112,8 @@ export const ui = {
     noResults: "Keine Drinks gefunden.",
     mixMode: "Was kann ich mixen?",
     mixModeHint:
-      "Wähle die Zutaten, die du zu Hause hast. Zuerst kommen Drinks, die du komplett mixen kannst, danach solche, bei denen dir noch 1–2 Zutaten fehlen.",
-    mixCount: (ready: number, almost: number) =>
-      `${ready} komplett mixbar · ${almost} mit 1–2 fehlenden Zutaten`,
+      "Wähle die Zutaten, die du zu Hause hast. Angezeigt werden alle Drinks mit mindestens einer davon: zuerst die, die du komplett mixen kannst, dann nach Anzahl fehlender Zutaten.",
+    mixCount: (ready: number, almost: number) => `${ready} komplett mixbar · ${almost} mit fehlenden Zutaten`,
     missing: "Es fehlt",
     ready: "Alles da",
     myBar: "Meine Bar",
@@ -161,8 +160,8 @@ export const ui = {
     noResults: "No drinks found.",
     mixMode: "What can I mix?",
     mixModeHint:
-      "Pick the ingredients you have at home. Drinks you can make completely come first, then those missing 1–2 ingredients.",
-    mixCount: (ready: number, almost: number) => `${ready} ready to mix · ${almost} missing 1–2 ingredients`,
+      "Pick the ingredients you have at home. All drinks using at least one of them are shown: those you can make completely first, then by number of missing ingredients.",
+    mixCount: (ready: number, almost: number) => `${ready} ready to mix · ${almost} with missing ingredients`,
     missing: "Missing",
     ready: "All there",
     myBar: "My bar",
