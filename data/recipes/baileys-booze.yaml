@@ -1,7 +1,6 @@
 # yaml-language-server: $schema=../../schemas/recipe.json
 id: baileys-booze
 name: { de: Baileys Booze, en: Baileys Booze }
-favorite: true
 type: longdrink
 technique: shaken
 glass: highball
