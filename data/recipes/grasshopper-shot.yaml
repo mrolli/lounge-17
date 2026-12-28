@@ -1,7 +1,6 @@
 # yaml-language-server: $schema=../../schemas/recipe.json
 id: grasshopper-shot
 name: { de: Grasshopper Shot, en: Grasshopper Shot }
-favorite: true
 type: shooter
 technique: shaken
 glass: shot
