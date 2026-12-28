@@ -2,6 +2,7 @@
 id: psychedelic-frog
 name: { de: Psychedelic Frog, en: Psychedelic Frog }
 favorite: true
+date_added: 2026-12-26
 type: cocktail
 technique: shaken
 glass: pint

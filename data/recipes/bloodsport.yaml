@@ -2,6 +2,7 @@
 id: bloodsport
 name: { de: "Bloodsport", en: "Bloodsport" }
 favorite: true
+date_added: 2026-12-27
 type: longdrink
 technique: shaken
 glass: highball

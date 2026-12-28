@@ -2,6 +2,7 @@
 id: melon-ball
 name: { de: Melon Ball, en: Melon Ball }
 favorite: true
+date_added: 2026-12-26
 type: shooter
 technique: stirred
 glass: shot

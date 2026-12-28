@@ -2,6 +2,7 @@
 id: pirate-punch
 name: { de: Pirate Punch, en: Pirate Punch }
 favorite: true
+date_added: 2026-12-27
 type: cocktail
 technique: built
 glass: pint

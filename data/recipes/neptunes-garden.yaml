@@ -2,6 +2,7 @@
 id: neptunes-garden
 name: { de: "Neptune's Garden", en: "Neptune's Garden" }
 favorite: true
+date_added: 2026-12-26
 type: cocktail
 technique: shaken
 glass: rocks

@@ -1,6 +1,7 @@
 # yaml-language-server: $schema=../../schemas/recipe.json
 id: greek-honey
 name: { de: Greek Honey, en: Greek Honey }
+date_added: 2026-12-26
 type: cocktail
 technique: shaken
 glass: rocks

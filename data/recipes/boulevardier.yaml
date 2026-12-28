@@ -1,6 +1,7 @@
 # yaml-language-server: $schema=../../schemas/recipe.json
 id: boulevardier
 name: { de: Boulevardier, en: Boulevardier }
+date_added: 2026-12-27
 type: cocktail
 technique: stirred
 glass: rocks

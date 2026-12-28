@@ -3,9 +3,17 @@ import DrinkImage from "../../../components/DrinkImage.astro";
 import Heart from "../../../components/Heart.astro";
 import IngredientLines from "../../../components/IngredientLines.astro";
 import Multiplier from "../../../components/Multiplier.astro";
-import { db, drinks, url } from "../../../data/db.ts";
+import { dateModified, db, drinks, url } from "../../../data/db.ts";
 import Base from "../../../layouts/Base.astro";
-import { iceLabels, t, techniqueDescriptions, techniqueLabels, typeLabels, ui } from "../../../lib/i18n.ts";
+import {
+  formatDate,
+  iceLabels,
+  t,
+  techniqueDescriptions,
+  techniqueLabels,
+  typeLabels,
+  ui,
+} from "../../../lib/i18n.ts";
 import { attribution, type Drink } from "../../../lib/resolve.ts";
 import { LANGS, type Lang } from "../../../lib/schemas.ts";
 
@@ -20,6 +28,7 @@ const r = drink.recipe;
 const glass = db.glasses.get(r.glass);
 const credit = attribution(db, drink);
 const family = drink.family.filter((f) => f.id !== drink.id);
+const modified = dateModified(drink);
 ---
 
 <Base lang={lang} title={t(drink.name, lang)} path={`recipes/${drink.id}/`}>
@@ -104,6 +113,18 @@ const family = drink.family.filter((f) => f.id !== drink.id);
           </p>
         )
       }
+
+      <p class="attribution">
+        {s.dateAdded} <time datetime={drink.dateAdded}>{formatDate(drink.dateAdded, lang)}</time>
+        {
+          modified !== drink.dateAdded && (
+            <>
+              {" "}
+              · {s.dateModified} <time datetime={modified}>{formatDate(modified, lang)}</time>
+            </>
+          )
+        }
+      </p>
     </div>
   </article>
 </Base>

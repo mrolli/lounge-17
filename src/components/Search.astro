@@ -75,6 +75,13 @@ const strings = {
         {techniques.map((te) => <option value={te}>{techniqueLabels[te][lang]}</option>)}
       </select>
     </label>
+    <label>
+      {s.sortBy}
+      <select id="sort">
+        <option value="">{s.sortName}</option>
+        <option value="new">{s.sortNew}</option>
+      </select>
+    </label>
     {
       hasFavorites && (
         <button type="button" class="button" id="fav-toggle" aria-pressed="false">
@@ -139,7 +146,12 @@ const strings = {
   /** Mix-mode note: list at most this many missing ingredients, then "+n". */
   const MAX_LISTED = 3;
   const grid = document.getElementById("results")!;
+  /** alphabetical (as rendered) */
   const order = [...cards.keys()];
+  const added = new Map(index.drinks.map((d) => [d.id, d.added]));
+  /** newest first; stable, so ties stay alphabetical */
+  const newest = [...order].sort((a, b) => (added.get(b) ?? "").localeCompare(added.get(a) ?? ""));
+  const sortSel = document.getElementById("sort") as HTMLSelectElement;
 
   let chips: string[] = [];
   let mix = false;
@@ -159,6 +171,7 @@ const strings = {
     chips = (p.get("q") ?? "").split(",").filter((k) => termByKey.has(k));
     typeSel.value = p.get("type") ?? "";
     techSel.value = p.get("technique") ?? "";
+    sortSel.value = p.get("sort") === "new" ? "new" : "";
     mix = p.get("mix") === "1";
     fav = favBtn !== null && p.get("fav") === "1";
   }
@@ -168,6 +181,7 @@ const strings = {
     if (chips.length) p.set("q", chips.join(","));
     if (typeSel.value) p.set("type", typeSel.value);
     if (techSel.value) p.set("technique", techSel.value);
+    if (sortSel.value) p.set("sort", sortSel.value);
     if (fav) p.set("fav", "1");
     if (mix) p.set("mix", "1");
     const qs = p.toString();
@@ -221,10 +235,11 @@ const strings = {
       card.hidden = !ok;
       if (ok) shown++;
     }
-    // mix mode: complete drinks first, then by fewest missing; otherwise original order
+    // mix mode: complete drinks first, then by fewest missing; ties (and otherwise) in the chosen order
+    const base = sortSel.value === "new" ? newest : order;
     const sorted = mix
-      ? [...order].sort((a, b) => (missingCount.get(a) ?? 0) - (missingCount.get(b) ?? 0))
-      : order;
+      ? [...base].sort((a, b) => (missingCount.get(a) ?? 0) - (missingCount.get(b) ?? 0))
+      : base;
     grid.append(...sorted.map((id) => cards.get(id)!));
     countEl.textContent = mix
       ? strings.mixCount.replace("1111", String(ready)).replace("2222", String(shown - ready))
@@ -342,6 +357,7 @@ const strings = {
   });
   typeSel.addEventListener("change", apply);
   techSel.addEventListener("change", apply);
+  sortSel.addEventListener("change", apply);
   favBtn?.addEventListener("click", () => {
     fav = !fav;
     apply();
@@ -354,6 +370,7 @@ const strings = {
     chips = [];
     typeSel.value = "";
     techSel.value = "";
+    sortSel.value = "";
     mix = false;
     fav = false;
     apply();

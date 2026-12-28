@@ -2,6 +2,7 @@
 id: killer-cocktail
 name: { de: Killer Cocktail, en: Killer Cocktail }
 favorite: true
+date_added: 2026-12-27
 type: cocktail
 technique: shaken
 glass: rocks

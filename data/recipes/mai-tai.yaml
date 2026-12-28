@@ -2,6 +2,7 @@
 id: mai-tai
 name: { de: Mai Tai, en: Mai Tai }
 favorite: true
+date_added: 2026-12-27
 type: cocktail
 technique: shaken
 glass: tiki

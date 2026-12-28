@@ -2,6 +2,7 @@
 id: el-ponche-maguey
 name: { de: "El Ponche Maguey", en: "El Ponche Maguey" }
 favorite: true
+date_added: 2026-12-27
 type: cocktail
 technique: shaken
 glass: rocks

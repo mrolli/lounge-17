@@ -2,6 +2,7 @@
 id: san-francisco
 name: { de: "San Francisco", en: "San Francisco" }
 favorite: true
+date_added: 2026-12-27
 type: mocktail
 technique: shaken
 glass: balloon

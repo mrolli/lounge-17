@@ -2,6 +2,7 @@
 id: green-goblin
 name: { de: "Green Goblin", en: "Green Goblin" }
 favorite: true
+date_added: 2026-12-27
 type: cocktail
 technique: shaken
 glass: cocktail

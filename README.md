@@ -52,6 +52,11 @@ data/
 - `favorite: true` – on a recipe or a variant entry (each has its own flag):
   a red heart on the site, the filter _Favourites only_, and the favorites
   binder.
+- `date_added: 2026-12-28` – required, when the recipe joined the collection
+  (`bar-new` fills in today; variants share it). Shown on the drink page and
+  used by the search sort _Newest first_. The last-edit date is not stored: the
+  build takes it from git, ignoring commits that only change `favorite` or
+  `date_added` (deploy checks out the full history for this).
 - Images: `src/assets/drinks/<file>`, credited to the recipe's `source`.
 
 ### Drink images

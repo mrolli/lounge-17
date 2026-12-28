@@ -2,6 +2,7 @@
 id: bora-bora
 name: { de: "Bora Bora", en: "Bora Bora" }
 favorite: true
+date_added: 2026-12-27
 type: mocktail
 technique: shaken
 glass: highball

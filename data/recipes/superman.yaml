@@ -1,6 +1,7 @@
 # yaml-language-server: $schema=../../schemas/recipe.json
 id: superman
 name: { de: Superman, en: Superman }
+date_added: 2026-12-26
 type: shooter
 technique: layered
 glass: shot

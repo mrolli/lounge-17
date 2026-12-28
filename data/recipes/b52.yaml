@@ -2,6 +2,7 @@
 id: b52
 name: { de: B52, en: B-52 }
 favorite: true
+date_added: 2026-12-26
 type: shooter
 technique: layered
 glass: shot

@@ -2,6 +2,7 @@
 id: velvet-cream
 name: { de: "Velvet Cream", en: "Velvet Cream" }
 favorite: true
+date_added: 2026-12-27
 type: longdrink
 technique: shaken
 glass: highball

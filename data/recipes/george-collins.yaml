@@ -2,6 +2,7 @@
 id: george-collins
 name: { de: "George Collins", en: "George Collins" }
 favorite: true
+date_added: 2026-12-27
 type: longdrink
 technique: shaken
 glass: highball

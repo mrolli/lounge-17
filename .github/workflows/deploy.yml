@@ -21,6 +21,8 @@ jobs:
       contents: write # attach PDFs to releases on v* tags
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0 # full history: last-edit dates of recipes come from git
 
       - uses: cachix/install-nix-action@v31
         with:

@@ -2,6 +2,7 @@
 id: beam-me-up-scotty
 name: { de: "Beam me up, Scotty!", en: "Beam me up, Scotty!" }
 favorite: true
+date_added: 2026-12-26
 type: shooter
 technique: layered
 glass: shot

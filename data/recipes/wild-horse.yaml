@@ -2,6 +2,7 @@
 id: wild-horse
 name: { de: Wild Horse, en: Wild Horse }
 favorite: true
+date_added: 2026-12-26
 type: cocktail
 technique: shaken
 glass: hurricane

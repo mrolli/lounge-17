@@ -2,6 +2,7 @@
 id: yellow-bird
 name: { de: Yellow Bird, en: Yellow Bird }
 favorite: true
+date_added: 2026-12-27
 type: cocktail
 technique: shaken
 glass: rocks

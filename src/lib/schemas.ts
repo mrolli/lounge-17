@@ -55,6 +55,15 @@ export type Role = (typeof ROLES)[number];
 export const id = z.string().regex(/^[a-z0-9]+(-[a-z0-9]+)*$/, "must be kebab-case (a-z, 0-9, -)");
 
 /** Text in every supported language. */
+/** calendar date YYYY-MM-DD (unquoted in YAML, which stays a string) */
+export const isoDate = z
+  .string()
+  .regex(/^\d{4}-\d{2}-\d{2}$/, "must be a date YYYY-MM-DD")
+  .refine((d) => {
+    const date = new Date(`${d}T00:00:00Z`);
+    return !Number.isNaN(date.getTime()) && date.toISOString().startsWith(d);
+  }, "not a valid date");
+
 export const text = z.object({ de: z.string().min(1), en: z.string().min(1) }).strict();
 export type Text = z.infer<typeof text>;
 
@@ -161,6 +170,8 @@ export const recipeSchema = z
     name: text,
     /** marked as a favorite: heart on the website, part of the favorites book */
     favorite: z.boolean().default(false),
+    /** when the recipe joined the collection */
+    date_added: isoDate,
     type: z.enum(DRINK_TYPES),
     technique: z.enum(TECHNIQUES),
     glass: id,

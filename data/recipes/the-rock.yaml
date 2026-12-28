@@ -2,6 +2,7 @@
 id: the-rock
 name: { de: "The Rock", en: "The Rock" }
 favorite: true
+date_added: 2026-12-27
 type: cocktail
 technique: muddled
 glass: cocktail

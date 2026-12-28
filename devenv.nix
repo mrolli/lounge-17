@@ -46,7 +46,7 @@
         esac
         target="$DEVENV_ROOT/data/$dir/$id.yaml"
         if [ -e "$target" ]; then echo "exists: $target" >&2; exit 1; fi
-        sed "s/__ID__/$id/g" "$DEVENV_ROOT/data/_templates/$kind.yaml" > "$target"
+        sed -e "s/__ID__/$id/g" -e "s/__DATE__/$(date +%F)/g" "$DEVENV_ROOT/data/_templates/$kind.yaml" > "$target"
         echo "created $target"
       '';
     };

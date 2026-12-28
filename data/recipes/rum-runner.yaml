@@ -2,6 +2,7 @@
 id: rum-runner
 name: { de: Rum Runner, en: Rum Runner }
 favorite: true
+date_added: 2026-12-27
 type: longdrink
 technique: built
 glass: highball

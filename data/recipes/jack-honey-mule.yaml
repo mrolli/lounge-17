@@ -1,6 +1,7 @@
 # yaml-language-server: $schema=../../schemas/recipe.json
 id: jack-honey-mule
 name: { de: Jack Honey Mule, en: Jack Honey Mule }
+date_added: 2026-12-27
 type: longdrink
 technique: muddled
 glass: highball

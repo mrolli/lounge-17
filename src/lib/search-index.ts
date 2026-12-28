@@ -25,6 +25,8 @@ export interface SearchDrink {
   variantOf?: string;
   draft: boolean;
   favorite: boolean;
+  /** date added, YYYY-MM-DD */
+  added: string;
 }
 
 export interface SearchIndex {
@@ -52,6 +54,7 @@ export function buildSearchIndex(
     variantOf: d.variantOf,
     draft: d.recipe.status === "draft",
     favorite: d.favorite,
+    added: d.dateAdded,
   }));
 
   const count = (key: string) => searchDrinks.filter((d) => d.keys.includes(key)).length;

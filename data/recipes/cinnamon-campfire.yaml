@@ -1,6 +1,7 @@
 # yaml-language-server: $schema=../../schemas/recipe.json
 id: cinnamon-campfire
 name: { de: Cinnamon Campfire, en: Cinnamon Campfire }
+date_added: 2026-12-26
 type: cocktail
 technique: built
 glass: mason-jar

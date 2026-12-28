@@ -1,6 +1,7 @@
 # yaml-language-server: $schema=../../schemas/recipe.json
 id: rabbits-revenge
 name: { de: Rabbits Revenge, en: Rabbits Revenge }
+date_added: 2026-12-27
 type: longdrink
 technique: shaken
 glass: rocks

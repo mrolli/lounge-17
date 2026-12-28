@@ -1,6 +1,7 @@
 # yaml-language-server: $schema=../../schemas/recipe.json
 id: peach-princess
 name: { de: Peach Princess, en: Peach Princess }
+date_added: 2026-12-26
 type: cocktail
 technique: shaken
 glass: rocks

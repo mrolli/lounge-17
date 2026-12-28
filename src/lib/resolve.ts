@@ -20,6 +20,8 @@ export interface Drink {
   variantOf?: string;
   /** the base recipe's or the variant's own favorite flag */
   favorite: boolean;
+  /** when the recipe joined the collection (YYYY-MM-DD); variants share it */
+  dateAdded: string;
   type: DrinkType;
   technique: Technique;
   ingredients: IngredientLine[];
@@ -46,6 +48,7 @@ export function expandDrinks(db: Db): Drink[] {
       name: r.name,
       recipe: r,
       favorite: r.favorite,
+      dateAdded: r.date_added,
       type: r.type,
       technique: r.technique,
       ingredients: r.ingredients,
@@ -61,6 +64,7 @@ export function expandDrinks(db: Db): Drink[] {
         recipe: r,
         variantOf: r.id,
         favorite: v.favorite,
+        dateAdded: r.date_added,
         type: r.type,
         technique: r.technique,
         ingredients: r.ingredients.map((l) => replaceLine(l, v.replace)),

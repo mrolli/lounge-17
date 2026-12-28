@@ -2,6 +2,12 @@ import type { DrinkType, Ice, Lang, Role, Technique, Text, Unit } from "./schema
 
 export const t = (value: Text, lang: Lang): string => value[lang];
 
+/** YYYY-MM-DD as 28.12.2026 (de-CH) or 28 Dec 2026 (en) */
+export const formatDate = (iso: string, lang: Lang): string =>
+  new Intl.DateTimeFormat(lang === "de" ? "de-CH" : "en-GB", { dateStyle: "medium", timeZone: "UTC" }).format(
+    new Date(`${iso}T00:00:00Z`),
+  );
+
 type Plural = { one: string; other: string };
 type Labels<K extends string, V = string> = Record<K, Record<Lang, V>>;
 
@@ -151,6 +157,11 @@ export const ui = {
     home: "Start",
     language: "Sprache",
     sourceCode: "Quellcode auf GitHub",
+    dateAdded: "Hinzugefügt",
+    dateModified: "Geändert",
+    sortBy: "Sortierung",
+    sortName: "Alphabetisch",
+    sortNew: "Neueste zuerst",
     darkMode: "Dunkles Design",
     volumeCl: "Mengen in cl",
     favorite: "Favorit",
@@ -211,6 +222,11 @@ export const ui = {
     home: "Home",
     language: "Language",
     sourceCode: "Source code on GitHub",
+    dateAdded: "Added",
+    dateModified: "Last edited",
+    sortBy: "Sort",
+    sortName: "Alphabetical",
+    sortNew: "Newest first",
     darkMode: "Dark mode",
     volumeCl: "Amounts in cl",
     favorite: "Favourite",

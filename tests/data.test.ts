@@ -103,6 +103,9 @@ describe("search index", () => {
   it("contains every drink and offers rum as a category term", () => {
     const index = buildSearchIndex(db, drinks);
     expect(index.drinks).toHaveLength(drinks.length);
+    expect(index.drinks.find((d) => d.id === "wild-passion")?.added).toBe(
+      db.recipes.get("wild-horse")?.date_added,
+    );
     const rum = index.terms.find((t) => t.key === "c:rum");
     expect(rum?.count).toBeGreaterThan(5);
     expect(index.terms.find((t) => t.key === "t:maracuja")?.aliases).toContain("Passionsfrucht");
@@ -165,7 +168,7 @@ describe("integrity checks", () => {
     }
     return [];
   };
-  const edit = (dir: string, file: string, from: string, to: string) => {
+  const edit = (dir: string, file: string, from: string | RegExp, to: string) => {
     const path = join(dir, "data", file);
     writeFileSync(path, readFileSync(path, "utf8").replace(from, to));
   };
@@ -178,6 +181,15 @@ describe("integrity checks", () => {
   it("reports a missing translation", () => {
     const problems = broken((d) => edit(d, "recipes/b52.yaml", "en: B-52 }", "}"));
     expect(problems.join("\n")).toMatch(/b52\.yaml: name\.en/);
+  });
+
+  it("requires a valid date_added", () => {
+    const missing = broken((d) => edit(d, "recipes/b52.yaml", /^date_added: .*\n/m, ""));
+    expect(missing.join("\n")).toMatch(/b52\.yaml: date_added/);
+    const invalid = broken((d) =>
+      edit(d, "recipes/b52.yaml", "date_added: 2026-12-26", "date_added: 2026-13-40"),
+    );
+    expect(invalid.join("\n")).toMatch(/b52\.yaml: date_added: not a valid date/);
   });
 
   it("reports a category cycle", () => {
