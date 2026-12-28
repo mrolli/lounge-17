@@ -120,6 +120,22 @@ Pushing to `main` runs `.github/workflows/deploy.yml`: `devenv test`, then
 `pnpm build`, then deploys `dist/` to GitHub Pages (enable _Settings → Pages →
 Source: GitHub Actions_ once). Tagging `v*` also attaches the PDFs to a release.
 
+### Favorites without coding
+
+_New issue → Favoriten ändern_ lists every drink (♥ = favorite now). Pick
+drinks and Ja/Nein; `.github/workflows/favorites.yml` sets the flags, runs the
+data check and tests, opens a pull request (`Closes #<issue>`) and comments the
+link on the issue. Merging it deploys as usual. Only the owner and
+collaborators can trigger it (the repo is public).
+
+The form is generated from the data: after adding or renaming a drink run
+`pnpm favorites:form` (a test fails otherwise). From the command line:
+`pnpm favorites:set <true|false> <id...>`.
+
+One-time setup: add the person as collaborator, create the label `favorites`
+and allow _Settings → Actions → General → Allow GitHub Actions to create and
+approve pull requests_.
+
 ## Credits
 
 Recipes and images marked with _Booze On The Rocks_ are used with the kind

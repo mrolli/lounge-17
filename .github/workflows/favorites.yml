@@ -1,0 +1,96 @@
+name: Favorites from issue
+
+# An issue from the "Favoriten ändern" form becomes a pull request that sets the
+# favorite flags. Merging it (as a person) triggers the usual deploy.
+on:
+  issues:
+    types: [opened]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: favorites-${{ github.event.issue.number }}
+
+jobs:
+  pull-request:
+    # the repo is public: only people with access may change data
+    if: >-
+      contains(github.event.issue.labels.*.name, 'favorites') &&
+      contains(fromJSON('["OWNER", "MEMBER", "COLLABORATOR"]'), github.event.issue.author_association)
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
+      issues: write
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 12
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+
+      - run: pnpm install --frozen-lockfile
+
+      - name: Apply favorites
+        id: apply
+        env:
+          ISSUE_BODY: ${{ github.event.issue.body }}
+          ISSUE_NUMBER: ${{ github.event.issue.number }}
+          COMMIT_MSG_FILE: ${{ runner.temp }}/commit-msg
+          PR_BODY_FILE: ${{ runner.temp }}/pr-body
+        run: |
+          pnpm -s favorites:issue
+          {
+            echo "message=$(cat "$COMMIT_MSG_FILE")"
+            echo "body<<EOF"
+            cat "$PR_BODY_FILE"
+            echo "EOF"
+          } >> "$GITHUB_OUTPUT"
+
+      # PRs opened with GITHUB_TOKEN do not run deploy.yml's checks: run them here
+      - name: Check data and run tests
+        run: |
+          pnpm check:data
+          pnpm test
+
+      - name: Create pull request
+        id: pr
+        uses: peter-evans/create-pull-request@v7
+        with:
+          branch: favorites/issue-${{ github.event.issue.number }}
+          commit-message: ${{ steps.apply.outputs.message }}
+          title: ${{ steps.apply.outputs.message }}
+          body: ${{ steps.apply.outputs.body }}
+          author: ${{ github.event.issue.user.login }} <${{ github.event.issue.user.id }}+${{ github.event.issue.user.login }}@users.noreply.github.com>
+          delete-branch: true
+
+      - name: Comment on issue
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ISSUE: ${{ github.event.issue.number }}
+          PR_URL: ${{ steps.pr.outputs.pull-request-url }}
+        run: |
+          if [ -n "$PR_URL" ]; then
+            gh issue comment "$ISSUE" --repo "$GITHUB_REPOSITORY" \
+              --body "Pull Request erstellt: $PR_URL. Nach dem Mergen ist die Website in ein paar Minuten aktuell."
+          else
+            gh issue comment "$ISSUE" --repo "$GITHUB_REPOSITORY" \
+              --body "Nichts zu ändern: die gewählten Drinks sind schon so markiert."
+            gh issue close "$ISSUE" --repo "$GITHUB_REPOSITORY" --reason "not planned"
+          fi
+
+      - name: Report failure
+        if: failure()
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ISSUE: ${{ github.event.issue.number }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          gh issue comment "$ISSUE" --repo "$GITHUB_REPOSITORY" \
+            --body "Das hat leider nicht geklappt, siehe $RUN_URL"

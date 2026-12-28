@@ -164,6 +164,18 @@ h2 {
   padding: 0.1rem 0.7rem;
   font-size: 0.85rem;
 }
+.repo-link {
+  display: inline-flex;
+  color: var(--fg-muted);
+}
+.repo-link:hover {
+  color: var(--accent);
+}
+.repo-link svg {
+  width: 1.3rem;
+  height: 1.3rem;
+  fill: currentColor;
+}
 .site-footer {
   border-top: 1px solid var(--line);
   padding: 1rem;

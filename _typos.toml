@@ -7,5 +7,11 @@ extend-exclude = [
   "data/",
   "src/lib/i18n.ts",
   "scripts/export-book-data.ts",
+  # favorites issue form, its workflow and parser (German labels and messages)
+  ".github/ISSUE_TEMPLATE/favorites.yml",
+  ".github/workflows/favorites.yml",
+  "src/lib/favorites.ts",
+  "scripts/favorites.ts",
+  "tests/favorites.test.ts",
   "*.svg",
 ]
