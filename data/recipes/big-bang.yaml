@@ -1,6 +1,7 @@
 # yaml-language-server: $schema=../../schemas/recipe.json
 id: big-bang
 name: { de: Big Bang, en: Big Bang }
+favorite: true
 type: shooter
 technique: shaken
 glass: rocks
