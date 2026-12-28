@@ -29,12 +29,14 @@ try {
     const { ids, favorite } = parseIssue(process.env.ISSUE_BODY ?? "");
     const changed = applyFavorites(root, ids, favorite);
     const issue = process.env.ISSUE_NUMBER;
-    const names = changed.map((d) => d.name.de).join(", ");
+    // e.g. "chore: mark big bang, wild passion as favorites"
+    const names = changed.map((d) => d.name.de.toLowerCase()).join(", ");
+    const what = changed.length > 1 ? "favorites" : "favorite";
     console.log(report(changed, favorite));
     if (process.env.COMMIT_MSG_FILE) {
       writeFileSync(
         process.env.COMMIT_MSG_FILE,
-        `chore(favorites): ${favorite ? "mark" : "unmark"} ${names}\n`,
+        `chore: ${favorite ? "mark" : "unmark"} ${names} as ${what}\n`,
       );
     }
     if (process.env.PR_BODY_FILE) {

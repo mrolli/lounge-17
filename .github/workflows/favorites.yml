@@ -82,6 +82,7 @@ jobs:
           else
             gh issue comment "$ISSUE" --repo "$GITHUB_REPOSITORY" \
               --body "Nichts zu ändern: die gewählten Drinks sind schon so markiert."
+            gh issue edit "$ISSUE" --repo "$GITHUB_REPOSITORY" --add-label invalid
             gh issue close "$ISSUE" --repo "$GITHUB_REPOSITORY" --reason "not planned"
           fi
 
