@@ -76,7 +76,10 @@ describe("parseIssue", () => {
 
 describe("issue form", () => {
   it("is in sync with the data (run `pnpm favorites:form`)", () => {
-    expect(readFileSync(join(root, ISSUE_FORM_PATH), "utf8")).toBe(issueForm(loadDb(root)));
+    expect(
+      readFileSync(join(root, ISSUE_FORM_PATH), "utf8"),
+      `${ISSUE_FORM_PATH} is out of date: run \`pnpm favorites:form\``,
+    ).toBe(issueForm(loadDb(root)));
   });
 
   it("lists every drink, ids parse back", () => {
