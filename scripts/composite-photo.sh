@@ -1,0 +1,159 @@
+#!/usr/bin/env bash
+# Put our own drink photos (glass on white paper) onto a bar background from
+# src/assets/backgrounds/, so they match the dark, warm cocktaildreams look.
+#
+# Usage: scripts/composite-photo.sh [--preview] [recipe-id ...]
+#   default    write src/assets/drinks/<recipe-id>.jpg (768x960)
+#   --preview  write temp/composite-preview.png only: crop box (red) on the
+#              photo, the cutout and the result, one row per drink
+#
+# Per drink:
+#   1. crop the glass out of the photo ($RAW/<photo>, default temp)
+#   2. cut it out with rembg (isnet-general-use), cached in $RAW/cutouts/<id>.png;
+#      delete the cache file after changing the crop
+#   3. make the body opaque (rembg leaves the glass semi-transparent), the
+#      empty glass above the liquid and the clear base below it see-through,
+#      keeping only edges (rim, highlights)
+#   4. grade warm, place it on the background with a shadow and a faint
+#      reflection
+#
+# Columns: crop = any box around the glass in photo pixels, with some margin
+#          (not 4:5); top/bottom = where the liquid starts and ends, in % of
+#          the cut-out glass height (top 0 = full to the rim or a garnish on
+#          top; bottom 100 = no clear base); width = glass width in the 768x960
+#          result (380 for the egg-shaped shot glass; keep one value per glass
+#          type so sizes stay consistent); foot = y of the glass foot (900-915
+#          puts it on the counter of every background).
+# Needs nix (rembg runs via nixomatic + uvx, model ~180 MB on first run).
+set -euo pipefail
+
+# recipe-id          photo          crop                 bg  top bottom width foot
+table=$(
+  cat <<'TABLE'
+b52                  IMG_9831.jpeg  2800x3500+1290+700   1   17  91     380   915
+beam-me-up-scotty    IMG_9833.jpeg  1883x2116+1548+1393  2   16  95     380   905
+big-bang             IMG_9835.jpeg  1652x2115+2012+1342  3   3   94     380   905
+grasshopper-shot     IMG_9837.jpeg  1256x1602+1456+910   4   17  95     380   905
+superman             IMG_9838.jpeg  1565x1947+1420+528   5   30  92     380   900
+orgasm               IMG_9840.jpeg  1832x2632+1703+774   6   0   95     380   910
+TABLE
+)
+
+preview=false
+if [ "${1:-}" = "--preview" ]; then
+  preview=true
+  shift
+fi
+only=" $* "
+
+out="${OUT:-src/assets/drinks}"
+raw="${RAW:-temp}"
+bgdir="src/assets/backgrounds"
+work="$(mktemp -d)"
+trap 'rm -rf "$work"' EXIT
+mkdir -p "$raw/cutouts"
+rows=()
+
+rembg() {
+  # PYTHONPATH from a nix python env breaks numpy inside uvx
+  nix --extra-experimental-features 'nix-command flakes' \
+    develop 'https://nixomatic.com/?p=uv' --accept-flake-config --command -- \
+    env -u PYTHONPATH uvx --python 3.11 --with 'numpy<2' --from 'rembg[cpu,cli]' \
+    rembg i -m isnet-general-use "$1" "$2" 2>&1 | grep -vE '%\|' || true
+  [ -f "$2" ] || { echo "rembg failed for $1" >&2; exit 1; }
+}
+
+composite() { # cutout background result top bottom width foot
+  local cut=$1 bg=$2 res=$3 top=$4 bot=$5 width=$6 foot=$7 cx=384 t="$work/c"
+  rm -rf "$t" && mkdir "$t"
+
+  # trim to the glass (alpha > 40 %) and scale
+  local bb
+  bb=$(magick "$cut" -alpha extract -threshold 40% -format %@ info:)
+  magick "$cut" -crop "$bb" +repage -resize "${width}x" "$t/g0.png"
+
+  # opaque body: the eroded, hole-filled silhouette
+  magick "$t/g0.png" -alpha extract -threshold 30% -morphology Close Disk:6 \
+    -morphology Erode Disk:5 -blur 0x2 "$t/solid.png"
+  magick "$t/g0.png" \( +clone -alpha extract "$t/solid.png" -compose lighten -composite \) \
+    -alpha off -compose copy_opacity -composite "$t/g.png"
+
+  # see-through zones (empty glass on top, clear base below): only edges keep
+  # their alpha (and are darkened a bit), so the paper seen through the glass
+  # disappears
+  local w h
+  w=$(magick identify -format %w "$t/g.png")
+  h=$(magick identify -format %h "$t/g.png")
+  magick -size "${w}x${h}" xc:black -fill white \
+    -draw "rectangle 0,0 $w,$((h * top / 100))" \
+    -draw "rectangle 0,$((h * bot / 100)) $w,$h" -blur 0x4 "$t/zone.png"
+  magick "$t/g.png" -alpha off -colorspace gray -morphology EdgeIn Diamond:1 \
+    -level 0,12% -blur 0x0.6 "$t/edge.png"
+  magick "$t/edge.png" "$t/zone.png" -fx "1 - v*(1 - u)" "$t/f.png"
+  magick "$t/g.png" -alpha extract "$t/f.png" -compose multiply -composite "$t/a.png"
+  magick "$t/g.png" -alpha off \( +clone -modulate 70 \) "$t/zone.png" -compose over -composite \
+    "$t/a.png" -alpha off -compose copy_opacity -composite "$t/g1.png"
+
+  # warm grade (daylight photo -> bar light), soft edge
+  magick "$t/g1.png" -level 3%,100%,0.88 -modulate 92,135 -sigmoidal-contrast 3,45% \
+    -fill '#c8641e' -colorize 9% \
+    -channel A -morphology Erode Disk:1 -blur 0x0.7 +channel "$t/glass.png"
+
+  local gw gh x y
+  gw=$(magick identify -format %w "$t/glass.png")
+  gh=$(magick identify -format %h "$t/glass.png")
+  x=$((cx - gw / 2))
+  y=$((foot - gh))
+
+  # contact shadow and a faint reflection on the counter
+  magick -size 768x960 xc:none -fill 'rgba(0,0,0,0.65)' \
+    -draw "ellipse $cx,$((foot - 4)) $((gw * 55 / 100)),$((gw / 12)) 0,360" \
+    -blur 0x10 "$t/shadow.png"
+  magick "$t/glass.png" -flip -channel A -evaluate multiply 0.14 +channel \
+    \( -size "${gw}x${gh}" gradient:white-black \) -compose dst_in -composite "$t/refl.png"
+
+  magick "$bg" -resize 768x960! \
+    "$t/shadow.png" -compose over -composite \
+    "$t/refl.png" -geometry "+$x+$foot" -compose over -composite \
+    "$t/glass.png" -geometry "+$x+$y" -compose over -composite \
+    -strip -quality 88 "$res"
+}
+
+while read -r id photo crop bg top bot width foot; do
+  [ -z "$id" ] && continue
+  [ "$only" != "  " ] && [[ "$only" != *" $id "* ]] && continue
+
+  src="$raw/$photo"
+  bgfile="$bgdir/bar-$bg.jpg"
+  [ -f "$src" ] || { echo "missing photo for $id: $src" >&2; exit 1; }
+  [ -f "$bgfile" ] || { echo "missing background for $id: $bgfile" >&2; exit 1; }
+
+  cut="$raw/cutouts/$id.png"
+  if [ ! -f "$cut" ]; then
+    # -strip: big EXIF blobs make rembg's PNG reader fail
+    magick "$src" -auto-orient -strip -crop "$crop" +repage -resize 1200x "$work/$id-src.png"
+    rembg "$work/$id-src.png" "$cut"
+  fi
+
+  if $preview; then
+    composite "$cut" "$bgfile" "$work/$id-result.png" "$top" "$bot" "$width" "$foot"
+    read -r w h x y < <(sed -E 's/^([0-9]+)x([0-9]+)\+([0-9]+)\+([0-9]+)$/\1 \2 \3 \4/' <<<"$crop")
+    magick "$src" -auto-orient -fill none -stroke red -strokewidth 20 \
+      -draw "rectangle $x,$y $((x + w)),$((y + h))" -resize x400 "$work/$id-a.png"
+    magick "$cut" -background '#2a6' -flatten -resize x400 "$work/$id-b.png"
+    magick "$work/$id-result.png" -resize x400 "$work/$id-c.png"
+    magick "$work/$id-a.png" "$work/$id-b.png" "$work/$id-c.png" -background white \
+      -splice 10x0 +append -gravity north -splice 0x30 -pointsize 22 \
+      -annotate +0+4 "$id ($photo, bar-$bg, top $top, bottom $bot)" "$work/$id-row.png"
+    rows+=("$work/$id-row.png")
+  else
+    composite "$cut" "$bgfile" "$out/$id.jpg" "$top" "$bot" "$width" "$foot"
+    echo "$out/$id.jpg"
+  fi
+done <<<"$table"
+
+if $preview; then
+  mkdir -p temp
+  magick montage "${rows[@]}" -tile 1x -geometry +8+8 -background white temp/composite-preview.png
+  echo "temp/composite-preview.png"
+fi
