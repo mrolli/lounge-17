@@ -26,7 +26,6 @@ steps:
 notes:
   de: Die Version von Trader Vic.
   en: The Trader Vic version.
-image: mai-tai.jpg
 source:
   ref: booze-on-the-rocks
   url: https://www.youtube.com/watch?v=TYLWhB43wlA

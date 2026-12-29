@@ -54,7 +54,7 @@ export function expandDrinks(db: Db): Drink[] {
       ingredients: r.ingredients,
       garnish: r.garnish,
       notes: r.notes,
-      image: r.image,
+      image: db.images.get(r.id),
       family,
     });
     for (const v of r.variants) {
@@ -70,7 +70,7 @@ export function expandDrinks(db: Db): Drink[] {
         ingredients: r.ingredients.map((l) => replaceLine(l, v.replace)),
         garnish: r.garnish.map((l) => replaceLine(l, v.replace)),
         notes: v.notes ?? r.notes,
-        image: v.image ?? r.image,
+        image: db.images.get(v.id) ?? db.images.get(r.id),
         family,
       });
     }

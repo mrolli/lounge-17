@@ -160,7 +160,6 @@ export const variantSchema = z
     /** ingredient id in the base recipe → replacement ingredient id */
     replace: z.record(id, id).default({}),
     notes: text.optional(),
-    image: z.string().optional(),
   })
   .strict();
 
@@ -180,7 +179,7 @@ export const recipeSchema = z
     garnish: z.array(garnishLineSchema).default([]),
     steps: z.array(text).min(1),
     notes: text.optional(),
-    image: z.string().optional(),
+    /** the image itself is src/assets/drinks/<id>.{jpg,png} */
     image_credit: z.string().optional(),
     variants: z.array(variantSchema).default([]),
     source: z

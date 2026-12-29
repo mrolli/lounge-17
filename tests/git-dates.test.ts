@@ -37,6 +37,14 @@ describe("parseGitLog", () => {
     expect(parseGitLog(log).get("wild-horse")).toBe("2026-12-27");
   });
 
+  it("skips image lines, also of variants", () => {
+    const log = [
+      commit("2026-12-29", { "mai-tai": ["-image: mai-tai.jpg", "-    image: mai-tai-2.jpg"] }),
+      commit("2026-12-27", { "mai-tai": ["-glass: rocks", "+glass: highball"] }),
+    ].join("\n");
+    expect(parseGitLog(log).get("mai-tai")).toBe("2026-12-27");
+  });
+
   it("knows nothing about recipes only ever favorited", () => {
     expect(parseGitLog(commit("2026-12-28", { b52: ["+favorite: true"] })).has("b52")).toBe(false);
   });

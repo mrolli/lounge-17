@@ -21,6 +21,8 @@ export interface Db {
   sources: Map<string, Source>;
   ingredients: Map<string, Ingredient>;
   recipes: Map<string, Recipe>;
+  /** drink id (recipe or variant) → its image file in IMAGE_DIR, named `<id>.<ext>` */
+  images: Map<string, string>;
 }
 
 export class DataError extends Error {
@@ -31,6 +33,30 @@ export class DataError extends Error {
 }
 
 export const IMAGE_DIR = "src/assets/drinks";
+export const IMAGE_EXTENSIONS = ["jpg", "png"];
+
+/** Image files in IMAGE_DIR by their id (file name without extension). */
+function readImages(root: string, problems: string[]): Map<string, string> {
+  const dir = join(root, IMAGE_DIR);
+  const images = new Map<string, string>();
+  if (!existsSync(dir)) return images;
+  for (const file of readdirSync(dir).sort()) {
+    if (file.startsWith(".")) continue;
+    const match = /^(.+)\.([^.]+)$/.exec(file);
+    if (!match || !IMAGE_EXTENSIONS.includes(match[2])) {
+      problems.push(`${IMAGE_DIR}/${file}: unsupported image type (use ${IMAGE_EXTENSIONS.join(", ")})`);
+      continue;
+    }
+    const id = match[1];
+    const other = images.get(id);
+    if (other) {
+      problems.push(`${IMAGE_DIR}/${file}: "${id}" already has the image ${other}`);
+      continue;
+    }
+    images.set(id, file);
+  }
+  return images;
+}
 
 function readCollection<S extends z.ZodType>(
   root: string,
@@ -81,6 +107,7 @@ export function loadDb(root: string): Db {
     sources: readCollection(root, "sources", COLLECTIONS.sources, problems),
     ingredients: readCollection(root, "ingredients", COLLECTIONS.ingredients, problems),
     recipes: readCollection(root, "recipes", COLLECTIONS.recipes, problems),
+    images: readImages(root, problems),
   };
   checkIntegrity(db, problems);
   if (problems.length) throw new DataError(problems);
@@ -125,12 +152,6 @@ function checkIntegrity(db: Db, problems: string[]) {
       for (const a of line.alternatives) ref(file, "ingredient (alternative)", db.ingredients, a);
       used.add(line.ingredient);
     }
-    const images = [r.image, ...r.variants.map((v) => v.image)].filter(Boolean) as string[];
-    for (const img of images) {
-      if (!existsSync(join(db.root, IMAGE_DIR, img))) {
-        problems.push(`${file}: image "${img}" not found in ${IMAGE_DIR}/`);
-      }
-    }
     for (const v of r.variants) {
       if (drinkIds.has(v.id)) problems.push(`${file}: variant id "${v.id}" is already used`);
       drinkIds.add(v.id);
@@ -141,5 +162,10 @@ function checkIntegrity(db: Db, problems: string[]) {
         ref(file, `ingredient (variant "${v.id}")`, db.ingredients, to);
       }
     }
+  }
+
+  // every image belongs to a recipe or variant
+  for (const [id, img] of db.images) {
+    if (!drinkIds.has(id)) problems.push(`${IMAGE_DIR}/${img}: no recipe or variant with id "${id}"`);
   }
 }

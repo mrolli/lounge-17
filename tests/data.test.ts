@@ -25,6 +25,45 @@ const search = (...query: string[]) =>
     .map((d) => d.id)
     .sort();
 
+describe("images", () => {
+  const image = (id: string) => drinks.find((d) => d.id === id)?.image;
+
+  it("finds a drink's image by its id", () => {
+    expect(image("mai-tai")).toBe("mai-tai.jpg");
+    expect(image("wild-horse")).toBeUndefined();
+  });
+
+  describe("of variants", () => {
+    let tmp: string | undefined;
+    afterEach(() => {
+      if (tmp) rmSync(tmp, { recursive: true, force: true });
+    });
+
+    /** Images of wild-horse and its variant wild-passion after adding the given files. */
+    const withImages = (...files: string[]) => {
+      tmp = mkdtempSync(join(tmpdir(), "cocktail-lounge-17-"));
+      cpSync(join(root, "data"), join(tmp, "data"), { recursive: true });
+      cpSync(join(root, "src/assets/drinks"), join(tmp, "src/assets/drinks"), { recursive: true });
+      for (const file of files) {
+        cpSync(join(root, "src/assets/drinks/mai-tai.jpg"), join(tmp, "src/assets/drinks", file));
+      }
+      const all = expandDrinks(loadDb(tmp));
+      return ["wild-horse", "wild-passion"].map((id) => all.find((d) => d.id === id)?.image);
+    };
+
+    it("falls back to the recipe's image", () => {
+      expect(withImages("wild-horse.jpg")).toEqual(["wild-horse.jpg", "wild-horse.jpg"]);
+    });
+
+    it("prefers the variant's own image", () => {
+      expect(withImages("wild-horse.jpg", "wild-passion.png")).toEqual([
+        "wild-horse.jpg",
+        "wild-passion.png",
+      ]);
+    });
+  });
+});
+
 describe("category tree", () => {
   it("expands a category to its subtree", () => {
     const rum = categoryDescendants(db, "rum");
@@ -190,6 +229,24 @@ describe("integrity checks", () => {
       edit(d, "recipes/b52.yaml", "date_added: 2026-12-26", "date_added: 2026-13-40"),
     );
     expect(invalid.join("\n")).toMatch(/b52\.yaml: date_added: not a valid date/);
+  });
+
+  const image = (dir: string, file: string) =>
+    cpSync(join(dir, "src/assets/drinks/mai-tai.jpg"), join(dir, "src/assets/drinks", file));
+
+  it("reports an image without a recipe", () => {
+    const problems = broken((d) => image(d, "mai-thai.jpg"));
+    expect(problems.join("\n")).toMatch(/mai-thai\.jpg: no recipe or variant with id "mai-thai"/);
+  });
+
+  it("reports two images for one drink", () => {
+    const problems = broken((d) => image(d, "mai-tai.png"));
+    expect(problems.join("\n")).toMatch(/mai-tai\.png: "mai-tai" already has the image mai-tai\.jpg/);
+  });
+
+  it("reports an unsupported image type", () => {
+    const problems = broken((d) => image(d, "mai-tai.webp"));
+    expect(problems.join("\n")).toMatch(/mai-tai\.webp: unsupported image type/);
   });
 
   it("reports a category cycle", () => {

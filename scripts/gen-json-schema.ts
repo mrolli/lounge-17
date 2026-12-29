@@ -20,7 +20,6 @@ const enums: Record<string, string[]> = {
   tags: ids("tags"),
   ref: ids("sources"),
   alternatives: ids("ingredients"),
-  image: readdirSync(join(root, "src/assets/drinks")).sort(),
 };
 
 type Json = Record<string, unknown>;

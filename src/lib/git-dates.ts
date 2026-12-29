@@ -3,12 +3,13 @@ import { execFileSync } from "node:child_process";
 
 const DATE_MARK = "@@@";
 /** changes that do not count as editing the recipe */
-const IGNORED = /^[+-]\s*(favorite|date_added):/;
+const IGNORED = /^[+-]\s*(favorite|date_added|image):/;
 
 /**
  * Recipe id → date (YYYY-MM-DD) of the newest commit that changed the recipe,
  * from `git log -p -U0 --no-renames --format=@@@%cs -- data/recipes` output.
- * Commits that only touch `favorite` or `date_added` lines are skipped.
+ * Commits that only touch `favorite`, `date_added` or `image` lines are skipped
+ * (images are found by file name, `image:` lines are legacy).
  */
 export function parseGitLog(log: string): Map<string, string> {
   const result = new Map<string, string>();

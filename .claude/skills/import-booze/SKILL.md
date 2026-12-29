@@ -71,7 +71,8 @@ curl -sfo "$SCRATCH/booze/thumb.jpg" \
    cut off.)
 3. Read the result and check: whole glass visible, no text, centred.
    Re-crop if not.
-4. Add `image: <id>.jpg` to the recipe (before `source`).
+4. Nothing to add to the recipe: the image is found by its file name
+   `<id>.jpg`.
 
 If no maxres thumbnail exists (404), ask the user for a timecode of the
 recipe card; don't download the video unasked.
