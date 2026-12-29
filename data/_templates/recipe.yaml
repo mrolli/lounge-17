@@ -12,6 +12,5 @@ garnish: []
 steps:
   - de: ""
     en: ""
-# image: __ID__.jpg
 # source: { ref: booze-on-the-rocks, url: "" }
 status: draft
