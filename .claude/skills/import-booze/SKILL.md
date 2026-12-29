@@ -81,9 +81,10 @@ recipe card; don't download the video unasked.
 
 ```bash
 pnpm -s check:data
+pnpm -s favorites:form   # the favorites issue form lists every drink
 ```
 
-Must print `data ok`. Don't commit unless asked.
+`check:data` must print `data ok`. Don't commit unless asked.
 
 ## Notes
 
