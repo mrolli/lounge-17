@@ -1,0 +1,27 @@
+# yaml-language-server: $schema=../../schemas/recipe.json
+id: tiefseetaucher
+name: { de: "Tiefseetaucher", en: "Tiefseetaucher" }
+date_added: 2026-12-29
+type: cocktail
+technique: shaken
+glass: highball
+ice: crushed
+ingredients:
+  - { ingredient: overproof-rum, ml: 40 }
+  - { ingredient: white-rum, ml: 15 }
+  - { ingredient: dark-rum, ml: 40 }
+  - { ingredient: orange-liqueur, ml: 15 }
+  - { ingredient: lime-syrup, ml: 10 }
+  - { ingredient: powdered-sugar, amount: 1, unit: barspoon }
+  - { ingredient: lime-juice, ml: 25, alternatives: [lemon-juice] }
+steps:
+  - de: "Alle Zutaten mit einigen Eiswürfeln gut shaken."
+    en: "Shake all ingredients well with a few ice cubes."
+  - de: "In ein Longdrinkglas abseihen und mit Crushed Ice auffüllen."
+    en: "Strain into a highball glass and fill up with crushed ice."
+notes:
+  de: "Von «kaptain» aus der Cocktaildreams-Community: der Abschluss einer Trilogie, die mit «Leichtmatrose» und «Schwermatrose» beginnt und immer stärker wird. Orangenlikör im Original: Cointreau."
+  en: "By “kaptain” from the Cocktaildreams community: the last of a trilogy that starts with “Leichtmatrose” and “Schwermatrose” and gets stronger each time. Orange liqueur in the original: Cointreau."
+source:
+  ref: cocktaildreams
+  url: https://www.cocktaildreams.de/cooldrinks/cocktailrezept.tiefseetaucher.2184.html
