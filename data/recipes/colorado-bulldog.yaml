@@ -1,0 +1,30 @@
+# yaml-language-server: $schema=../../schemas/recipe.json
+id: colorado-bulldog
+name: { de: Colorado Bulldog, en: Colorado Bulldog }
+date_added: 2026-12-29
+type: cocktail
+technique: shaken
+glass: rocks
+ice: cubes
+ingredients:
+  - { ingredient: vodka, ml: 30 }
+  - { ingredient: coffee-liqueur, ml: 30 }
+  - { ingredient: cream, ml: 30 }
+  - { ingredient: cola, ml: 60, role: top }
+garnish: []
+steps:
+  - de: Wodka, Kaffeelikör und Rahm in den Shaker geben.
+    en: Add the vodka, coffee liqueur and cream to a shaker tin.
+  - de: Mit Eis 8–10 Sekunden shaken.
+    en: Shake with ice for 8–10 seconds.
+  - de: In den Tumbler auf frisches Eis abseihen.
+    en: Strain into the rocks glass over fresh ice.
+  - de: Mit Cola auffüllen.
+    en: Top with cola.
+notes:
+  de: Ein White Russian mit Cola – spritziger und überraschend süffig.
+  en: A White Russian with a fizzy cola top – unexpectedly moreish.
+image: colorado-bulldog.jpg
+source:
+  ref: booze-on-the-rocks
+  url: https://www.youtube.com/watch?v=hADjPzOnXJs
