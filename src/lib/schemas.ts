@@ -4,16 +4,7 @@ export const LANGS = ["de", "en"] as const;
 export type Lang = (typeof LANGS)[number];
 
 export const DRINK_TYPES = ["cocktail", "longdrink", "mocktail", "shooter", "shot", "punch", "hot"] as const;
-export const TECHNIQUES = [
-  "shaken",
-  "stirred",
-  "built",
-  "layered",
-  "blended",
-  "muddled",
-  "thrown",
-  "swizzled",
-] as const;
+export const TECHNIQUES = ["shaken", "stirred", "built", "layered", "blended", "muddled", "thrown"] as const;
 export const ICE = ["none", "cubes", "crushed", "block"] as const;
 export const UNITS = [
   "dash",

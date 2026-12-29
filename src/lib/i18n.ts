@@ -32,7 +32,6 @@ export const techniqueLabels: Labels<Technique> = {
   blended: { de: "gemixt (Blender)", en: "blended" },
   muddled: { de: "gestampft", en: "muddled" },
   thrown: { de: "geworfen", en: "thrown" },
-  swizzled: { de: "geswizzelt", en: "swizzled" },
 };
 
 export const techniqueDescriptions: Labels<Technique> = {
@@ -63,10 +62,6 @@ export const techniqueDescriptions: Labels<Technique> = {
   thrown: {
     de: "Den Drink mehrmals in hohem Bogen zwischen zwei Gefässen hin- und hergiessen.",
     en: "Pour the drink back and forth between two vessels from a height.",
-  },
-  swizzled: {
-    de: "Mit dem Swizzle-Stick auf Crushed Ice quirlen, bis das Glas beschlägt.",
-    en: "Spin a swizzle stick through crushed ice until the glass frosts.",
   },
 };
 
