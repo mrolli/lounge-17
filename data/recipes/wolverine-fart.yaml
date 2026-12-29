@@ -1,0 +1,25 @@
+# yaml-language-server: $schema=../../schemas/recipe.json
+id: wolverine-fart
+name: { de: Wolverine Fart, en: Wolverine Fart }
+date_added: 2026-12-29
+type: cocktail
+technique: built
+glass: rocks
+ice: cubes
+ingredients:
+  - { ingredient: vodka, ml: 30 }
+  - { ingredient: white-rum, ml: 30 }
+  - { ingredient: coffee-liqueur, ml: 30 }
+  - { ingredient: irish-cream, ml: 30 }
+garnish: []
+steps:
+  - de: Alle Zutaten in einen mit Eis gefüllten Tumbler geben.
+    en: Build in an ice-filled rocks glass.
+  - de: Umrühren und geniessen.
+    en: Stir and enjoy.
+notes:
+  de: Cremig, kaffeelastig und kräftig – vier Zutaten, direkt im Glas gebaut.
+  en: Rich, creamy and coffee-forward with plenty of boozy character.
+source:
+  ref: booze-on-the-rocks
+  url: https://www.youtube.com/watch?v=8N2J3N6Fo_k
