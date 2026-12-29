@@ -25,7 +25,7 @@ export const typeLabels: Labels<DrinkType, Plural> = {
 };
 
 export const techniqueLabels: Labels<Technique> = {
-  shaken: { de: "geshakt", en: "shaken" },
+  shaken: { de: "geschüttelt", en: "shaken" },
   stirred: { de: "gerührt", en: "stirred" },
   built: { de: "im Glas gebaut", en: "built" },
   layered: { de: "geschichtet", en: "layered" },
