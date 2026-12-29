@@ -98,6 +98,14 @@
       files = "^(src/schemas\\.ts|data/|schemas/)";
       pass_filenames = false;
     };
+    favorites-form-fresh = {
+      enable = true;
+      name = "favorites-form-fresh";
+      description = "Fail if the favorites issue form is stale";
+      entry = "bash -c 'pnpm --silent favorites:form >/dev/null && git diff --exit-code -- .github/ISSUE_TEMPLATE/favorites.yml'";
+      files = "^(data/recipes/|src/lib/favorites\\.ts|\\.github/ISSUE_TEMPLATE/favorites\\.yml)";
+      pass_filenames = false;
+    };
     astro-check = {
       enable = true;
       name = "astro-check";
