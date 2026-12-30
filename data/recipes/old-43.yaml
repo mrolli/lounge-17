@@ -1,0 +1,36 @@
+# yaml-language-server: $schema=../../schemas/recipe.json
+id: old-43
+name: { de: Old 43, en: Old 43 }
+date_added: 2026-12-30
+type: cocktail
+technique: stirred
+glass: rocks
+ice: cubes
+ingredients:
+  - { ingredient: bourbon, ml: 60 }
+  - { ingredient: licor-43, ml: 22.5 }
+  - { ingredient: agave-syrup, ml: 15 }
+  - { ingredient: lemon-juice, ml: 15 }
+  - { ingredient: orange-bitters, amount: 2, unit: dash }
+  - { ingredient: orange, amount: 1, unit: twist, note: { de: "zum Muddeln", en: "for muddling" } }
+garnish:
+  - { ingredient: orange, amount: 1, unit: twist }
+steps:
+  - de: Zitronensaft, Agavensirup und Orangenzeste ins Rührglas geben.
+    en: Add the lemon juice, agave syrup and orange peel to a mixing glass.
+  - de: Die Orangenzeste muddeln.
+    en: Muddle the orange peel.
+  - de: Die übrigen Zutaten dazugeben.
+    en: Add the remaining ingredients.
+  - de: Mit Eis 30 Sekunden rühren.
+    en: Stir with ice for 30 seconds.
+  - de: In den Tumbler auf frisches Eis abseihen.
+    en: Strain into the rocks glass over fresh ice.
+  - de: Eine Orangenzeste über dem Drink ausdrücken und hineingeben.
+    en: Express an orange peel over the drink and drop it in.
+notes:
+  de: Ein moderner, whiskeybetonter Drink im Stil eines Old Fashioned – Bourbon trifft auf die Vanille- und Kräutersüsse von Licor 43.
+  en: A modern, whiskey-forward take on the Old Fashioned – bourbon meets the vanilla and botanical sweetness of Licor 43.
+source:
+  ref: booze-on-the-rocks
+  url: https://www.youtube.com/watch?v=-wr480SRZSg

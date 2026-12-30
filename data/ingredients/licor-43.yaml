@@ -1,0 +1,8 @@
+# yaml-language-server: $schema=../../schemas/ingredient.json
+id: licor-43
+name: { de: "Licor 43", en: "Licor 43" }
+category: liqueur
+tags: [vanilla]
+aliases:
+  - "Cuarenta y Tres"
+abv: 31
