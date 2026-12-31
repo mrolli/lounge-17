@@ -84,12 +84,12 @@ them in 4:5 boxes, so nothing is cropped twice. Raw sources stay in `temp/booze/
 
 #### Own photos on a bar background
 
-Our own photos (glass on white paper) are put onto one of the empty bar
+Our own photos (glass on white or dark paper) are put onto one of the empty bar
 backgrounds in `src/assets/backgrounds/bar-<n>.jpg` (cocktaildreams images with
 the drink removed by LaMa inpainting), so they match the cocktaildreams look.
 Photos go to `temp/` (not committed). Add a line to the table in
 `scripts/composite-photo.sh` (crop box around the glass, background, where
-the liquid starts and ends, glass width), check it with
+the liquid starts and ends, glass width, light: `day` or `warm`), check it with
 `scripts/composite-photo.sh --preview [id …]` (`temp/composite-preview.png`),
 then run it without `--preview`. Needs nix: the cutout runs `rembg` via
 nixomatic. The skill `composite-photo` has the details, including how to

@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Put our own drink photos (glass on white paper) onto a bar background from
+# Put our own drink photos (glass on white or dark paper) onto a bar background from
 # src/assets/backgrounds/, so they match the dark, warm cocktaildreams look.
 #
 # Usage: scripts/composite-photo.sh [--preview] [recipe-id ...]
@@ -23,19 +23,22 @@
 #          top; bottom 100 = no clear base); width = glass width in the 768x960
 #          result (380 for the egg-shaped shot glass; keep one value per glass
 #          type so sizes stay consistent); foot = y of the glass foot (900-915
-#          puts it on the counter of every background).
+#          puts it on the counter of every background); light = how the
+#          photo was shot: day (daylight, white paper -> strong warm grade) or
+#          warm (warm light, dark matte paper -> only a light grade).
 # Needs nix (rembg runs via nixomatic + uvx, model ~180 MB on first run).
 set -euo pipefail
 
-# recipe-id          photo          crop                 bg  top bottom width foot
+# recipe-id          photo          crop                 bg  top bottom width foot light
 table=$(
   cat <<'TABLE'
-b52                  IMG_9831.jpeg  2800x3500+1290+700   1   17  91     380   915
-beam-me-up-scotty    IMG_9833.jpeg  1883x2116+1548+1393  2   16  95     380   905
-big-bang             IMG_9835.jpeg  1652x2115+2012+1342  3   3   94     380   905
-grasshopper-shot     IMG_9837.jpeg  1256x1602+1456+910   4   17  95     380   905
-superman             IMG_9838.jpeg  1565x1947+1420+528   5   30  92     380   900
-orgasm               IMG_9840.jpeg  1832x2632+1703+774   6   0   95     380   910
+b52                  IMG_9831.jpeg  2800x3500+1290+700   1   17  91     380   915  day
+beam-me-up-scotty    IMG_9833.jpeg  1883x2116+1548+1393  2   16  95     380   905  day
+big-bang             IMG_9835.jpeg  1652x2115+2012+1342  3   3   94     380   905  day
+grasshopper-shot     IMG_9837.jpeg  1256x1602+1456+910   4   17  95     380   905  day
+superman             IMG_9838.jpeg  1565x1947+1420+528   5   30  92     380   900  day
+orgasm               IMG_9840.jpeg  1832x2632+1703+774   6   0   95     380   910  day
+blue-daddy           IMG_9848.jpeg  1858x3612+1290+1290  7   0   97     310   905  warm
 TABLE
 )
 
@@ -63,8 +66,8 @@ rembg() {
   [ -f "$2" ] || { echo "rembg failed for $1" >&2; exit 1; }
 }
 
-composite() { # cutout background result top bottom width foot
-  local cut=$1 bg=$2 res=$3 top=$4 bot=$5 width=$6 foot=$7 cx=384 t="$work/c"
+composite() { # cutout background result top bottom width foot light
+  local cut=$1 bg=$2 res=$3 top=$4 bot=$5 width=$6 foot=$7 light=$8 cx=384 t="$work/c"
   rm -rf "$t" && mkdir "$t"
 
   # trim to the glass (alpha > 40 %) and scale
@@ -94,9 +97,17 @@ composite() { # cutout background result top bottom width foot
   magick "$t/g.png" -alpha off \( +clone -modulate 70 \) "$t/zone.png" -compose over -composite \
     "$t/a.png" -alpha off -compose copy_opacity -composite "$t/g1.png"
 
-  # warm grade (daylight photo -> bar light), soft edge
-  magick "$t/g1.png" -level 3%,100%,0.88 -modulate 92,135 -sigmoidal-contrast 3,45% \
-    -fill '#c8641e' -colorize 9% \
+  # warm grade (daylight photo -> bar light; warm-light photos need little),
+  # soft edge
+  local grade
+  case $light in
+    day) grade=(-level 3%,100%,0.88 -modulate 92,135 -sigmoidal-contrast 3,45%
+      -fill '#c8641e' -colorize 9%) ;;
+    warm) grade=(-level 2%,100%,0.95 -modulate 96,110 -sigmoidal-contrast 2,45%
+      -fill '#c8641e' -colorize 3%) ;;
+    *) echo "unknown light: $light" >&2; exit 1 ;;
+  esac
+  magick "$t/g1.png" "${grade[@]}" \
     -channel A -morphology Erode Disk:1 -blur 0x0.7 +channel "$t/glass.png"
 
   local gw gh x y
@@ -119,7 +130,7 @@ composite() { # cutout background result top bottom width foot
     -strip -quality 88 "$res"
 }
 
-while read -r id photo crop bg top bot width foot; do
+while read -r id photo crop bg top bot width foot light; do
   [ -z "$id" ] && continue
   [ "$only" != "  " ] && [[ "$only" != *" $id "* ]] && continue
 
@@ -136,7 +147,7 @@ while read -r id photo crop bg top bot width foot; do
   fi
 
   if $preview; then
-    composite "$cut" "$bgfile" "$work/$id-result.png" "$top" "$bot" "$width" "$foot"
+    composite "$cut" "$bgfile" "$work/$id-result.png" "$top" "$bot" "$width" "$foot" "$light"
     read -r w h x y < <(sed -E 's/^([0-9]+)x([0-9]+)\+([0-9]+)\+([0-9]+)$/\1 \2 \3 \4/' <<<"$crop")
     magick "$src" -auto-orient -fill none -stroke red -strokewidth 20 \
       -draw "rectangle $x,$y $((x + w)),$((y + h))" -resize x400 "$work/$id-a.png"
@@ -144,10 +155,10 @@ while read -r id photo crop bg top bot width foot; do
     magick "$work/$id-result.png" -resize x400 "$work/$id-c.png"
     magick "$work/$id-a.png" "$work/$id-b.png" "$work/$id-c.png" -background white \
       -splice 10x0 +append -gravity north -splice 0x30 -pointsize 22 \
-      -annotate +0+4 "$id ($photo, bar-$bg, top $top, bottom $bot)" "$work/$id-row.png"
+      -annotate +0+4 "$id ($photo, bar-$bg, top $top, bottom $bot, $light)" "$work/$id-row.png"
     rows+=("$work/$id-row.png")
   else
-    composite "$cut" "$bgfile" "$out/$id.jpg" "$top" "$bot" "$width" "$foot"
+    composite "$cut" "$bgfile" "$out/$id.jpg" "$top" "$bot" "$width" "$foot" "$light"
     echo "$out/$id.jpg"
   fi
 done <<<"$table"

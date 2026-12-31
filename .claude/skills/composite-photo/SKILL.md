@@ -1,6 +1,6 @@
 ---
 name: composite-photo
-description: Turn our own drink photos (glass on white paper) into 4:5 drink images on a dark bar background, and make new empty bar backgrounds from cocktaildreams images. Use when the user has new drink photos, asks to "put the drink on a bar background", to composite, or to create more background templates.
+description: Turn our own drink photos (glass on white or dark paper) into 4:5 drink images on a dark bar background, and make new empty bar backgrounds from cocktaildreams images. Use when the user has new drink photos, asks to "put the drink on a bar background", to composite, or to create more background templates.
 argument-hint: [recipe-id ...]
 ---
 
@@ -21,7 +21,7 @@ Photos: directly in `temp/` (`temp/<IMG>.jpeg`), cutouts cached in `temp/cutouts
 
 ## 2. Add table rows
 
-`recipe-id  photo  crop  bg  top  bottom  width  foot`
+`recipe-id  photo  crop  bg  top  bottom  width  foot  light`
 
 - **crop**: box around the glass in *photo* pixels, with ~10 % margin, not 4:5.
   The Read tool shows a downscaled image: multiply by the factor it reports.
@@ -35,6 +35,9 @@ Photos: directly in `temp/` (`temp/<IMG>.jpeg`), cutouts cached in `temp/cutouts
   (egg-shaped shot glass: 380); tall glasses need less, so the glass and any
   garnish fit below the top edge.
 - **foot**: 900–915 puts the foot on the counter of all current backgrounds.
+- **light**: `day` (daylight, white paper: strong warm grade) or `warm` (warm
+  light, dark matte paper: light grade only, the colours are already right).
+  Highball on `warm`: width 310.
 
 ## 3. Preview, tune, write
 
