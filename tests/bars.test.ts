@@ -38,13 +38,13 @@ describe("personal bars", () => {
     const stock = ["dark-rum", "dark-rum", "retired", 42];
     const bars = readBars(
       [
-        { name: " Aare ", stock },
+        { name: " Bern ", stock },
         { name: "B", stock },
       ],
       known,
     );
     bars.get("B")?.clear();
-    expect(bars.get("Aare")).toEqual(new Set(["dark-rum"]));
+    expect(bars.get("Bern")).toEqual(new Set(["dark-rum"]));
     expect(ready(new Set())).toEqual([]);
   });
 

@@ -44,9 +44,9 @@ names or inventories in links, requests, analytics or repository data.
 | --- | --- | --- |
 | Only lime juice ticked | Preview the rum bar | The selection stays unchanged. Dark & Stormy, Jamaican Ginger Beer, Mai Tai and Planter's Punch are available. |
 | A long drink filter | Apply that bar | The preview still lists all four. Only Dark & Stormy is complete in the filtered results. |
-| The fruit bar | Apply, save as Aare and untick the passion fruit | The current bar loses Targa 911. The Aare snapshot still has all three mocktails. |
-| The saved Aare bar | Switch languages and load Aare | The name and stock persist. Drink and ingredient labels follow the page language. |
-| Aare already exists | Cancel an overwrite, then cancel deletion | Neither action changes the saved bar. |
+| The fruit bar | Apply, save as Bern and untick the passion fruit | The current bar loses Targa 911. The Bern snapshot still has all three mocktails. |
+| The saved Bern bar | Switch languages and load Bern | The name and stock persist. Drink and ingredient labels follow the page language. |
+| Bern already exists | Cancel an overwrite, then cancel deletion | Neither action changes the saved bar. |
 | Browser storage blocked | Apply, edit and save | Results work for the current page. A visible warning explains the limitation. |
 
 ## Verification
