@@ -38,7 +38,7 @@ big-bang             IMG_9835.jpeg  1652x2115+2012+1342  3   3   94     380   90
 grasshopper-shot     IMG_9837.jpeg  1256x1602+1456+910   4   17  95     380   905  day
 superman             IMG_9838.jpeg  1565x1947+1420+528   5   30  92     380   900  day
 orgasm               IMG_9840.jpeg  1832x2632+1703+774   6   0   95     380   910  day
-blue-daddy           IMG_9848.jpeg  1858x3612+1290+1290  7   0   97     310   905  warm
+blue-daddy           IMG_9848.jpeg  1858x3612+1290+1290  3   0   100     310   905  warm
 TABLE
 )
 
@@ -75,8 +75,22 @@ composite() { # cutout background result top bottom width foot light
   bb=$(magick "$cut" -alpha extract -threshold 40% -format %@ info:)
   magick "$cut" -crop "$bb" +repage -resize "${width}x" "$t/g0.png"
 
-  # opaque body: the eroded, hole-filled silhouette
-  magick "$t/g0.png" -alpha extract -threshold 30% -morphology Close Disk:6 \
+  # rembg keeps some dark paper along the outline (under a wider rim): near
+  # the edge, dark unsaturated pixels become transparent
+  magick "$t/g0.png" -alpha extract -threshold 30% \
+    \( +clone -morphology Erode Disk:8 \) -compose minus_src -composite "$t/rim.png"
+  magick "$t/g0.png" -alpha off -colorspace HSL -channel G,B -separate +channel \
+    -fx "u[0] < 0.35 && u[1] < 0.16 ? 1 : 0" "$t/rim.png" -compose multiply -composite \
+    -morphology Dilate Disk:1 -negate "$t/keep.png"
+  magick "$t/g0.png" \( +clone -alpha extract "$t/keep.png" -compose multiply -composite \) \
+    -alpha off -compose copy_opacity -composite "$t/g0.png"
+
+  # opaque body: the eroded, hole-filled silhouette. Holes are filled by
+  # flooding the outside (a Close would also fill the notches where the rim
+  # is wider than the body and make the paper there opaque: black spots)
+  magick "$t/g0.png" -alpha extract -threshold 30% -morphology Close Disk:2 \
+    -bordercolor black -border 1 -fill red -draw 'color 0,0 floodfill' \
+    -fill white +opaque red -fill black -opaque red -shave 1x1 \
     -morphology Erode Disk:5 -blur 0x2 "$t/solid.png"
   magick "$t/g0.png" \( +clone -alpha extract "$t/solid.png" -compose lighten -composite \) \
     -alpha off -compose copy_opacity -composite "$t/g.png"
@@ -103,8 +117,8 @@ composite() { # cutout background result top bottom width foot light
   case $light in
     day) grade=(-level 3%,100%,0.88 -modulate 92,135 -sigmoidal-contrast 3,45%
       -fill '#c8641e' -colorize 9%) ;;
-    warm) grade=(-level 2%,100%,0.95 -modulate 96,110 -sigmoidal-contrast 2,45%
-      -fill '#c8641e' -colorize 3%) ;;
+    warm) grade=(-level 4%,100%,0.9 -modulate 86,92 -sigmoidal-contrast 2,45%
+      -fill '#c8641e' -colorize 6%) ;;
     *) echo "unknown light: $light" >&2; exit 1 ;;
   esac
   magick "$t/g1.png" "${grade[@]}" \
@@ -116,17 +130,31 @@ composite() { # cutout background result top bottom width foot light
   x=$((cx - gw / 2))
   y=$((foot - gh))
 
-  # contact shadow and a faint reflection on the counter
-  magick -size 768x960 xc:none -fill 'rgba(0,0,0,0.65)' \
-    -draw "ellipse $cx,$((foot - 4)) $((gw * 55 / 100)),$((gw / 12)) 0,360" \
-    -blur 0x10 "$t/shadow.png"
+  # contact shadow (soft wide one plus a tight dark one where the foot
+  # touches the counter) and a faint reflection on the counter
+  magick -size 768x960 xc:none -fill 'rgba(0,0,0,0.6)' \
+    -draw "ellipse $cx,$((foot - 4)) $((gw * 58 / 100)),$((gw / 10)) 0,360" \
+    -blur 0x12 -fill 'rgba(0,0,0,0.75)' \
+    -draw "ellipse $cx,$((foot - 2)) $((gw * 48 / 100)),$((gw / 22)) 0,360" \
+    -blur 0x3 "$t/shadow.png"
   magick "$t/glass.png" -flip -channel A -evaluate multiply 0.14 +channel \
     \( -size "${gw}x${gh}" gradient:white-black \) -compose dst_in -composite "$t/refl.png"
 
-  magick "$bg" -resize 768x960! \
+  # light wrap: the blurred background shines into a thin band inside the
+  # glass outline, so the glass sits in the bar light instead of on top of it
+  magick "$bg" -resize 768x960! "$t/bg.png"
+  magick "$t/bg.png" -blur 0x14 "$t/bgblur.png"
+  magick -size 768x960 xc:black \( "$t/glass.png" -alpha extract \) \
+    -geometry "+$x+$y" -compose over -composite "$t/inside.png"
+  magick "$t/inside.png" \( +clone -negate -blur 0x6 \) -compose multiply -composite \
+    -evaluate multiply 0.8 "$t/wrap.png"
+  magick "$t/bgblur.png" "$t/wrap.png" -alpha off -compose copy_opacity -composite "$t/wrapc.png"
+
+  magick "$t/bg.png" \
     "$t/shadow.png" -compose over -composite \
     "$t/refl.png" -geometry "+$x+$foot" -compose over -composite \
     "$t/glass.png" -geometry "+$x+$y" -compose over -composite \
+    "$t/wrapc.png" -compose screen -composite \
     -strip -quality 88 "$res"
 }
 
