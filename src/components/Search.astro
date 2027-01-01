@@ -41,6 +41,7 @@ const strings = {
   mixCount: s.mixCount(1111, 2222),
   missing: s.missing,
   ready: s.ready,
+  extra: [s.extraDrinks(1), s.extraDrinks(2)],
 };
 ---
 
@@ -94,6 +95,14 @@ const strings = {
   </div>
   <div class="my-bar" id="my-bar" hidden>
     <p class="muted">{s.mixModeHint}</p>
+    <div class="callout buy-tip" id="buy-tip" hidden>
+      <strong>{s.buyTip}</strong>
+      <p id="no-gain" hidden>{s.noGain}</p>
+      <details>
+        <summary aria-live="polite"></summary>
+        <ul></ul>
+      </details>
+    </div>
     <div class="my-bar-groups">
       {
         groups.map((g) => (
@@ -121,6 +130,7 @@ const strings = {
 <script type="application/json" id="search-strings" set:html={JSON.stringify(strings)} />
 
 <script>
+  import { bestBuys } from "../lib/next-ingredient.ts";
   import type { SearchIndex, SearchTerm } from "../lib/search-index.ts";
 
   type Lang = "de" | "en";
@@ -211,9 +221,46 @@ const strings = {
       : strings.ready;
   }
 
+  const tip = document.getElementById("buy-tip")!;
+  const choices = tip.querySelector("details")!;
+  const either = new Intl.ListFormat(lang, { type: "disjunction" });
+
+  function showBestBuys(gaps: Map<string, string[][]>) {
+    tip.hidden = gaps.size === 0;
+    if (tip.hidden) return;
+    const buys = bestBuys(gaps);
+    choices.hidden = buys.length === 0;
+    document.getElementById("no-gain")!.hidden = !choices.hidden;
+    if (choices.hidden) return;
+
+    const name = (id: string) => groupName([id]);
+    buys.sort(([a], [b]) => name(a).localeCompare(name(b), lang));
+    const count = buys[0][1].length;
+    const extra = strings.extra[count === 1 ? 0 : 1].replace(/\d+/, String(count));
+    const ingredients = either.format(buys.map(([id]) => name(id)));
+    choices.querySelector("summary")!.textContent = `${ingredients} · ${extra}`;
+    choices.querySelector("ul")!.replaceChildren(
+      ...buys.map(([id, drinks]) => {
+        const item = document.createElement("li");
+        const label = document.createElement("strong");
+        label.textContent = name(id);
+        item.append(label);
+        for (const drink of drinks) {
+          const card = cards.get(drink)!;
+          const link = document.createElement("a");
+          link.href = card.getAttribute("href")!;
+          link.textContent = card.querySelector(".card-title")!.textContent;
+          item.append(" · ", link);
+        }
+        return item;
+      }),
+    );
+  }
+
   function apply() {
     let shown = 0;
     let ready = 0;
+    const gaps = new Map<string, string[][]>();
     const missingCount = new Map<string, number>();
     for (const d of index.drinks) {
       const card = cards.get(d.id);
@@ -229,6 +276,7 @@ const strings = {
         const usesSome = missing.length < d.need.length;
         ok = ok && usesSome;
         if (ok && missing.length === 0) ready++;
+        if (ok && missing.length) gaps.set(d.id, missing);
         missingCount.set(d.id, missing.length);
       }
       setMixNote(card, ok ? missing : null);
@@ -241,6 +289,7 @@ const strings = {
       ? [...base].sort((a, b) => (missingCount.get(a) ?? 0) - (missingCount.get(b) ?? 0))
       : base;
     grid.append(...sorted.map((id) => cards.get(id)!));
+    showBestBuys(gaps);
     countEl.textContent = mix
       ? strings.mixCount.replace("1111", String(ready)).replace("2222", String(shown - ready))
       : strings.results[Math.min(shown, 2)].replace(/\d+/, String(shown));
@@ -388,3 +437,20 @@ const strings = {
   readUrl();
   apply();
 </script>
+
+<style>
+  .buy-tip {
+    margin: 0.8rem 0;
+  }
+  .buy-tip summary {
+    cursor: pointer;
+    overflow-wrap: anywhere;
+  }
+  .buy-tip p,
+  .buy-tip ul {
+    margin: 0;
+  }
+  .buy-tip ul {
+    padding: 0.4rem 0 0 1.25rem;
+  }
+</style>
