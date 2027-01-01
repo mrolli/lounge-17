@@ -1,0 +1,129 @@
+# One entry per drink id. See specs/05-drink-stories.md for the source checks.
+boulevardier:
+  text:
+    de: >-
+      Im Barbuch «Barflies and Cocktails» von 1927 gibt auf Seite 80 ein Jazzmusiker den Takt an.
+      Billy Arnold mischt für seinen Black Bottom Cooler Champagner, Cola und Stout
+      zu gleichen Teilen. Gleich darunter platzt Erskine Gwynne mit seinem Boulevardier
+      herein. Der Takt bleibt derselbe. Je ein Drittel Campari, italienischer Wermut und Bourbon.
+    en: >-
+      On page 80 of the 1927 book “Barflies and Cocktails”, jazz bandleader Billy Arnold
+      sets the tempo. His Black Bottom Cooler takes equal parts champagne, cola and stout.
+      In the very next paragraph, Erskine Gwynne barges in with his Boulevardier.
+      The beat stays the same. A third each of Campari, Italian vermouth and bourbon.
+  sources:
+    - title: Barflies and Cocktails (1927)
+      url: https://euvs-vintage-cocktail-books.cld.bz/1927-Barflies-and-Cocktails/80/
+
+cosmopolitan:
+  text:
+    de: >-
+      Wer brachte im New Yorker «Odeon» die frische Limette ins Spiel?
+      Melissa Huffsmith erinnert sich, wie sie sich nach der Schicht einen Cosmo
+      mit Zitronenwodka, Cointreau, Cranberrysaft und frischem Limettensaft mixen liess.
+      Ihr Kollege Toby Cecchini erzählt es anders. Huffsmith habe ihm den Cosmo
+      beschrieben. Er selbst habe dann zu den Zutaten für seine Margaritas gegriffen.
+    en: >-
+      Who put fresh lime in the Cosmo at New York’s Odeon? Melissa Huffsmith remembers
+      asking for a Cosmo with lemon vodka, Cointreau, cranberry juice and fresh lime juice as her shift
+      drink. Her colleague Toby Cecchini tells it differently. He says she told him
+      about the Cosmo and he reached for the ingredients he kept on hand for Margaritas.
+  sources:
+    - title: Difford’s Guide · Cosmopolitan cocktail history
+      url: https://www.diffordsguide.com/g/1236/cosmopolitan-cocktail/history
+    - title: The Oxford Companion to Spirits & Cocktails · Cosmopolitan
+      url: https://www.spiritsanddistilling.com/dictionary/acref-9780199311132-e-291
+
+dark-and-stormy:
+  text:
+    de: >-
+      Wer auf Bermuda zuerst Rum ins Ginger Beer goss, weiss auch die
+      Inselzeitschrift «The Bermudian» nicht. Für den Namen hat sie aber
+      eine Geschichte. Ein Seemann soll im dunklen Rum über dem hellen
+      Ginger Beer eine Gewitterwolke erkannt haben. Unter so einer Wolke
+      würde er sein Schiff bestimmt nicht durchsteuern.
+    en: >-
+      Even the island magazine The Bermudian leaves open who first poured
+      rum into ginger beer in Bermuda. It does pass on a story about the name.
+      A sailor is said to have seen a storm cloud in the dark rum above the
+      pale ginger beer. He knew better than to sail under a cloud like that.
+  sources:
+    - title: The Bermudian · The History of the Dark ’n Stormy
+      url: https://www.thebermudian.com/culture/the-consummate-bermudian/the-history-of-the-dark-n-stormy/
+    - title: Goslings · Dark ’n Stormy
+      url: https://goslings.com/recipes/dark-n-stormy/
+
+kentucky-buck:
+  text:
+    de: >-
+      Für die Frühlingskarte des «Bourbon & Branch» in San Francisco
+      experimentierte Erick Castro mit Erdbeeren und Bourbon. Was noch
+      fehlte? Ein paar Spritzer Angostura, erzählt er. Einen festen Platz auf der Karte
+      bekam der Drink dort nie. In Castros nächster Bar, dem «Rickhouse»,
+      gingen nach seiner Schätzung im ersten Jahr über 30’000 davon über
+      den Tresen.
+    en: >-
+      Erick Castro was working on a strawberry and bourbon drink for the spring
+      menu at Bourbon & Branch in San Francisco. What was missing? A few dashes
+      of Angostura, he recalls. The drink never earned a permanent place on that
+      menu. At his next bar, Rickhouse, Castro reckons they sold more than
+      30,000 in the first year.
+  sources:
+    - title: Audrey Morgan · Kentucky Buck · Liquor.com
+      url: https://www.liquor.com/kentucky-buck-cocktail-recipe-6740524
+
+mai-tai:
+  text:
+    de: >-
+      Warum kommt die ausgepresste Limettenhälfte wieder ins Glas? Der Farbe wegen,
+      erzählt Victor «Trader Vic» Bergeron. So habe er 1944 in Oakland zwei Drinks
+      für seine Freunde Ham und Carrie Guild aus Tahiti garniert, dazu je ein Zweig
+      Minze. Nach dem ersten Schluck habe Carrie «Mai Tai – Roa Ae» gesagt.
+      Damit hatte der Drink seinen Namen, so Bergeron.
+    en: >-
+      Why put the spent lime half back in the glass? For colour, says Victor
+      “Trader Vic” Bergeron. He recalls a night in Oakland in 1944 when his friends Ham
+      and Carrie Guild were visiting from Tahiti. He served them two drinks, each
+      with half a lime shell and a sprig of mint. In his telling, Carrie took one sip
+      and said “Mai Tai – Roa Ae”. He had his name for the drink.
+  sources:
+    - title: Victor Bergeron · Mai Tai History & Facts
+      url: https://tradervics.com/pages/history-of-the-mai-tai
+
+mudslide:
+  text:
+    de: >-
+      Ausgerechnet der Rahm, der hier mit in den Shaker kommt, soll an der
+      Wreck Bar auf Grand Cayman gefehlt haben. Carol Boulton vom Rum Point
+      Club erzählt, Gäste hätten einen White Russian bestellt. Der Barkeeper
+      griff zum Irish-Cream-Likör und gab alles in den Mixer.
+      So erzählt man sich dort die Geschichte des Mudslide.
+    en: >-
+      The cream we shake into this drink is the very ingredient the Wreck
+      Bar on Grand Cayman is said to have run out of. Carol Boulton of
+      Rum Point Club recalls the house story. Guests ordered a White Russian,
+      the bartender reached for Irish cream instead of fresh cream and the
+      whole lot went into the blender. That was the club’s Mudslide.
+  sources:
+    - title: Wine Enthusiast · The Grand Cayman Mudslide
+      url: https://www.wineenthusiast.com/recipe/the-grand-cayman-mudslide/
+    - title: Rum Point Club · The Mudslide
+      url: https://rumpointclub.com/the-mudslide-the-cocktail-born-at-rum-point-club/
+
+planters-punch:
+  text:
+    de: >-
+      Auf Seite 64 seines Barbuchs von 1938 bringt Stanley Clisby Arthur gleich
+      zwei Rezepte für Planter’s Punch unter. Beim ersten empfiehlt er eine Prise
+      Muskat oder, wer es scharf mag, roten Pfeffer. Für die Version aus Kingston
+      hat er einen Abzählvers parat. Auf einen Teil Limettensaft kommen zwei Teile
+      Zucker, drei Teile Jamaika-Rum und vier Teile Wasser und Eis.
+    en: >-
+      Stanley Clisby Arthur fits two Planter’s Punch recipes on page 64 of his
+      1938 bar book. The first gets a dusting of nutmeg or, for a little bite,
+      red pepper. For the Kingston version he supplies a counting rhyme. One part
+      lime juice, two parts sugar, three parts Jamaican rum and four parts water
+      and ice.
+  sources:
+    - title: Stanley Clisby Arthur · Famous New Orleans Drinks and How to Mix ’Em (1938)
+      url: https://euvs-vintage-cocktail-books.cld.bz/1938-Famous-New-Orleans-Drinks-and-how-to-mix-em-3rd-printing-by-Stanley-Clisby-Arthur/64/

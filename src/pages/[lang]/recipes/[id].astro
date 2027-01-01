@@ -1,4 +1,5 @@
 ---
+import storyData from "../../../../data/stories.yaml?raw";
 import DrinkImage from "../../../components/DrinkImage.astro";
 import Heart from "../../../components/Heart.astro";
 import IngredientLines from "../../../components/IngredientLines.astro";
@@ -16,12 +17,16 @@ import {
 } from "../../../lib/i18n.ts";
 import { attribution, type Drink } from "../../../lib/resolve.ts";
 import { LANGS, type Lang } from "../../../lib/schemas.ts";
+import { readStories, type Story } from "../../../lib/stories.ts";
 
 export function getStaticPaths() {
-  return LANGS.flatMap((lang) => drinks.map((drink) => ({ params: { lang, id: drink.id }, props: { drink } })));
+  const storyFor = readStories(storyData, drinks);
+  return LANGS.flatMap((lang) =>
+    drinks.map((drink) => ({ params: { lang, id: drink.id }, props: { drink, story: storyFor(drink) } })),
+  );
 }
 
-const { drink } = Astro.props as { drink: Drink };
+const { drink, story } = Astro.props as { drink: Drink; story?: Story };
 const lang = Astro.params.lang as Lang;
 const s = ui[lang];
 const r = drink.recipe;
@@ -125,6 +130,23 @@ const modified = dateModified(drink);
           )
         }
       </p>
+
+      {
+        story && (
+          <section>
+            <h2>{t({ de: "Die Geschichte zum Drink", en: "The story behind the drink" }, lang)}</h2>
+            <p>{t(story.text, lang)}</p>
+            <p class="attribution">
+              {story.sources.map((source, i) => (
+                <>
+                  {i > 0 && " · "}
+                  <a href={source.url} rel="noopener">{source.title}</a>
+                </>
+              ))}
+            </p>
+          </section>
+        )
+      }
     </div>
   </article>
 </Base>
