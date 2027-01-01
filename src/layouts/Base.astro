@@ -17,7 +17,7 @@ const other: Lang = lang === "de" ? "en" : "de";
 const pageTitle = title ? `${title} · ${s.siteTitle}` : s.siteTitle;
 const nav = [
   { href: url(`${lang}/`), label: s.search },
-  { href: url(`${lang}/types/cocktail/`), label: s.types },
+  { href: url(`${lang}/types/`), label: lang === "de" ? "Entdecken" : "Explore" },
   { href: url(`${lang}/ingredients/`), label: s.allIngredients },
   { href: url(`${lang}/sources/`), label: s.sources },
   { href: url(`${lang}/book/`), label: s.book },

@@ -1,0 +1,71 @@
+---
+import DrinkGroups from "../../../components/DrinkGroups.astro";
+import { db, drinks, langPaths } from "../../../data/db.ts";
+import Base from "../../../layouts/Base.astro";
+import { drinkTaxonomy } from "../../../lib/drink-taxonomy.ts";
+import { ui } from "../../../lib/i18n.ts";
+import type { Lang } from "../../../lib/schemas.ts";
+
+export const getStaticPaths = langPaths;
+const lang = Astro.params.lang as Lang;
+const s = ui[lang];
+const title = lang === "de" ? "Drinks entdecken" : "Explore drinks";
+const { types, techniques, categories, flavours } = drinkTaxonomy(db, drinks, lang);
+const columns = [
+  [
+    { id: "types", label: s.types, groups: types },
+    { id: "techniques", label: s.filterTechnique, groups: techniques },
+  ],
+  [{ id: "categories", label: lang === "de" ? "Zutatengruppen" : "Ingredient families", groups: categories }],
+  [{ id: "flavours", label: lang === "de" ? "Geschmack" : "Flavours", groups: flavours }],
+]
+  .map((column) => column.filter((section) => section.groups.length > 0))
+  .filter((column) => column.length > 0);
+---
+
+<Base lang={lang} title={title} path="types/">
+  <h1>{title}</h1>
+  {drinks.length === 0 ? <p class="muted">{s.noResults}</p> : (
+    <>
+      <p class="muted">
+        {s.results(drinks.length)} · {lang === "de"
+          ? "Bei Zutaten und Geschmack kann ein Drink in mehreren Gruppen vorkommen. Auch Alternativen und optionale Zutaten zählen mit, die Deko bleibt aussen vor."
+          : "A drink can appear under several ingredient families and flavours. We count alternatives and optional ingredients and leave out the garnish."}
+      </p>
+      <nav class="type-tabs" aria-label={title}>
+        {columns.flat().map(({ id, label }) => <a href={`#${id}`}>{label}</a>)}
+      </nav>
+      <div class="columns">
+        {columns.map((column) => (
+          <div>
+            {column.map(({ id, label, groups }) => (
+              <section>
+                <h2 id={id}>{label}</h2>
+                <DrinkGroups lang={lang} groups={groups} />
+              </section>
+            ))}
+          </div>
+        ))}
+      </div>
+    </>
+  )}
+</Base>
+
+<style>
+  .columns {
+    display: grid;
+    gap: 2rem;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+  }
+  section:first-child h2 {
+    margin-top: 0;
+  }
+  h2 {
+    scroll-margin-top: 1rem;
+  }
+  @media (min-width: 60rem) {
+    .type-tabs {
+      display: none;
+    }
+  }
+</style>
