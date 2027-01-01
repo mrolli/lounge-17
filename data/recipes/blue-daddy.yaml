@@ -8,8 +8,8 @@ technique: layered
 glass: highball
 ice: cubes
 ingredients:
-  - { ingredient: grenadine, ml: 20 }
   - { ingredient: maracuja-juice, ml: 50 }
+  - { ingredient: grenadine, ml: 20 }
   - { ingredient: vodka, ml: 50 }
   - { ingredient: blue-curacao, ml: 20 }
   - { ingredient: lime-juice, ml: 20 }
@@ -20,10 +20,10 @@ garnish:
     unit: wedge
     note: { de: Achtel, en: eighths }
 steps:
-  - de: Glas mit Eiswürfeln füllen und die Grenadine hineingiessen.
-    en: Fill the glass with ice cubes and pour in the grenadine.
-  - de: Maracujasaft langsam über einen Barlöffel darüberschichten.
-    en: Layer the passion fruit juice slowly over a bar spoon.
+  - de: Glas mit Eiswürfeln füllen und den Maracujasaft hineingiessen.
+    en: Fill the glass with ice cubes and pour in the passion fruit juice.
+  - de: Die Grenadine am Glasrand entlang dazugiessen, sodass sie auf den Boden sinkt.
+    en: Pour the grenadine down the inside of the glass so it sinks to the bottom.
   - de: Wodka, Blue Curaçao und Limettensaft mit Eis kräftig shaken und langsam über einen Barlöffel als oberste Schicht darüberschichten.
     en: Shake the vodka, blue curaçao and lime juice hard with ice and layer them slowly over a bar spoon as the top layer.
   - de: Bitters auf die oberste Schicht tropfen und mit den Limettenachteln dekorieren.
