@@ -1,0 +1,308 @@
+---
+import { db, langPaths, sortedDrinks, url } from "../../data/db.ts";
+import Base from "../../layouts/Base.astro";
+import { ui } from "../../lib/i18n.ts";
+import type { Lang } from "../../lib/schemas.ts";
+import { maxServings } from "../../lib/shopping.ts";
+
+export const getStaticPaths = langPaths;
+const lang = Astro.params.lang as Lang;
+const s = ui[lang];
+const labels = {
+  de: {
+    title: "Einkaufsliste",
+    choose: "Drink wählen",
+    add: "Hinzufügen",
+    remove: "Entfernen",
+    print: "Drucken",
+    buy: "Einkaufen",
+    empty: "Füge die gewünschten Drinks hinzu und wähle die Anzahl pro Drink.",
+    check: "Prüfe, ob dein Vorrat für die angegebenen Mengen reicht.",
+    needed: "nach Bedarf",
+    js: "Die Einkaufsliste benötigt JavaScript.",
+  },
+  en: {
+    title: "Shopping list",
+    choose: "Choose a drink",
+    add: "Add",
+    remove: "Remove",
+    print: "Print",
+    buy: "To buy",
+    empty: "Add the drinks you want and choose how many of each to make.",
+    check: "Check you have enough for the quantities shown.",
+    needed: "as needed",
+    js: "The shopping list requires JavaScript.",
+  },
+}[lang];
+const drinks = sortedDrinks(lang);
+const menu = drinks.map(({ id, ingredients, garnish }) => ({ id, ingredients, garnish }));
+const names = Object.fromEntries([...db.ingredients].map(([id, item]) => [id, item.name[lang]]));
+---
+
+<Base lang={lang} title={labels.title} path="shopping/">
+  <div class="ingredients-head">
+    <h1>{labels.title}</h1>
+    <button type="button" class="button" id="print" hidden>{labels.print}</button>
+  </div>
+  <noscript>{labels.js}</noscript>
+  <form id="add-drink" class="search-panel" hidden>
+    <select id="drink" aria-label={labels.choose} required>
+      <option value="">{labels.choose}</option>
+      {drinks.map((d) => (
+        <option value={d.id}>
+          {d.name[lang]}{d.recipe.status === "draft" ? ` (${s.draft})` : ""}
+        </option>
+      ))}
+    </select>
+    <button type="submit" class="button">{labels.add}</button>
+  </form>
+
+  <p id="empty" class="muted" hidden>{labels.empty}</p>
+  <ul id="servings"></ul>
+  <button type="button" id="clear" class="button" hidden>{s.clear}</button>
+  <template id="drink-row">
+    <li>
+      <span></span>
+      <a></a>
+      <select>
+        {Array.from({ length: maxServings }, (_, i) => <option value={i + 1}>{i + 1} ×</option>)}
+      </select>
+      <button type="button" class="button">{labels.remove}</button>
+    </li>
+  </template>
+
+  <div
+    id="shopping"
+    aria-live="polite"
+    data-menu={JSON.stringify(menu)}
+    data-names={JSON.stringify(names)}
+    data-needed={labels.needed}
+  >
+    <section hidden>
+      <h2>{labels.buy}</h2>
+      <ul class="ingredients" id="buy"></ul>
+    </section>
+    <section hidden>
+      <h2>{s.myBar}</h2>
+      <p class="muted">{labels.check}</p>
+      <ul class="ingredients" id="stock"></ul>
+    </section>
+  </div>
+  <template id="item-row">
+    <li>
+      <span class="qty"></span>
+      <span><strong></strong><span class="note"></span></span>
+    </li>
+  </template>
+  <p class="links"><a href={url(`${lang}/?mix=1`)}>{s.myBar}</a></p>
+</Base>
+
+<script>
+  import { roleLabels, ui } from "../../lib/i18n.ts";
+  import { formatQuantity } from "../../lib/resolve.ts";
+  import type { Lang } from "../../lib/schemas.ts";
+  import { restoreSelection, type ShoppingDrink, shoppingList } from "../../lib/shopping.ts";
+
+  const lang: Lang = document.documentElement.lang.startsWith("de") ? "de" : "en";
+  const s = ui[lang];
+  const data = document.getElementById("shopping")!.dataset;
+  const drinks: ShoppingDrink[] = JSON.parse(data.menu!);
+  const names: Record<string, string> = JSON.parse(data.names!);
+  const name = (id: string) => names[id] ?? id;
+  const form = document.querySelector<HTMLFormElement>("#add-drink")!;
+  const picker = document.querySelector<HTMLSelectElement>("#drink")!;
+  const options = new Map([...picker.options].map((o) => [o.value, o]));
+  const servings = document.getElementById("servings")!;
+  const clear = document.getElementById("clear")!;
+  const print = document.getElementById("print")!;
+  const buy = document.getElementById("buy")!;
+  const stock = document.getElementById("stock")!;
+  const key = "cocktail-lounge-17:shopping";
+
+  function read(key: string): unknown {
+    try {
+      return JSON.parse(localStorage.getItem(key) ?? "null");
+    } catch {
+      return null;
+    }
+  }
+
+  const selection = restoreSelection(read(key), drinks);
+
+  function row(id: string) {
+    const template = document.querySelector<HTMLTemplateElement>(`#${id}`)!;
+    return template.content.firstElementChild!.cloneNode(true) as HTMLLIElement;
+  }
+
+  function render() {
+    const saved = read("cocktail-lounge-17:my-bar");
+    const bar = new Set<string>(Array.isArray(saved) ? saved : []);
+    buy.replaceChildren();
+    stock.replaceChildren();
+    const items = shoppingList(drinks, selection, bar);
+    items.sort((a, b) => name(a.line.ingredient).localeCompare(name(b.line.ingredient), lang));
+    for (const { line, stocked, garnish, source } of items) {
+      const li = row("item-row");
+      const qty = li.querySelector(".qty")!;
+      if (line.ml !== undefined) {
+        for (const unit of ["ml", "cl"] as const) {
+          const span = document.createElement("span");
+          span.dataset.unit = unit;
+          span.textContent = formatQuantity(line, lang, unit);
+          qty.append(span);
+        }
+      } else {
+        qty.textContent = formatQuantity(line, lang) || data.needed!;
+      }
+      const choices = [line.ingredient, ...line.alternatives].map(name);
+      li.querySelector("strong")!.textContent = choices.join(` ${s.or} `);
+      const notes = [
+        garnish && s.garnish,
+        line.optional && s.optional,
+        source && `${source.count} × ${options.get(source.id)?.text}`,
+        source && line.role && roleLabels[line.role][lang],
+        stocked.length && choices.length > 1 && `${s.myBar}: ${stocked.map(name).join(", ")}`,
+      ].filter(Boolean);
+      if (notes.length) li.querySelector(".note")!.textContent = ` · ${notes.join(" · ")}`;
+      (stocked.length ? stock : buy).append(li);
+    }
+    for (const list of [buy, stock]) list.parentElement!.hidden = !list.childElementCount;
+    print.hidden = selection.size === 0;
+    clear.hidden = selection.size === 0;
+    document.getElementById("empty")!.hidden = selection.size > 0;
+  }
+
+  function save() {
+    try {
+      localStorage.setItem(key, JSON.stringify(Object.fromEntries(selection)));
+    } catch {
+      // The selection still works in memory.
+    }
+    render();
+  }
+
+  function add(id: string, count: number) {
+    const option = options.get(id)!;
+    option.disabled = true;
+    const li = row("drink-row");
+    const link = li.querySelector("a")!;
+    link.textContent = option.text;
+    link.href = `../recipes/${id}/`;
+    const quantity = li.querySelector("select")!;
+    quantity.setAttribute("aria-label", `${s.drinkCount} · ${option.text}`);
+    quantity.value = String(count);
+    const update = () => {
+      selection.set(id, Number(quantity.value));
+      li.querySelector("span")!.textContent = `${quantity.value} ×`;
+    };
+    update();
+    quantity.addEventListener("change", () => {
+      update();
+      save();
+    });
+    const remove = li.querySelector("button")!;
+    remove.setAttribute("aria-label", `${remove.textContent} · ${option.text}`);
+    remove.addEventListener("click", () => {
+      selection.delete(id);
+      option.disabled = false;
+      li.remove();
+      save();
+      picker.focus();
+    });
+    servings.append(li);
+  }
+
+  form.addEventListener("submit", (event) => {
+    event.preventDefault();
+    if (!picker.value || selection.has(picker.value)) return;
+    add(picker.value, 1);
+    form.reset();
+    save();
+    picker.focus();
+  });
+  clear.addEventListener("click", () => {
+    for (const id of selection.keys()) options.get(id)!.disabled = false;
+    selection.clear();
+    servings.replaceChildren();
+    save();
+    picker.focus();
+  });
+  print.addEventListener("click", () => window.print());
+  window.addEventListener("pageshow", render);
+  for (const [id, count] of selection) add(id, count);
+  form.hidden = false;
+  render();
+</script>
+
+<style>
+  form:not([hidden]), #servings li {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+  }
+  select {
+    background: var(--bg);
+    color: var(--fg);
+    padding: 0.4rem;
+    font: inherit;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+  }
+  #drink {
+    flex: 1 1 14rem;
+    min-width: 0;
+    max-width: 100%;
+  }
+  #servings {
+    padding: 0;
+  }
+  #servings li {
+    padding: 0.4rem 0;
+    border-bottom: 1px dotted var(--line);
+  }
+  #shopping, #servings {
+    overflow-wrap: anywhere;
+  }
+  #servings a {
+    flex: 1 1 8rem;
+  }
+  #servings span {
+    display: none;
+  }
+  @media (max-width: 420px) {
+    .ingredients li {
+      grid-template-columns: 6rem 1fr;
+    }
+    #servings a {
+      flex-basis: 100%;
+    }
+  }
+  .button:hover {
+    border-color: var(--accent);
+  }
+  .links {
+    margin-top: 2rem;
+  }
+  @media print {
+    form:not([hidden]), .links, button, select {
+      display: none;
+    }
+    #servings a {
+      flex-basis: auto;
+    }
+    #servings span {
+      display: inline;
+    }
+    li {
+      break-inside: avoid;
+    }
+    h2 {
+      break-after: avoid;
+    }
+    #shopping, #servings {
+      --accent: #000;
+      --fg-muted: #444;
+    }
+  }
+</style>
