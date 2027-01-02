@@ -7,6 +7,14 @@ search, plus a printable cocktail book (PDF) in three formats.
 - **Site**: [Astro](https://astro.build), deployed to GitHub Pages.
 - **Book**: [Typst](https://typst.app), built from the same data.
 
+## Site features
+
+- **Search** – chips for ingredients, categories and tags (AND); filter by
+  type, technique and favourites; sort by name or newest.
+- **My bar** – tick what you have at home (stored in the browser):
+  - _What can I mix?_ – complete drinks first; any alternative counts.
+  - _What to buy next_ – the one ingredient that completes the most drinks.
+
 ## Development Environment
 
 Everything (Node, pnpm, Typst, pdfcpu, ImageMagick, language servers, git hooks)

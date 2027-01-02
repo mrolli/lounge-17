@@ -80,6 +80,8 @@ fail when they are stale:
 1. `pnpm check:data` prints `data ok`.
 2. `pnpm test` passes (`astro check` runs on pre-push).
 3. README and skills updated if a rule or process changed.
+4. A new site feature adds one line to README's *Site features* list, under
+   its area. No separate spec files (`specs/`).
 
 ## Git
 
