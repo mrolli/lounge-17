@@ -83,6 +83,21 @@ fail when they are stale:
 4. A new site feature adds one line to README's *Site features* list, under
    its area. No separate spec files (`specs/`).
 
+## Reviewing pull requests
+
+1. Triage by the PR body/spec first: is the feature wanted at all?
+2. Preview in a worktree **beside** the repo, not inside (vitest, astro
+   check and biome would pick up a nested copy):
+   `git worktree add --detach ../lounge-17-prN && gh pr checkout N`, then
+   `pnpm dev`. Read the diff first; watch for `package.json` changes.
+3. If wanted: CI green (fork PRs from first-time contributors need approval
+   in Actions), then `/code-review`, then check against this file.
+4. Merge so the contributor stays author, then clean up the worktree:
+   - atomic, meaningful commits → rebase and merge (`gh pr merge N --rebase`);
+   - WIP, fix-ups, spec/code/test splits, merges from `main` → squash and
+     merge (`gh pr merge N --squash --subject … --body …`).
+5. One feature, one PR: ask for a split when a PR mixes distinct changes.
+
 ## Git
 
 - Commit or push only when asked. Conventional commits:
