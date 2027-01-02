@@ -55,9 +55,11 @@ data/
 - `date_added: 2026-12-28` – required, when the recipe joined the collection
   (`bar-new` fills in today; variants share it). Shown on the drink page and
   used by the search sort _Newest first_. The last-edit date is not stored: the
-  build takes it from git, ignoring commits that only change `favorite` or
-  `date_added` (deploy checks out the full history for this).
-- Images: `src/assets/drinks/<file>`, credited to the recipe's `source`.
+  build takes it from git, ignoring commits that only change `favorite`,
+  `date_added` or `image:` lines (deploy checks out the full history for this).
+- Images: `src/assets/drinks/<id>.jpg` or `.png`, found by file name (no
+  field in the recipe; a variant without its own image uses the recipe's),
+  credited to the recipe's `source`.
 
 ### Drink images
 
@@ -79,8 +81,8 @@ them in 4:5 boxes, so nothing is cropped twice. Raw sources stay in `temp/booze/
 3. `scripts/crop-images.sh --preview [id …]` – writes
    `temp/crop-preview.png`: source with crop box (red) and masks (yellow) next
    to the result. Adjust until it looks right.
-4. `scripts/crop-images.sh [id …]` – writes `src/assets/drinks/<id>.jpg`; set
-   `image: <id>.jpg` in the recipe.
+4. `scripts/crop-images.sh [id …]` – writes `src/assets/drinks/<id>.jpg`; the
+   recipe finds it by its file name.
 
 #### Own photos on a bar background
 
@@ -147,7 +149,7 @@ link on the issue. Merging it deploys as usual. Only the owner and
 collaborators can trigger it (the repo is public).
 
 The form is generated from the data: after adding or renaming a drink run
-`pnpm favorites:form` (a test fails otherwise). From the command line:
+`pnpm favorites:form` (a test and the pre-commit hook fail otherwise). From the command line:
 `pnpm favorites:set <true|false> <id...>`.
 
 One-time setup: add the person as collaborator, create the label `favorites`
