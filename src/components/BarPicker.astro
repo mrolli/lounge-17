@@ -1,0 +1,105 @@
+---
+import { ui } from "../lib/i18n.ts";
+import type { Lang } from "../lib/schemas.ts";
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const s = ui[lang];
+const labels =
+  lang === "de"
+    ? {
+        current: "Aktuelle Auswahl",
+        suggested: "Vorschläge",
+        personal: "Eigene Bars",
+        use: "Auswahl ersetzen",
+        remove: "Bar löschen",
+        preview: "Mixbar in der ganzen Sammlung",
+        name: "Name der Bar",
+        save: "Auswahl speichern",
+        temporary: "Speichern im Browser nicht möglich. Änderungen gelten nur auf dieser Seite.",
+      }
+    : {
+        current: "Current selection",
+        suggested: "Suggestions",
+        personal: "Saved bars",
+        use: "Replace selection",
+        remove: "Delete bar",
+        preview: "Ready to mix across the collection",
+        name: "Bar name",
+        save: "Save selection",
+        temporary: "Browser storage unavailable. Changes only last until you leave this page.",
+      };
+---
+
+<div class="bar-picker">
+  <div class="filters">
+    <label>{s.myBar}
+      <select id="bar-choice">
+        <option value="">{labels.current}</option>
+        <optgroup label={labels.suggested}></optgroup>
+        <optgroup label={labels.personal}></optgroup>
+      </select>
+    </label>
+    <button type="button" class="button" id="bar-use" hidden>{labels.use}</button>
+    <button type="button" class="button" id="bar-delete" hidden>{labels.remove}</button>
+    <form id="bar-save">
+      <input type="text" maxlength="60" aria-label={labels.name} placeholder={labels.name} required />
+      <button class="button" disabled>{labels.save}</button>
+    </form>
+  </div>
+  <details id="bar-preview">
+    <summary>{labels.preview} · <span aria-live="polite"></span></summary>
+    <p class="muted"></p>
+    <ul></ul>
+  </details>
+  <p id="bar-temporary" role="status" hidden>{labels.temporary}</p>
+</div>
+
+<style>
+  .filters {
+    margin-top: 0;
+    gap: 0.6rem 1rem;
+  }
+  label,
+  select {
+    max-width: 100%;
+  }
+  select {
+    margin-left: 0;
+  }
+  form:not([hidden]) {
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+  }
+  input {
+    background: var(--bg);
+    color: var(--fg);
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    padding: 0.3rem 0.5rem;
+    font: inherit;
+    font-size: 0.9rem;
+    max-width: 100%;
+  }
+  button:disabled {
+    color: var(--fg-muted);
+    cursor: default;
+  }
+  details {
+    margin-top: 0.75rem;
+  }
+  summary {
+    cursor: pointer;
+    font-weight: 600;
+  }
+  ul {
+    columns: 14rem;
+    padding-left: 1.2rem;
+  }
+  p, ul {
+    margin: 0.5rem 0;
+  }
+</style>
