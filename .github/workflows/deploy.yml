@@ -33,13 +33,12 @@ jobs:
         with:
           name: devenv
 
-      # Pinned to a nixos-26.11 commit (a stable-channel commit is built by
-      # Hydra, so devenv is a cache hit; nixpkgs-unstable compiled it from
-      # source). Channel commit 32495c76 (curl 8.24.0, nix 2.36.1+1) made
-      # devenv hang forever downloading the nixpkgs tarball: check a newer
-      # commit before bumping.
+      # devenv 2.5.0, pinned to a nixpkgs-unstable commit: channel commits
+      # are built by Hydra, so devenv is a cache hit. devenv 2.4.0 (still on
+      # nixos-26.11) hangs forever downloading inputs with curl >= 8.24: its
+      # Nix fork lacks NixOS/nix#17010. Bump only to a channel commit.
       - name: Install devenv
-        run: nix profile install github:NixOS/nixpkgs/2b3e32f383b898dd2d63f0133062d3f176925674#devenv
+        run: nix profile install github:NixOS/nixpkgs/2996381a2e5e795cb45c4fa0d24255d4684a71f1#devenv
 
       - name: Configure Pages
         id: pages
