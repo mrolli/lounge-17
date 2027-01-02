@@ -20,6 +20,7 @@ const present = DRINK_TYPES.filter((ty) => ty === type || all.some((d) => d.type
 <Base lang={lang} title={typeLabels[type][lang].other} path={`types/${type}/`}>
   <h1>{typeLabels[type][lang].other}</h1>
   <nav class="type-tabs" aria-label={s.types}>
+    <a href={url(`${lang}/types/`)}>{lang === "de" ? "Übersicht" : "Overview"}</a>
     {
       present.map((ty) => (
         <a href={url(`${lang}/types/${ty}/`)} aria-current={ty === type ? "page" : undefined}>

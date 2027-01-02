@@ -1,0 +1,59 @@
+---
+import { url } from "../data/db.ts";
+import type { DrinkGroup } from "../lib/drink-taxonomy.ts";
+import type { Lang } from "../lib/schemas.ts";
+
+interface Props {
+  lang: Lang;
+  groups: DrinkGroup[];
+}
+const { lang, groups } = Astro.props;
+---
+
+<ul>
+  {groups.map((group) => (
+    <li>
+      <a href={url(`${lang}/${group.path}`)}>
+        {group.label} <span class="muted">{group.count}</span>
+      </a>
+      {group.description && <small class="muted">{group.description}</small>}
+      {group.children?.length ? <Astro.self lang={lang} groups={group.children} /> : null}
+    </li>
+  ))}
+</ul>
+
+<style>
+  ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  li ul {
+    margin-left: 0.5rem;
+    padding-left: 0.85rem;
+    border-left: 1px solid var(--line);
+  }
+  a {
+    display: flex;
+    justify-content: space-between;
+    gap: 0.5rem;
+    align-items: baseline;
+    padding: 0.35rem 0;
+    border-bottom: 1px dotted var(--line);
+    color: var(--fg);
+    overflow-wrap: anywhere;
+  }
+  a:hover,
+  a:focus-visible {
+    color: var(--accent);
+  }
+  small {
+    display: block;
+    margin: 0.3rem 0 0.6rem;
+  }
+  span {
+    flex: none;
+    font-size: 0.9rem;
+    font-variant-numeric: tabular-nums;
+  }
+</style>
